@@ -141,8 +141,12 @@ def main(argv=None):
         evals.update(evaluate_games(gl, cache, nodes=a.sf_nodes, use_stockfish=not a.no_stockfish, threads=a.threads))
 
     print("5/5 Estimating and writing the report")
-    results = {k: analyze(gl, scores, evals, me, k, cal, current_rating=current.get(k)) for k, gl in pools.items()}
     validation = json.loads(Path(a.validation).read_text()) if Path(a.validation).exists() else None
+    if validation and validation.get("_meta", {}).get("model") not in (None, scorer.model_name):
+        validation = None
+    vt = (validation or {}).get("temporal") or {}
+    results = {k: analyze(gl, scores, evals, me, k, cal, current_rating=current.get(k), tau=(vt.get(k) or {}).get("tau"))
+               for k, gl in pools.items()}
     checks = correctness_checks(scorer, [g for gl in pools.values() for g in gl], cache)
     meta = {"usernames": names, "model": scorer.model_name, "precision": "bf16" if a.bf16 else "fp32",
             "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "games_requested": a.games,

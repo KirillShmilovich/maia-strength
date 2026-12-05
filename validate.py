@@ -274,15 +274,17 @@ def player_estimates(pg, sc, conv, variants=VARIANTS):
             scores = load_scores(gs, sc, CACHE, colors_of=lambda g: color_of(g, uid), rating_in_of=rin)
         except RuntimeError:
             scores = load_scores(gs, sc, CACHE, modes=("b",), colors_of=lambda g: color_of(g, uid))
-        row = {"user": uid, "actual": p["rating"], "group": p["group"], "n_games": len(gs)}
+        row = {"user": uid, "actual": p["rating"], "group": p["group"], "n_games": len(gs), "_series": {}}
         for v in variants:
             mode, subset = v.split("_", 1)
-            curves = []
+            curves, ratings = [], []
             n = 0
-            for g in gs:
-                cv, k = game_curve(scores[g["id"]], color_of(g, uid), mode, subset == "no_tt")
+            for g in sorted(gs, key=lambda g: g["createdAt"]):     # chronological, for the time checks
+                c = color_of(g, uid)
+                cv, k = game_curve(scores[g["id"]], c, mode, subset == "no_tt")
                 if k:
                     curves.append(cv)
+                    ratings.append(g["players"]["white" if c == "w" else "black"]["rating"])
                     n += k
             if not curves:
                 continue
@@ -290,6 +292,8 @@ def player_estimates(pg, sc, conv, variants=VARIANTS):
             est, edge = peak(curves.sum(0))
             boot = bootstrap(curves, 400)
             row[v] = {"raw": est, "edge": edge, "boot_sd": float(np.std(boot)), "n_moves": n}
+            if subset == "all":
+                row["_series"][v] = {"curves": curves, "ratings": ratings}
         rows.append(row)
     return rows
 
@@ -340,6 +344,64 @@ def _paired_ci(a, b, n=4000, seed=1):
     return float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
 
 
+def temporal_validation(groups, cal, by_pool, inject=200.0):
+    """Check the time model on held-out players (group B), with the tempering factor tau taken
+    from group A. Per pool:
+      - split-half coverage: is the real rating change between a player's first and second half
+        of games inside the 80% range for (second-half estimate - first-half estimate)?
+      - false alarms: how often the drift model claims strong / any evidence of change;
+      - trend coverage: is the player's real rating trend inside the trend fit's 80% range,
+        and still after a known change of `inject` points is added to their games?"""
+    from mstrength import temporal
+    from mstrength.estimator import R
+    out = {}
+    for k, rows in groups.items():
+        pv = by_pool.get(k, {})
+        v = "a_all" if pv.get("a_all", {}).get("usable") else "b_all"
+        line = cal.get(k, {}).get(v)
+        if not line or line["beta"] <= 0.05:
+            continue
+        ser = lambda r: (r.get("_series") or {}).get(v)  # noqa: E731
+        taus = [temporal.temper_factor(np.array(s["curves"])) for r in rows
+                if r["group"] == "A" and (s := ser(r)) and len(s["curves"]) >= 12]
+        taus = [t for t in taus if t]
+        if len(taus) < 5:
+            continue
+        tau = float(np.median(taus))
+        m = {"cov": [], "err": [], "dact": [], "strong": [], "any": [], "tcov": [], "icov": [], "idet": [], "ierr": []}
+        for r in rows:
+            s = ser(r)
+            if r["group"] != "B" or not s or len(s["curves"]) < 12:
+                continue
+            C, rat = np.array(s["curves"]), np.array(s["ratings"], float)
+            T, h = len(C), len(C) // 2
+            sh = temporal.split_half(C, line)
+            if sh:
+                d = rat[h:].mean() - rat[:h].mean()
+                m["cov"].append(sh["p10"] <= d <= sh["p90"]); m["err"].append(abs(sh["est"] - d)); m["dact"].append(d)
+            tr = temporal.track(C, tau, line, n_paths=200)
+            m["strong"].append(tr["evidence"] == "strong"); m["any"].append(tr["evidence"] != "none")
+            x = (np.arange(T) - (T - 1) / 2) / (T - 1)
+            b_act = float(np.polyfit(x, rat, 1)[0])
+            lt = temporal.linear_trend(C, tau, line)
+            m["tcov"].append(lt["p10"] <= b_act <= lt["p90"])
+            shift = x * inject * line["beta"]                       # +inject rating points from first to last game
+            Cj = np.array([np.interp(R - sft, R, c) for c, sft in zip(C, shift)])
+            li = temporal.linear_trend(Cj, tau, line)
+            m["icov"].append(li["p10"] <= b_act + inject <= li["p90"]); m["idet"].append(li["p10"] > 0)
+            m["ierr"].append(li["change"] - (b_act + inject))
+        if not m["any"]:
+            continue
+        f = lambda key: round(float(np.mean(m[key])), 3) if m[key] else None  # noqa: E731
+        out[k] = {"variant": v, "tau": round(tau, 4), "tau_n": len(taus), "n_test": len(m["any"]),
+                  "split_half_coverage80": f("cov"), "split_half_mae": f("err"),
+                  "actual_half_change_sd": round(float(np.std(m["dact"])), 1) if m["dact"] else None,
+                  "strong_evidence_rate": f("strong"), "any_evidence_rate": f("any"),
+                  "trend_coverage80": f("tcov"), "inject": inject, "inject_coverage80": f("icov"),
+                  "inject_detect_rate": f("idet"), "inject_bias": f("ierr")}
+    return out
+
+
 def cmd_fit(a):
     from mstrength.maia import Maia3Scorer
     manifest = json.loads((VDIR / "players.json").read_text())
@@ -347,7 +409,8 @@ def cmd_fit(a):
     sc = Maia3Scorer(threads=a.threads, bf16=a.bf16)
     pools = {k: load_pool_games(k, v) for k, v in manifest.items()}
     groups = {k: player_estimates(pg, sc, conv) for k, pg in pools.items()}
-    (VDIR / "player_estimates.json").write_text(json.dumps(groups, indent=1))
+    (VDIR / "player_estimates.json").write_text(json.dumps(
+        {k: [{kk: vv for kk, vv in r.items() if not kk.startswith("_")} for r in rows] for k, rows in groups.items()}, indent=1))
 
     cal = {"_meta": {"model": sc.model_name, "precision": "bf16" if sc.bf16 else "fp32", "window": WINDOW,
                      "method": "classical: raw = alpha + beta*actual on group A; estimate = (raw-alpha)/beta"},
@@ -392,6 +455,7 @@ def cmd_fit(a):
             o["fit_actuals"] = sorted(round(float(r["actual"])) for r in A)
             out[v] = o
         val["by_pool"][k] = out
+    val["temporal"] = temporal_validation(groups, cal, val["by_pool"])
     (ROOT / "data" / "calibration.json").write_text(json.dumps(cal, indent=1))
     (ROOT / "data" / "validation.json").write_text(json.dumps(val, indent=1))
     for k, out in val["by_pool"].items():

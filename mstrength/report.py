@@ -111,6 +111,13 @@ def headline(results: dict, calibrated: bool) -> dict:
     else:
         word = "above" if est > act else "below"
         title = f"Your {pool_label(k)} moves fit a {est:.0f} player — {abs(est - act):.0f} {word} your {act:.0f} rating"
+    tl = results[k].get("timeline")
+    trend_bit = None
+    if tl and tl.get("trend") and tl["track"]["evidence"] != "none":
+        t = tl["trend"]
+        if t["p10"] > 0 or t["p90"] < 0:
+            trend_bit = (f"your {pool_label(k)} play has {'improved' if t['change'] > 0 else 'slipped'} by about "
+                         f"{abs(t['change']):.0f} points over your last {t['games']} games")
     above = [x for x in rows if x[3][0] > x[2]]
     below = [x for x in rows if x[3][1] < x[2]]
     inline = len(rows) - len(above) - len(below)
@@ -119,6 +126,8 @@ def headline(results: dict, calibrated: bool) -> dict:
         bits.append("you play above your rating in " + ", ".join(pool_label(x[0]) for x in above))
     if below:
         bits.append("below it in " + ", ".join(pool_label(x[0]) for x in below))
+    if trend_bit:
+        bits.append(trend_bit)
     return {"title": title, "deck": "; ".join(bits) + "."}
 
 

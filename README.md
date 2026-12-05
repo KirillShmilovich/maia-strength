@@ -87,7 +87,29 @@ both modes. Stockfish takes about 2 s per game.
    moves within a game are correlated. Single-game estimates are labelled as noisy.
 8. **Correction.** `raw = α + β × rating` is fitted in validation (see below), and the
    report shows `(raw − α) / β`, on the pool's own rating scale.
-9. **Win probability lost per move.**
+9. **Strength over time** (`mstrength/temporal.py`).
+   - **Smoothed trajectory.** Your strength may drift between games as a random walk. Each
+     game's likelihood curve is evidence about that game. Exact inference on a 5-point
+     rating grid (forward filtering, backward smoothing) gives a smoothed strength and an
+     80% band for every game, plus a **current form** estimate at your latest game.
+   - **Tempering.** Moves within one game are correlated, so each game's likelihood is
+     tempered by a factor τ. τ is measured on the validation players so that model-based
+     uncertainty matches the game-level bootstrap.
+   - **How much drift.** The drift size is not fixed in advance. Candidates, including
+     zero ("you never changed"), are weighted by how well each predicted every game from
+     the earlier ones (marginal likelihood, 50% prior on no change). The Bayes factor of
+     drift vs no drift is the evidence that your strength changed at all.
+   - **Trend.** A straight line through your strength over the games, fitted by maximum
+     likelihood, with a likelihood-ratio 80% range on the tempered likelihood. The smoothed
+     line trails steady trends, so this line measures how fast you are changing.
+   - **Any stretch.** In the report you can select a stretch of games (or the last
+     10/25/50). It is estimated on its own and compared with the remaining games, with
+     ranges from resampling whole games.
+   - **Validation.** On held-out players `validate.py` checks:
+     - how often "second half vs first half" ranges contain the real rating change;
+     - how often the model claims a change for players whose ratings barely moved;
+     - whether the trend range covers a known, artificially added change.
+10. **Win probability lost per move.**
    - Formula (Lichess's): `50 + 50·(2/(1+e^(−0.00368208·cp)) − 1)`, cp clamped to ±1000.
    - Evals come from Lichess's server analysis where it exists, and from local Stockfish
      otherwise.
@@ -200,7 +222,8 @@ mstrength/chesscom.py       Chess.com download (monthly archives) + cache, conve
 mstrength/maia.py           Maia-3 wrapper: full legal-move distribution, batched over ratings
 mstrength/score.py          per-move log-probabilities at each rating, both modes, cached per game
 mstrength/engine.py         Lichess evals / Stockfish -> win probability lost, game phase
-mstrength/estimator.py      likelihood curves, game-level bootstrap, per-game and rolling estimates
+mstrength/estimator.py      likelihood curves, game-level bootstrap, per-game estimates
+mstrength/temporal.py       strength over time: smoothing, current form, trend, evidence of change
 mstrength/report.py         builds the single-file HTML report from report_template.html
 tests/test_maia.py          correctness checks
 ```

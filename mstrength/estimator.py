@@ -140,7 +140,8 @@ def result_for(g: dict, color: str) -> str:
 
 
 def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
-            calibration: dict | None = None, current_rating: int | None = None) -> dict:
+            calibration: dict | None = None, current_rating: int | None = None, tau: float | None = None) -> dict:
+    """tau: likelihood tempering for the time model, from validation players (else from your games)."""
     games = sorted(games, key=lambda g: g["createdAt"])   # chronological
     cal_all = (calibration or {}).get(pool, {}) if calibration else {}
     platform, speed = pool.split("_")
@@ -221,16 +222,24 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
     res["games"] = rows
     res["details"] = details
 
-    # ---- rolling estimate (chronological windows of games) -----------------
-    w = max(5, min(10, len(games) // 3)) if games else 0
-    roll = []
-    for i in range(len(games)):
-        if i + 1 < w:
-            continue
-        tot = np.sum(rolling_src[i + 1 - w:i + 1], axis=0)
-        roll.append({"ts": games[i]["createdAt"], "est": C(peak(tot)[0], f"{hm}_all"),
-                     "actual": round(float(np.mean(my_r[i + 1 - w:i + 1])))})
-    res["rolling"] = {"window": w, "points": roll}
+    # ---- strength over time (see temporal.py) -------------------------------
+    from . import temporal
+    chrono = [i for i in sorted(range(len(games)), key=lambda i: games[i]["createdAt"]) if rows[i]["n_moves"]]
+    res["timeline"] = None
+    if len(chrono) >= 8:
+        C = np.array([rolling_src[i] for i in chrono])
+        line = cal_all.get(f"{hm}_all")
+        own_tau = temporal.temper_factor(C)
+        t = tau or own_tau or 0.5
+        res["timeline"] = {
+            "ids": [games[i]["id"] for i in chrono],
+            "ratings_grid": RATINGS,
+            "curves": [[round(float(v), 2) for v in c] for c in C],
+            "track": temporal.track(C, t, line),
+            "trend": temporal.linear_trend(C, t, line),
+            "tau": round(float(t), 4), "tau_source": "validation players" if tau else ("your games" if own_tau else "default"),
+            "recent_n": temporal.RECENT,
+        }
 
     # ---- moves that pushed the estimate up / down ---------------------------
     est = res["me"][f"{hm}_all"]["estimate"] or 1500
