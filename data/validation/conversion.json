@@ -1,0 +1,17 @@
+{
+ "bullet": {
+  "intercept": 561.7161790342869,
+  "slope": 0.7972452093289846,
+  "fitted_on": "group A, blind mode"
+ },
+ "blitz": {
+  "intercept": 472.620328220484,
+  "slope": 0.7972452093289846,
+  "fitted_on": "group A, blind mode"
+ },
+ "rapid": {
+  "intercept": 563.62751858595,
+  "slope": 0.7972452093289846,
+  "fitted_on": "group A, blind mode"
+ }
+}
