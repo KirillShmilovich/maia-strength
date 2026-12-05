@@ -86,7 +86,8 @@ both modes. Stockfish takes about 2 s per game.
 7. **Uncertainty.** 2,000 bootstrap resamples of whole games, not single moves, because
    moves within a game are correlated. Single-game estimates are labelled as noisy.
 8. **Correction.** `raw = α + β × rating` is fitted in validation (see below), and the
-   report shows `(raw − α) / β`, on the pool's own rating scale.
+   report shows `(raw − α) / β`, on the pool's own rating scale. The form of the correction
+   is chosen per pool (see "How the report bridges them").
 9. **Strength over time** (`mstrength/temporal.py`).
    - **Smoothed trajectory.** Your strength may drift between games as a random walk. Each
      game's likelihood curve is evidence about that game. Exact inference on a 5-point
@@ -100,15 +101,21 @@ both modes. Stockfish takes about 2 s per game.
      the earlier ones (marginal likelihood, 50% prior on no change). The Bayes factor of
      drift vs no drift is the evidence that your strength changed at all.
    - **Trend.** A straight line through your strength over the games, fitted by maximum
-     likelihood, with a likelihood-ratio 80% range on the tempered likelihood. The smoothed
-     line trails steady trends, so this line measures how fast you are changing.
+     likelihood. Its 80% range comes from resampling whole games, each keeping its place in
+     time, and refitting. The smoothed line trails steady trends, so this line measures how
+     fast you are changing.
    - **Any stretch.** In the report you can select a stretch of games (or the last
      10/25/50). It is estimated on its own and compared with the remaining games, with
      ranges from resampling whole games.
    - **Validation.** On held-out players `validate.py` checks:
      - how often "second half vs first half" ranges contain the real rating change;
      - how often the model claims a change for players whose ratings barely moved;
-     - whether the trend range covers a known, artificially added change.
+     - whether the trend range covers a known, artificially added change, and how often
+       it detects it.
+   - Validation players have only 20 games each, so these checks are at that sample size.
+     At 20 games the 80% ranges come out somewhat narrow (they cover the truth about 70–80%
+     of the time), and a 200-point change is usually too small to detect. A report on 100
+     games has much narrower ranges.
 10. **Win probability lost per move.**
    - Formula (Lichess's): `50 + 50·(2/(1+e^(−0.00368208·cp)) − 1)`, cp clamped to ±1000.
    - Evals come from Lichess's server analysis where it exists, and from local Stockfish
@@ -131,11 +138,22 @@ whatever the platform or speed.
   several hundred points lower.
 - Bullet, blitz and rapid pools differ within each site.
 
-**How the report bridges them.** Validation fits the correction per platform × speed pool:
-- one intercept per pool;
-- one slope per site.
+**How the report bridges them.** Validation fits `raw = α + β × rating` per platform × speed
+pool, trying four forms:
+- none (`α = 0, β = 1`): Maia's own scale;
+- a fixed offset (`β = 1`);
+- a line for the pool;
+- a line whose slope is shared by the site's three pools.
 
-So every corrected number is in that pool's own rating points.
+Each pool uses the form with the lowest leave-one-out error on the fit group (group A); the
+test group plays no part in the choice. So every corrected number is in that pool's own
+rating points.
+
+Why not one form everywhere: without a clock input, Maia squeezes bullet players into a
+narrow band, so a bullet slope is much flatter than a rapid one. A slope shared across a
+site's speeds was pulled flat by bullet and roughly tripled the error for Lichess rapid. For
+Lichess, Maia's own scale usually fits best, as you would expect from a model trained on
+Lichess ratings.
 
 ### Correctness checks (`tests/test_maia.py`)
 
@@ -180,6 +198,7 @@ python validate.py fit      # correction, conversion, held-out errors -> data/ca
 - Used only as Maia's opponent-rating input for Chess.com games in mode (a).
 
 **Reported per pool and mode.**
+- The correction form chosen, with every form's leave-one-out error on group A.
 - Mean and median absolute error, RMSE and bias.
 - Correlation with the real rating.
 - The error from **guessing group A's average rating** for everyone, with a paired

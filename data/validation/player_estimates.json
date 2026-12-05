@@ -1,0 +1,5990 @@
+{
+ "chesscom_blitz": [
+  {
+   "user": "hokoco",
+   "actual": 494.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 953.563513872881,
+    "edge": false,
+    "boot_sd": 35.831669953269916,
+    "n_moves": 517
+   },
+   "b_all": {
+    "raw": 958.585157334751,
+    "edge": false,
+    "boot_sd": 40.01141542182335,
+    "n_moves": 517
+   },
+   "a_no_tt": {
+    "raw": 949.111053152066,
+    "edge": false,
+    "boot_sd": 32.28110248639366,
+    "n_moves": 461
+   },
+   "b_no_tt": {
+    "raw": 956.2387472952234,
+    "edge": false,
+    "boot_sd": 36.174119138112935,
+    "n_moves": 461
+   }
+  },
+  {
+   "user": "mamadou-93sevran",
+   "actual": 497.15,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1437.8590455406177,
+    "edge": false,
+    "boot_sd": 67.49396207515099,
+    "n_moves": 627
+   },
+   "b_all": {
+    "raw": 1276.6846361185885,
+    "edge": false,
+    "boot_sd": 80.74792120028545,
+    "n_moves": 627
+   },
+   "a_no_tt": {
+    "raw": 1444.8905586409712,
+    "edge": false,
+    "boot_sd": 68.81277198665087,
+    "n_moves": 616
+   },
+   "b_no_tt": {
+    "raw": 1280.4527644753925,
+    "edge": false,
+    "boot_sd": 81.62594525372145,
+    "n_moves": 616
+   }
+  },
+  {
+   "user": "chernyshev_ivan",
+   "actual": 550.25,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1131.4026085097264,
+    "edge": false,
+    "boot_sd": 66.97932707891209,
+    "n_moves": 467
+   },
+   "b_all": {
+    "raw": 1095.5797819623401,
+    "edge": false,
+    "boot_sd": 51.26875122494164,
+    "n_moves": 467
+   },
+   "a_no_tt": {
+    "raw": 1138.7752882314498,
+    "edge": false,
+    "boot_sd": 66.68449579938489,
+    "n_moves": 429
+   },
+   "b_no_tt": {
+    "raw": 1100.799821711568,
+    "edge": false,
+    "boot_sd": 49.2765336553259,
+    "n_moves": 429
+   }
+  },
+  {
+   "user": "aadiskr",
+   "actual": 571.4,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1250.9381581466628,
+    "edge": false,
+    "boot_sd": 64.19126503600171,
+    "n_moves": 490
+   },
+   "b_all": {
+    "raw": 1149.3768486822405,
+    "edge": false,
+    "boot_sd": 42.20957906475927,
+    "n_moves": 490
+   },
+   "a_no_tt": {
+    "raw": 1305.0079686159131,
+    "edge": false,
+    "boot_sd": 88.7930748940138,
+    "n_moves": 414
+   },
+   "b_no_tt": {
+    "raw": 1198.7778039770462,
+    "edge": false,
+    "boot_sd": 57.11388589085093,
+    "n_moves": 414
+   }
+  },
+  {
+   "user": "ahmedz95213",
+   "actual": 598.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1180.5009179124045,
+    "edge": false,
+    "boot_sd": 62.169815269412226,
+    "n_moves": 647
+   },
+   "b_all": {
+    "raw": 1139.736604552197,
+    "edge": false,
+    "boot_sd": 47.54922896516966,
+    "n_moves": 647
+   },
+   "a_no_tt": {
+    "raw": 1149.5032783628076,
+    "edge": false,
+    "boot_sd": 59.23430224142769,
+    "n_moves": 558
+   },
+   "b_no_tt": {
+    "raw": 1130.5990444689469,
+    "edge": false,
+    "boot_sd": 46.741267197170494,
+    "n_moves": 558
+   }
+  },
+  {
+   "user": "fervieir",
+   "actual": 632.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1129.469658733541,
+    "edge": false,
+    "boot_sd": 60.08077689109032,
+    "n_moves": 377
+   },
+   "b_all": {
+    "raw": 1101.8257231128525,
+    "edge": false,
+    "boot_sd": 43.62395036586907,
+    "n_moves": 377
+   },
+   "a_no_tt": {
+    "raw": 1183.9514878014409,
+    "edge": false,
+    "boot_sd": 72.35451164983014,
+    "n_moves": 322
+   },
+   "b_no_tt": {
+    "raw": 1139.0831341969558,
+    "edge": false,
+    "boot_sd": 52.77747698652614,
+    "n_moves": 322
+   }
+  },
+  {
+   "user": "lavitaebella2025",
+   "actual": 655.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1049.3543589622514,
+    "edge": false,
+    "boot_sd": 31.820895580762368,
+    "n_moves": 492
+   },
+   "b_all": {
+    "raw": 1060.7369238948181,
+    "edge": false,
+    "boot_sd": 40.492899487069124,
+    "n_moves": 492
+   },
+   "a_no_tt": {
+    "raw": 1046.2405123339656,
+    "edge": false,
+    "boot_sd": 32.01949491010595,
+    "n_moves": 447
+   },
+   "b_no_tt": {
+    "raw": 1048.2119362764543,
+    "edge": false,
+    "boot_sd": 38.515539638356884,
+    "n_moves": 447
+   }
+  },
+  {
+   "user": "y0ll0x",
+   "actual": 720.3,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1336.1632010885637,
+    "edge": false,
+    "boot_sd": 48.925768789964316,
+    "n_moves": 553
+   },
+   "b_all": {
+    "raw": 1219.1755229891505,
+    "edge": false,
+    "boot_sd": 46.2808334060285,
+    "n_moves": 553
+   },
+   "a_no_tt": {
+    "raw": 1332.5656335892284,
+    "edge": false,
+    "boot_sd": 47.59782620604777,
+    "n_moves": 493
+   },
+   "b_no_tt": {
+    "raw": 1234.8593362355512,
+    "edge": false,
+    "boot_sd": 42.30272190902185,
+    "n_moves": 493
+   }
+  },
+  {
+   "user": "dou_prime",
+   "actual": 773.95,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1093.1870829443699,
+    "edge": false,
+    "boot_sd": 44.44637417529255,
+    "n_moves": 426
+   },
+   "b_all": {
+    "raw": 1089.3611684040384,
+    "edge": false,
+    "boot_sd": 38.074832025698925,
+    "n_moves": 426
+   },
+   "a_no_tt": {
+    "raw": 1087.7471346704867,
+    "edge": false,
+    "boot_sd": 45.4132813433487,
+    "n_moves": 424
+   },
+   "b_no_tt": {
+    "raw": 1084.9392127412368,
+    "edge": false,
+    "boot_sd": 38.71575313202781,
+    "n_moves": 424
+   }
+  },
+  {
+   "user": "mineiro1708",
+   "actual": 787.45,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1273.0707070707115,
+    "edge": false,
+    "boot_sd": 59.64011907094579,
+    "n_moves": 577
+   },
+   "b_all": {
+    "raw": 1187.1103903078158,
+    "edge": false,
+    "boot_sd": 36.16766158704064,
+    "n_moves": 577
+   },
+   "a_no_tt": {
+    "raw": 1291.61917219471,
+    "edge": false,
+    "boot_sd": 62.786442310142284,
+    "n_moves": 501
+   },
+   "b_no_tt": {
+    "raw": 1202.0869836545564,
+    "edge": false,
+    "boot_sd": 41.047179062822465,
+    "n_moves": 501
+   }
+  },
+  {
+   "user": "intrinsicstorm",
+   "actual": 817.55,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1503.13770549762,
+    "edge": false,
+    "boot_sd": 123.00922408188129,
+    "n_moves": 590
+   },
+   "b_all": {
+    "raw": 1489.3222344291412,
+    "edge": false,
+    "boot_sd": 45.23430017652503,
+    "n_moves": 590
+   },
+   "a_no_tt": {
+    "raw": 1440.7560882315574,
+    "edge": false,
+    "boot_sd": 120.71926571498933,
+    "n_moves": 534
+   },
+   "b_no_tt": {
+    "raw": 1472.9884350393709,
+    "edge": false,
+    "boot_sd": 48.547791493567985,
+    "n_moves": 534
+   }
+  },
+  {
+   "user": "irfan_idrus",
+   "actual": 856.1,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1612.246485280735,
+    "edge": false,
+    "boot_sd": 62.721229312207484,
+    "n_moves": 612
+   },
+   "b_all": {
+    "raw": 1562.7348073153214,
+    "edge": false,
+    "boot_sd": 60.10359823897585,
+    "n_moves": 612
+   },
+   "a_no_tt": {
+    "raw": 1688.709558823531,
+    "edge": false,
+    "boot_sd": 68.83769666404696,
+    "n_moves": 354
+   },
+   "b_no_tt": {
+    "raw": 1625.5084107456705,
+    "edge": false,
+    "boot_sd": 68.35795595771638,
+    "n_moves": 354
+   }
+  },
+  {
+   "user": "wido1976",
+   "actual": 896.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1690.751709058705,
+    "edge": false,
+    "boot_sd": 52.249940991241075,
+    "n_moves": 460
+   },
+   "b_all": {
+    "raw": 1648.941649615459,
+    "edge": false,
+    "boot_sd": 54.82654670847005,
+    "n_moves": 460
+   },
+   "a_no_tt": {
+    "raw": 1676.292108906321,
+    "edge": false,
+    "boot_sd": 51.440014735350665,
+    "n_moves": 414
+   },
+   "b_no_tt": {
+    "raw": 1624.4350940017866,
+    "edge": false,
+    "boot_sd": 52.13618467598407,
+    "n_moves": 414
+   }
+  },
+  {
+   "user": "blundersaurus126",
+   "actual": 919.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1518.131650777323,
+    "edge": false,
+    "boot_sd": 65.7839707667305,
+    "n_moves": 489
+   },
+   "b_all": {
+    "raw": 1455.6164383561704,
+    "edge": false,
+    "boot_sd": 75.30968022826004,
+    "n_moves": 489
+   },
+   "a_no_tt": {
+    "raw": 1506.1190466389469,
+    "edge": false,
+    "boot_sd": 67.58637844485351,
+    "n_moves": 453
+   },
+   "b_no_tt": {
+    "raw": 1443.317119956158,
+    "edge": false,
+    "boot_sd": 75.17596620241113,
+    "n_moves": 453
+   }
+  },
+  {
+   "user": "mestrejjr",
+   "actual": 987.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1367.6896295426975,
+    "edge": false,
+    "boot_sd": 41.06734790856675,
+    "n_moves": 578
+   },
+   "b_all": {
+    "raw": 1385.6356058350782,
+    "edge": false,
+    "boot_sd": 49.5677888726778,
+    "n_moves": 578
+   },
+   "a_no_tt": {
+    "raw": 1367.5954835122538,
+    "edge": false,
+    "boot_sd": 44.061486060630294,
+    "n_moves": 540
+   },
+   "b_no_tt": {
+    "raw": 1378.441479684665,
+    "edge": false,
+    "boot_sd": 53.806040251495624,
+    "n_moves": 540
+   }
+  },
+  {
+   "user": "lowkayak",
+   "actual": 1009.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1569.2983440920573,
+    "edge": false,
+    "boot_sd": 74.31039234069117,
+    "n_moves": 438
+   },
+   "b_all": {
+    "raw": 1572.1967701294245,
+    "edge": false,
+    "boot_sd": 57.4677681943624,
+    "n_moves": 438
+   },
+   "a_no_tt": {
+    "raw": 1590.9411485805695,
+    "edge": false,
+    "boot_sd": 72.61447703086502,
+    "n_moves": 381
+   },
+   "b_no_tt": {
+    "raw": 1581.5566625155643,
+    "edge": false,
+    "boot_sd": 64.211263965321,
+    "n_moves": 381
+   }
+  },
+  {
+   "user": "wafelka1",
+   "actual": 1036.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1475.03293807642,
+    "edge": false,
+    "boot_sd": 51.97738650296041,
+    "n_moves": 485
+   },
+   "b_all": {
+    "raw": 1498.6078523384958,
+    "edge": false,
+    "boot_sd": 53.62640402662942,
+    "n_moves": 485
+   },
+   "a_no_tt": {
+    "raw": 1490.4992548435173,
+    "edge": false,
+    "boot_sd": 55.213703085527456,
+    "n_moves": 465
+   },
+   "b_no_tt": {
+    "raw": 1517.8411950962104,
+    "edge": false,
+    "boot_sd": 57.42700350374068,
+    "n_moves": 465
+   }
+  },
+  {
+   "user": "3ssomgad",
+   "actual": 1076.45,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1504.8864841926597,
+    "edge": false,
+    "boot_sd": 70.98584196206764,
+    "n_moves": 569
+   },
+   "b_all": {
+    "raw": 1511.3497931663453,
+    "edge": false,
+    "boot_sd": 65.00420667108487,
+    "n_moves": 569
+   },
+   "a_no_tt": {
+    "raw": 1504.9117674813663,
+    "edge": false,
+    "boot_sd": 63.251704472407646,
+    "n_moves": 429
+   },
+   "b_no_tt": {
+    "raw": 1514.2788033592606,
+    "edge": false,
+    "boot_sd": 58.04698120286839,
+    "n_moves": 429
+   }
+  },
+  {
+   "user": "washollynownot",
+   "actual": 1096.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1779.4618967396711,
+    "edge": false,
+    "boot_sd": 37.50188405426203,
+    "n_moves": 433
+   },
+   "b_all": {
+    "raw": 1754.1677996687533,
+    "edge": false,
+    "boot_sd": 36.269781823828545,
+    "n_moves": 433
+   },
+   "a_no_tt": {
+    "raw": 1779.4618967396711,
+    "edge": false,
+    "boot_sd": 37.50188405426203,
+    "n_moves": 433
+   },
+   "b_no_tt": {
+    "raw": 1754.1677996687533,
+    "edge": false,
+    "boot_sd": 36.269781823828545,
+    "n_moves": 433
+   }
+  },
+  {
+   "user": "schadl5",
+   "actual": 1143.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1770.1618216256295,
+    "edge": false,
+    "boot_sd": 34.98929448519981,
+    "n_moves": 560
+   },
+   "b_all": {
+    "raw": 1724.2446927971762,
+    "edge": false,
+    "boot_sd": 46.04303679813725,
+    "n_moves": 560
+   },
+   "a_no_tt": {
+    "raw": 1793.9808142677002,
+    "edge": false,
+    "boot_sd": 35.064207697014794,
+    "n_moves": 482
+   },
+   "b_no_tt": {
+    "raw": 1769.8406676782988,
+    "edge": false,
+    "boot_sd": 38.868462814660724,
+    "n_moves": 482
+   }
+  },
+  {
+   "user": "ericdmurphy",
+   "actual": 1205.25,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1755.0314871629223,
+    "edge": false,
+    "boot_sd": 54.548090837791726,
+    "n_moves": 504
+   },
+   "b_all": {
+    "raw": 1721.3442717328694,
+    "edge": false,
+    "boot_sd": 51.43583604152122,
+    "n_moves": 504
+   },
+   "a_no_tt": {
+    "raw": 1759.0931244560493,
+    "edge": false,
+    "boot_sd": 51.22011590818034,
+    "n_moves": 438
+   },
+   "b_no_tt": {
+    "raw": 1710.2762209767823,
+    "edge": false,
+    "boot_sd": 50.8841113552822,
+    "n_moves": 438
+   }
+  },
+  {
+   "user": "ankitt_29",
+   "actual": 1219.15,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1671.7236415976931,
+    "edge": false,
+    "boot_sd": 69.5688017432006,
+    "n_moves": 559
+   },
+   "b_all": {
+    "raw": 1660.763846622034,
+    "edge": false,
+    "boot_sd": 66.56356441810242,
+    "n_moves": 559
+   },
+   "a_no_tt": {
+    "raw": 1658.3176583933548,
+    "edge": false,
+    "boot_sd": 74.98850485969704,
+    "n_moves": 445
+   },
+   "b_no_tt": {
+    "raw": 1654.7123164518998,
+    "edge": false,
+    "boot_sd": 71.89558023768086,
+    "n_moves": 445
+   }
+  },
+  {
+   "user": "henningr",
+   "actual": 1270.25,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1875.7591553357158,
+    "edge": false,
+    "boot_sd": 58.804950812222295,
+    "n_moves": 678
+   },
+   "b_all": {
+    "raw": 1882.4229722138207,
+    "edge": false,
+    "boot_sd": 56.56974785274304,
+    "n_moves": 678
+   },
+   "a_no_tt": {
+    "raw": 1904.725335897373,
+    "edge": false,
+    "boot_sd": 58.27630525831512,
+    "n_moves": 583
+   },
+   "b_no_tt": {
+    "raw": 1915.3106563649342,
+    "edge": false,
+    "boot_sd": 54.176525496487876,
+    "n_moves": 583
+   }
+  },
+  {
+   "user": "korchnoispetmonkey",
+   "actual": 1284.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1600.0122699386507,
+    "edge": false,
+    "boot_sd": 82.75063773675406,
+    "n_moves": 523
+   },
+   "b_all": {
+    "raw": 1539.8801707156874,
+    "edge": false,
+    "boot_sd": 70.45973738838646,
+    "n_moves": 523
+   },
+   "a_no_tt": {
+    "raw": 1591.5929750788468,
+    "edge": false,
+    "boot_sd": 83.8791231982442,
+    "n_moves": 482
+   },
+   "b_no_tt": {
+    "raw": 1534.8463717585557,
+    "edge": false,
+    "boot_sd": 73.25932561496904,
+    "n_moves": 482
+   }
+  },
+  {
+   "user": "karthikrs",
+   "actual": 1361.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1907.8744460563162,
+    "edge": false,
+    "boot_sd": 42.04966031420318,
+    "n_moves": 689
+   },
+   "b_all": {
+    "raw": 1899.6125004484963,
+    "edge": false,
+    "boot_sd": 42.73984172314297,
+    "n_moves": 689
+   },
+   "a_no_tt": {
+    "raw": 1921.765393202158,
+    "edge": false,
+    "boot_sd": 39.80845681300577,
+    "n_moves": 653
+   },
+   "b_no_tt": {
+    "raw": 1915.5913978494652,
+    "edge": false,
+    "boot_sd": 40.009844413155804,
+    "n_moves": 653
+   }
+  },
+  {
+   "user": "shpici87",
+   "actual": 1501.7,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1804.0815031103232,
+    "edge": false,
+    "boot_sd": 45.31070146737273,
+    "n_moves": 678
+   },
+   "b_all": {
+    "raw": 1797.1320586927498,
+    "edge": false,
+    "boot_sd": 44.91913798106472,
+    "n_moves": 678
+   },
+   "a_no_tt": {
+    "raw": 1832.140312414364,
+    "edge": false,
+    "boot_sd": 46.395732576962565,
+    "n_moves": 611
+   },
+   "b_no_tt": {
+    "raw": 1825.014607626454,
+    "edge": false,
+    "boot_sd": 43.44732931319891,
+    "n_moves": 611
+   }
+  },
+  {
+   "user": "kangway",
+   "actual": 1505.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1472.2802818325845,
+    "edge": false,
+    "boot_sd": 37.823809143694824,
+    "n_moves": 668
+   },
+   "b_all": {
+    "raw": 1408.3516196447254,
+    "edge": false,
+    "boot_sd": 41.96705580906547,
+    "n_moves": 668
+   },
+   "a_no_tt": {
+    "raw": 1485.8915920213417,
+    "edge": false,
+    "boot_sd": 29.59872020435737,
+    "n_moves": 570
+   },
+   "b_no_tt": {
+    "raw": 1413.5053026955381,
+    "edge": false,
+    "boot_sd": 37.985044362792735,
+    "n_moves": 570
+   }
+  },
+  {
+   "user": "babalumpat",
+   "actual": 1578.15,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1694.2010474790566,
+    "edge": false,
+    "boot_sd": 25.148807115834483,
+    "n_moves": 716
+   },
+   "b_all": {
+    "raw": 1678.8584819264147,
+    "edge": false,
+    "boot_sd": 29.984131351714826,
+    "n_moves": 716
+   },
+   "a_no_tt": {
+    "raw": 1690.041249263406,
+    "edge": false,
+    "boot_sd": 24.951926466530185,
+    "n_moves": 604
+   },
+   "b_no_tt": {
+    "raw": 1674.8674038555619,
+    "edge": false,
+    "boot_sd": 27.870719846134985,
+    "n_moves": 604
+   }
+  },
+  {
+   "user": "teekay230",
+   "actual": 1596.4,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1659.2742477162856,
+    "edge": false,
+    "boot_sd": 58.94718340308381,
+    "n_moves": 671
+   },
+   "b_all": {
+    "raw": 1655.8752620545047,
+    "edge": false,
+    "boot_sd": 62.93686397679516,
+    "n_moves": 671
+   },
+   "a_no_tt": {
+    "raw": 1665.9009338481683,
+    "edge": false,
+    "boot_sd": 56.52230654424387,
+    "n_moves": 590
+   },
+   "b_no_tt": {
+    "raw": 1666.5385519723602,
+    "edge": false,
+    "boot_sd": 60.225947062443154,
+    "n_moves": 590
+   }
+  },
+  {
+   "user": "falcor1234",
+   "actual": 1620.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1929.343826413123,
+    "edge": false,
+    "boot_sd": 54.62872016004201,
+    "n_moves": 653
+   },
+   "b_all": {
+    "raw": 1926.544635377754,
+    "edge": false,
+    "boot_sd": 55.03112597140574,
+    "n_moves": 653
+   },
+   "a_no_tt": {
+    "raw": 1965.3624784164576,
+    "edge": false,
+    "boot_sd": 51.01124587408261,
+    "n_moves": 534
+   },
+   "b_no_tt": {
+    "raw": 1962.6171714981058,
+    "edge": false,
+    "boot_sd": 53.34055709209831,
+    "n_moves": 534
+   }
+  },
+  {
+   "user": "m14ltf",
+   "actual": 1645.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1605.1112243165203,
+    "edge": false,
+    "boot_sd": 40.04449638923575,
+    "n_moves": 613
+   },
+   "b_all": {
+    "raw": 1559.707211142451,
+    "edge": false,
+    "boot_sd": 53.38222326323693,
+    "n_moves": 613
+   },
+   "a_no_tt": {
+    "raw": 1609.576966182199,
+    "edge": false,
+    "boot_sd": 40.563806227182866,
+    "n_moves": 597
+   },
+   "b_no_tt": {
+    "raw": 1566.7938530931253,
+    "edge": false,
+    "boot_sd": 54.307070926297634,
+    "n_moves": 597
+   }
+  },
+  {
+   "user": "muhammadhaditya",
+   "actual": 1653.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1776.5960060940683,
+    "edge": false,
+    "boot_sd": 32.09761885427253,
+    "n_moves": 693
+   },
+   "b_all": {
+    "raw": 1780.127261547633,
+    "edge": false,
+    "boot_sd": 36.794829475397,
+    "n_moves": 693
+   },
+   "a_no_tt": {
+    "raw": 1797.4031495527386,
+    "edge": false,
+    "boot_sd": 33.0030365534961,
+    "n_moves": 651
+   },
+   "b_no_tt": {
+    "raw": 1802.4210776168995,
+    "edge": false,
+    "boot_sd": 37.55012663205563,
+    "n_moves": 651
+   }
+  },
+  {
+   "user": "3bd-elrahman_tamer",
+   "actual": 1700.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2037.713972929937,
+    "edge": false,
+    "boot_sd": 70.9122654280791,
+    "n_moves": 554
+   },
+   "b_all": {
+    "raw": 2019.6925329428987,
+    "edge": false,
+    "boot_sd": 60.62137537451567,
+    "n_moves": 554
+   },
+   "a_no_tt": {
+    "raw": 2042.8977561173715,
+    "edge": false,
+    "boot_sd": 72.8122471733472,
+    "n_moves": 522
+   },
+   "b_no_tt": {
+    "raw": 2022.8958764827719,
+    "edge": false,
+    "boot_sd": 61.53037228641126,
+    "n_moves": 522
+   }
+  },
+  {
+   "user": "francaputo",
+   "actual": 1809.65,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1900.1189502639206,
+    "edge": false,
+    "boot_sd": 54.27444512467776,
+    "n_moves": 756
+   },
+   "b_all": {
+    "raw": 1896.8402647683306,
+    "edge": false,
+    "boot_sd": 55.71879741327227,
+    "n_moves": 756
+   },
+   "a_no_tt": {
+    "raw": 1947.9830436297473,
+    "edge": false,
+    "boot_sd": 53.99391433169518,
+    "n_moves": 680
+   },
+   "b_no_tt": {
+    "raw": 1948.2736768497841,
+    "edge": false,
+    "boot_sd": 57.227914100928864,
+    "n_moves": 680
+   }
+  },
+  {
+   "user": "tmilliganofc",
+   "actual": 1911.85,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1962.962105364015,
+    "edge": false,
+    "boot_sd": 26.214301932309485,
+    "n_moves": 576
+   },
+   "b_all": {
+    "raw": 1966.4889762964508,
+    "edge": false,
+    "boot_sd": 26.76544780915117,
+    "n_moves": 576
+   },
+   "a_no_tt": {
+    "raw": 1968.6686430859431,
+    "edge": false,
+    "boot_sd": 29.218689668872877,
+    "n_moves": 535
+   },
+   "b_no_tt": {
+    "raw": 1971.7967361447713,
+    "edge": false,
+    "boot_sd": 29.261155124290998,
+    "n_moves": 535
+   }
+  },
+  {
+   "user": "goodplayer725",
+   "actual": 1943.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1834.88025809654,
+    "edge": false,
+    "boot_sd": 38.31470836862927,
+    "n_moves": 648
+   },
+   "b_all": {
+    "raw": 1839.2933667654459,
+    "edge": false,
+    "boot_sd": 36.980778056754126,
+    "n_moves": 648
+   },
+   "a_no_tt": {
+    "raw": 1856.5458845390444,
+    "edge": false,
+    "boot_sd": 34.81344879002254,
+    "n_moves": 583
+   },
+   "b_no_tt": {
+    "raw": 1858.4269441488334,
+    "edge": false,
+    "boot_sd": 33.78197739104102,
+    "n_moves": 583
+   }
+  },
+  {
+   "user": "yosticktocheckers",
+   "actual": 1949.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1843.310858386496,
+    "edge": false,
+    "boot_sd": 35.76052717596731,
+    "n_moves": 604
+   },
+   "b_all": {
+    "raw": 1849.6685132038556,
+    "edge": false,
+    "boot_sd": 40.839359970573604,
+    "n_moves": 604
+   },
+   "a_no_tt": {
+    "raw": 1838.094618055556,
+    "edge": false,
+    "boot_sd": 36.115537956425875,
+    "n_moves": 583
+   },
+   "b_no_tt": {
+    "raw": 1840.6905655134096,
+    "edge": false,
+    "boot_sd": 41.820134364337825,
+    "n_moves": 583
+   }
+  },
+  {
+   "user": "n_r_d_n_z",
+   "actual": 2005.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2213.561017973118,
+    "edge": false,
+    "boot_sd": 57.558651330332175,
+    "n_moves": 562
+   },
+   "b_all": {
+    "raw": 2225.734052669373,
+    "edge": false,
+    "boot_sd": 58.92266668319588,
+    "n_moves": 562
+   },
+   "a_no_tt": {
+    "raw": 2255.4282031162406,
+    "edge": false,
+    "boot_sd": 57.62545019409246,
+    "n_moves": 420
+   },
+   "b_no_tt": {
+    "raw": 2266.6500906803954,
+    "edge": false,
+    "boot_sd": 59.68655603121962,
+    "n_moves": 420
+   }
+  },
+  {
+   "user": "anthhhhhhh",
+   "actual": 2065.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1919.775418833043,
+    "edge": false,
+    "boot_sd": 57.72565355747962,
+    "n_moves": 647
+   },
+   "b_all": {
+    "raw": 1942.001033235751,
+    "edge": false,
+    "boot_sd": 52.808798489497434,
+    "n_moves": 647
+   },
+   "a_no_tt": {
+    "raw": 1932.6509075559334,
+    "edge": false,
+    "boot_sd": 55.437554962448424,
+    "n_moves": 531
+   },
+   "b_no_tt": {
+    "raw": 1945.8418103294437,
+    "edge": false,
+    "boot_sd": 53.345668946068926,
+    "n_moves": 531
+   }
+  },
+  {
+   "user": "lionel_messi_chess",
+   "actual": 2071.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1865.5639932657512,
+    "edge": false,
+    "boot_sd": 39.89405567130165,
+    "n_moves": 791
+   },
+   "b_all": {
+    "raw": 1885.640156011533,
+    "edge": false,
+    "boot_sd": 29.964262523305297,
+    "n_moves": 791
+   },
+   "a_no_tt": {
+    "raw": 1884.2085351089613,
+    "edge": false,
+    "boot_sd": 40.04513360107523,
+    "n_moves": 727
+   },
+   "b_no_tt": {
+    "raw": 1902.5535596425213,
+    "edge": false,
+    "boot_sd": 29.699161064776696,
+    "n_moves": 727
+   }
+  },
+  {
+   "user": "acciughina24",
+   "actual": 2183.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2103.2402816342747,
+    "edge": false,
+    "boot_sd": 61.38444327169506,
+    "n_moves": 510
+   },
+   "b_all": {
+    "raw": 2119.432622499375,
+    "edge": false,
+    "boot_sd": 62.06737909796975,
+    "n_moves": 510
+   },
+   "a_no_tt": {
+    "raw": 2117.1107839528904,
+    "edge": false,
+    "boot_sd": 61.91926278942618,
+    "n_moves": 441
+   },
+   "b_no_tt": {
+    "raw": 2130.90423772854,
+    "edge": false,
+    "boot_sd": 66.0456191436245,
+    "n_moves": 441
+   }
+  },
+  {
+   "user": "crocmonstaaa",
+   "actual": 2242.3,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2231.3132970229885,
+    "edge": false,
+    "boot_sd": 48.27861548983906,
+    "n_moves": 589
+   },
+   "b_all": {
+    "raw": 2214.2357689239248,
+    "edge": false,
+    "boot_sd": 50.072913914308614,
+    "n_moves": 589
+   },
+   "a_no_tt": {
+    "raw": 2261.2521946325573,
+    "edge": false,
+    "boot_sd": 60.14856189027934,
+    "n_moves": 448
+   },
+   "b_no_tt": {
+    "raw": 2242.5511533450835,
+    "edge": false,
+    "boot_sd": 57.08969830957858,
+    "n_moves": 448
+   }
+  },
+  {
+   "user": "wouwou24",
+   "actual": 2258.75,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2200.9664188669567,
+    "edge": false,
+    "boot_sd": 62.32872395437289,
+    "n_moves": 527
+   },
+   "b_all": {
+    "raw": 2201.50067236989,
+    "edge": false,
+    "boot_sd": 66.87700630208043,
+    "n_moves": 527
+   },
+   "a_no_tt": {
+    "raw": 2217.0093027040216,
+    "edge": false,
+    "boot_sd": 63.96333539426048,
+    "n_moves": 452
+   },
+   "b_no_tt": {
+    "raw": 2210.8249838870333,
+    "edge": false,
+    "boot_sd": 68.92724346202036,
+    "n_moves": 452
+   }
+  },
+  {
+   "user": "dachfadi",
+   "actual": 2281.9,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2103.6083391145016,
+    "edge": false,
+    "boot_sd": 39.49335584159715,
+    "n_moves": 665
+   },
+   "b_all": {
+    "raw": 2091.1887972325712,
+    "edge": false,
+    "boot_sd": 42.25172650555046,
+    "n_moves": 665
+   },
+   "a_no_tt": {
+    "raw": 2091.8005113093036,
+    "edge": false,
+    "boot_sd": 40.19574227035492,
+    "n_moves": 586
+   },
+   "b_no_tt": {
+    "raw": 2086.6936503921065,
+    "edge": false,
+    "boot_sd": 44.65371856380576,
+    "n_moves": 586
+   }
+  },
+  {
+   "user": "gm_rudissimo",
+   "actual": 2295.95,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2058.274748242454,
+    "edge": false,
+    "boot_sd": 32.61334080665939,
+    "n_moves": 680
+   },
+   "b_all": {
+    "raw": 2065.414488141246,
+    "edge": false,
+    "boot_sd": 38.085721050900794,
+    "n_moves": 680
+   },
+   "a_no_tt": {
+    "raw": 2063.6893261895757,
+    "edge": false,
+    "boot_sd": 35.14774613967456,
+    "n_moves": 616
+   },
+   "b_no_tt": {
+    "raw": 2073.077518929492,
+    "edge": false,
+    "boot_sd": 39.88821292932571,
+    "n_moves": 616
+   }
+  }
+ ],
+ "chesscom_bullet": [
+  {
+   "user": "sicilianthinker",
+   "actual": 517.8,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1099.0317420223953,
+    "edge": false,
+    "boot_sd": 45.621221587581964,
+    "n_moves": 469
+   },
+   "b_all": {
+    "raw": 1059.358013457535,
+    "edge": false,
+    "boot_sd": 39.57507732358912,
+    "n_moves": 469
+   },
+   "a_no_tt": {
+    "raw": 1156.0225420966876,
+    "edge": false,
+    "boot_sd": 58.608496982286404,
+    "n_moves": 302
+   },
+   "b_no_tt": {
+    "raw": 1083.7309238260204,
+    "edge": false,
+    "boot_sd": 48.92209783816121,
+    "n_moves": 302
+   }
+  },
+  {
+   "user": "kuuhaku775",
+   "actual": 551.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 967.9330212459538,
+    "edge": false,
+    "boot_sd": 53.720599120469764,
+    "n_moves": 448
+   },
+   "b_all": {
+    "raw": 980.2372753431771,
+    "edge": false,
+    "boot_sd": 46.68183837073178,
+    "n_moves": 448
+   },
+   "a_no_tt": {
+    "raw": 1003.4591194968549,
+    "edge": false,
+    "boot_sd": 55.07788466487013,
+    "n_moves": 205
+   },
+   "b_no_tt": {
+    "raw": 987.6948022700649,
+    "edge": false,
+    "boot_sd": 55.51615045904625,
+    "n_moves": 205
+   }
+  },
+  {
+   "user": "bratessss",
+   "actual": 579.35,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 895.341184004555,
+    "edge": false,
+    "boot_sd": 30.820489135971275,
+    "n_moves": 526
+   },
+   "b_all": {
+    "raw": 888.0501322584706,
+    "edge": false,
+    "boot_sd": 38.303694611061786,
+    "n_moves": 526
+   },
+   "a_no_tt": {
+    "raw": 946.1684926803393,
+    "edge": false,
+    "boot_sd": 61.94916857941596,
+    "n_moves": 236
+   },
+   "b_no_tt": {
+    "raw": 957.4710763465434,
+    "edge": false,
+    "boot_sd": 60.860019706651414,
+    "n_moves": 236
+   }
+  },
+  {
+   "user": "joshiboysupreme",
+   "actual": 709.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1250.264812975832,
+    "edge": false,
+    "boot_sd": 62.49907407174241,
+    "n_moves": 535
+   },
+   "b_all": {
+    "raw": 1218.9595829220705,
+    "edge": false,
+    "boot_sd": 43.45481241263806,
+    "n_moves": 535
+   },
+   "a_no_tt": {
+    "raw": 1276.1641580432706,
+    "edge": false,
+    "boot_sd": 56.84876803758201,
+    "n_moves": 417
+   },
+   "b_no_tt": {
+    "raw": 1250.0200367340187,
+    "edge": false,
+    "boot_sd": 43.085757580444856,
+    "n_moves": 417
+   }
+  },
+  {
+   "user": "malmatjon",
+   "actual": 714.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1063.9438146292891,
+    "edge": false,
+    "boot_sd": 41.06817612880779,
+    "n_moves": 594
+   },
+   "b_all": {
+    "raw": 1016.9343590797641,
+    "edge": false,
+    "boot_sd": 48.64279234836469,
+    "n_moves": 594
+   },
+   "a_no_tt": {
+    "raw": 1065.497300389245,
+    "edge": false,
+    "boot_sd": 40.073307584462874,
+    "n_moves": 576
+   },
+   "b_no_tt": {
+    "raw": 1016.8336615313331,
+    "edge": false,
+    "boot_sd": 48.92870152066703,
+    "n_moves": 576
+   }
+  },
+  {
+   "user": "mostlikelyinthebathroom",
+   "actual": 760.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1799.9413205429128,
+    "edge": false,
+    "boot_sd": 44.15140797276341,
+    "n_moves": 458
+   },
+   "b_all": {
+    "raw": 1761.632842937723,
+    "edge": false,
+    "boot_sd": 43.77509459122832,
+    "n_moves": 458
+   },
+   "a_no_tt": {
+    "raw": 1804.074949682121,
+    "edge": false,
+    "boot_sd": 40.35568205299699,
+    "n_moves": 347
+   },
+   "b_no_tt": {
+    "raw": 1765.3683617410868,
+    "edge": false,
+    "boot_sd": 43.170622087716325,
+    "n_moves": 347
+   }
+  },
+  {
+   "user": "devme24",
+   "actual": 927.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1108.7141429650733,
+    "edge": false,
+    "boot_sd": 53.65971674554348,
+    "n_moves": 674
+   },
+   "b_all": {
+    "raw": 1163.947985549198,
+    "edge": false,
+    "boot_sd": 51.12687121980058,
+    "n_moves": 674
+   },
+   "a_no_tt": {
+    "raw": 1244.2873890916853,
+    "edge": false,
+    "boot_sd": 76.03789716897477,
+    "n_moves": 311
+   },
+   "b_no_tt": {
+    "raw": 1258.982014893912,
+    "edge": false,
+    "boot_sd": 42.67417319889091,
+    "n_moves": 311
+   }
+  },
+  {
+   "user": "leonardo0247",
+   "actual": 929.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1303.0113689749103,
+    "edge": false,
+    "boot_sd": 54.125732053442924,
+    "n_moves": 477
+   },
+   "b_all": {
+    "raw": 1304.3537351204402,
+    "edge": false,
+    "boot_sd": 48.30553185532705,
+    "n_moves": 477
+   },
+   "a_no_tt": {
+    "raw": 1333.7890961757284,
+    "edge": false,
+    "boot_sd": 39.10426741747656,
+    "n_moves": 313
+   },
+   "b_no_tt": {
+    "raw": 1325.4169716112574,
+    "edge": false,
+    "boot_sd": 39.98908553040867,
+    "n_moves": 313
+   }
+  },
+  {
+   "user": "5949h",
+   "actual": 961.5,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1443.2243334806337,
+    "edge": false,
+    "boot_sd": 46.947525693560785,
+    "n_moves": 520
+   },
+   "b_all": {
+    "raw": 1432.1111675249688,
+    "edge": false,
+    "boot_sd": 44.31624792634123,
+    "n_moves": 520
+   },
+   "a_no_tt": {
+    "raw": 1438.747837528327,
+    "edge": false,
+    "boot_sd": 37.82784446483336,
+    "n_moves": 436
+   },
+   "b_no_tt": {
+    "raw": 1431.1845422178342,
+    "edge": false,
+    "boot_sd": 41.84810793221913,
+    "n_moves": 436
+   }
+  },
+  {
+   "user": "armannader1",
+   "actual": 1109.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1162.166055129333,
+    "edge": false,
+    "boot_sd": 34.42373316264653,
+    "n_moves": 568
+   },
+   "b_all": {
+    "raw": 1145.959399212224,
+    "edge": false,
+    "boot_sd": 40.91143467473466,
+    "n_moves": 568
+   },
+   "a_no_tt": {
+    "raw": 1174.6248254430302,
+    "edge": false,
+    "boot_sd": 37.542973254479676,
+    "n_moves": 385
+   },
+   "b_no_tt": {
+    "raw": 1147.980248842266,
+    "edge": false,
+    "boot_sd": 42.159660346489254,
+    "n_moves": 385
+   }
+  },
+  {
+   "user": "abyss_3",
+   "actual": 1142.15,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1390.3998974621888,
+    "edge": false,
+    "boot_sd": 50.920607547119765,
+    "n_moves": 573
+   },
+   "b_all": {
+    "raw": 1422.2826855123685,
+    "edge": false,
+    "boot_sd": 48.875178092806074,
+    "n_moves": 573
+   },
+   "a_no_tt": {
+    "raw": 1400.340398652443,
+    "edge": false,
+    "boot_sd": 50.062734767363914,
+    "n_moves": 330
+   },
+   "b_no_tt": {
+    "raw": 1424.780502573415,
+    "edge": false,
+    "boot_sd": 45.709717082227996,
+    "n_moves": 330
+   }
+  },
+  {
+   "user": "janrichardreyes",
+   "actual": 1144.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1331.9464800718645,
+    "edge": false,
+    "boot_sd": 45.99657240782432,
+    "n_moves": 522
+   },
+   "b_all": {
+    "raw": 1315.4410480349343,
+    "edge": false,
+    "boot_sd": 55.20555972412496,
+    "n_moves": 522
+   },
+   "a_no_tt": {
+    "raw": 1321.1543251610142,
+    "edge": false,
+    "boot_sd": 43.44593520773108,
+    "n_moves": 300
+   },
+   "b_no_tt": {
+    "raw": 1298.224292755385,
+    "edge": false,
+    "boot_sd": 50.6283823777782,
+    "n_moves": 300
+   }
+  },
+  {
+   "user": "szerkisiel",
+   "actual": 1228.05,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1220.9200900393907,
+    "edge": false,
+    "boot_sd": 40.7437518973871,
+    "n_moves": 518
+   },
+   "b_all": {
+    "raw": 1234.177245624157,
+    "edge": false,
+    "boot_sd": 52.32916475139625,
+    "n_moves": 518
+   },
+   "a_no_tt": {
+    "raw": 1261.613484464373,
+    "edge": false,
+    "boot_sd": 53.92367967742979,
+    "n_moves": 313
+   },
+   "b_no_tt": {
+    "raw": 1251.9486953649644,
+    "edge": false,
+    "boot_sd": 62.81370005689466,
+    "n_moves": 313
+   }
+  },
+  {
+   "user": "rampagedgod",
+   "actual": 1229.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1560.5376213959426,
+    "edge": false,
+    "boot_sd": 43.973665139503524,
+    "n_moves": 447
+   },
+   "b_all": {
+    "raw": 1560.7482134144593,
+    "edge": false,
+    "boot_sd": 45.07302336569707,
+    "n_moves": 447
+   },
+   "a_no_tt": {
+    "raw": 1594.301136133911,
+    "edge": false,
+    "boot_sd": 48.65632920552651,
+    "n_moves": 273
+   },
+   "b_no_tt": {
+    "raw": 1588.2919639424097,
+    "edge": false,
+    "boot_sd": 53.29243380595522,
+    "n_moves": 273
+   }
+  },
+  {
+   "user": "adrians2209",
+   "actual": 1231.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1299.078457644783,
+    "edge": false,
+    "boot_sd": 44.22826251950376,
+    "n_moves": 602
+   },
+   "b_all": {
+    "raw": 1257.8291145196176,
+    "edge": false,
+    "boot_sd": 56.98297726031329,
+    "n_moves": 602
+   },
+   "a_no_tt": {
+    "raw": 1354.7969081539852,
+    "edge": false,
+    "boot_sd": 53.334048791770265,
+    "n_moves": 347
+   },
+   "b_no_tt": {
+    "raw": 1327.9101772287866,
+    "edge": false,
+    "boot_sd": 61.084618319806545,
+    "n_moves": 347
+   }
+  },
+  {
+   "user": "dancile",
+   "actual": 1473.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1469.2805939580123,
+    "edge": false,
+    "boot_sd": 98.45789282016796,
+    "n_moves": 531
+   },
+   "b_all": {
+    "raw": 1502.1127975163818,
+    "edge": false,
+    "boot_sd": 117.44837902067164,
+    "n_moves": 531
+   },
+   "a_no_tt": {
+    "raw": 1613.0505976748002,
+    "edge": false,
+    "boot_sd": 107.47073902773728,
+    "n_moves": 337
+   },
+   "b_no_tt": {
+    "raw": 1642.8900629496363,
+    "edge": false,
+    "boot_sd": 107.13492480967096,
+    "n_moves": 337
+   }
+  },
+  {
+   "user": "elduns",
+   "actual": 1504.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1508.9328236621127,
+    "edge": false,
+    "boot_sd": 38.663791342262954,
+    "n_moves": 579
+   },
+   "b_all": {
+    "raw": 1469.561405362011,
+    "edge": false,
+    "boot_sd": 45.822126440118986,
+    "n_moves": 579
+   },
+   "a_no_tt": {
+    "raw": 1526.7298187808892,
+    "edge": false,
+    "boot_sd": 43.75460852226629,
+    "n_moves": 379
+   },
+   "b_no_tt": {
+    "raw": 1484.874497295796,
+    "edge": false,
+    "boot_sd": 48.28874964878531,
+    "n_moves": 379
+   }
+  },
+  {
+   "user": "donhon_1",
+   "actual": 1538.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1573.6796185046558,
+    "edge": false,
+    "boot_sd": 38.63439315413666,
+    "n_moves": 652
+   },
+   "b_all": {
+    "raw": 1547.6705168742342,
+    "edge": false,
+    "boot_sd": 43.1888245984219,
+    "n_moves": 652
+   },
+   "a_no_tt": {
+    "raw": 1629.0112077864628,
+    "edge": false,
+    "boot_sd": 40.12201831195202,
+    "n_moves": 367
+   },
+   "b_no_tt": {
+    "raw": 1610.1578116780634,
+    "edge": false,
+    "boot_sd": 44.18011754578124,
+    "n_moves": 367
+   }
+  },
+  {
+   "user": "b3acoc",
+   "actual": 1631.95,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1513.415065424971,
+    "edge": false,
+    "boot_sd": 64.15758221166853,
+    "n_moves": 651
+   },
+   "b_all": {
+    "raw": 1462.208280051156,
+    "edge": false,
+    "boot_sd": 72.56773519166376,
+    "n_moves": 651
+   },
+   "a_no_tt": {
+    "raw": 1525.6032018296232,
+    "edge": false,
+    "boot_sd": 95.37351824817115,
+    "n_moves": 331
+   },
+   "b_no_tt": {
+    "raw": 1459.299097848723,
+    "edge": false,
+    "boot_sd": 115.45285362861135,
+    "n_moves": 331
+   }
+  },
+  {
+   "user": "mekdi2000",
+   "actual": 1632.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1491.9844173021656,
+    "edge": false,
+    "boot_sd": 58.379284974313116,
+    "n_moves": 616
+   },
+   "b_all": {
+    "raw": 1399.7167662089785,
+    "edge": false,
+    "boot_sd": 69.46579186643494,
+    "n_moves": 616
+   },
+   "a_no_tt": {
+    "raw": 1602.6114817415748,
+    "edge": false,
+    "boot_sd": 52.502606267650826,
+    "n_moves": 392
+   },
+   "b_no_tt": {
+    "raw": 1538.332092622339,
+    "edge": false,
+    "boot_sd": 77.36229517154669,
+    "n_moves": 392
+   }
+  },
+  {
+   "user": "amerricke",
+   "actual": 1635.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1633.7112633661093,
+    "edge": false,
+    "boot_sd": 67.78290680706313,
+    "n_moves": 640
+   },
+   "b_all": {
+    "raw": 1694.1797586520925,
+    "edge": false,
+    "boot_sd": 65.68742934077967,
+    "n_moves": 640
+   },
+   "a_no_tt": {
+    "raw": 1826.5431618276632,
+    "edge": false,
+    "boot_sd": 74.03971002263,
+    "n_moves": 301
+   },
+   "b_no_tt": {
+    "raw": 1841.872396235142,
+    "edge": false,
+    "boot_sd": 74.82283516100665,
+    "n_moves": 301
+   }
+  },
+  {
+   "user": "prodigioushare",
+   "actual": 1855.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1506.6127260014,
+    "edge": false,
+    "boot_sd": 93.39015667846634,
+    "n_moves": 448
+   },
+   "b_all": {
+    "raw": 1561.19328402958,
+    "edge": false,
+    "boot_sd": 102.28970481961476,
+    "n_moves": 448
+   },
+   "a_no_tt": {
+    "raw": 1688.9879890593418,
+    "edge": false,
+    "boot_sd": 116.06452957260448,
+    "n_moves": 277
+   },
+   "b_no_tt": {
+    "raw": 1705.666204462374,
+    "edge": false,
+    "boot_sd": 129.9099634931742,
+    "n_moves": 277
+   }
+  },
+  {
+   "user": "syskas420",
+   "actual": 1936.25,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1652.1561221277916,
+    "edge": false,
+    "boot_sd": 71.45934568063106,
+    "n_moves": 607
+   },
+   "b_all": {
+    "raw": 1696.9265813511593,
+    "edge": false,
+    "boot_sd": 62.73581646229467,
+    "n_moves": 607
+   },
+   "a_no_tt": {
+    "raw": 1782.4406085950689,
+    "edge": false,
+    "boot_sd": 56.97954111298048,
+    "n_moves": 360
+   },
+   "b_no_tt": {
+    "raw": 1810.642328224556,
+    "edge": false,
+    "boot_sd": 48.83794646049689,
+    "n_moves": 360
+   }
+  },
+  {
+   "user": "vozviyer",
+   "actual": 1965.4,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1726.371208017337,
+    "edge": false,
+    "boot_sd": 130.95178467351033,
+    "n_moves": 560
+   },
+   "b_all": {
+    "raw": 1772.5418816710303,
+    "edge": false,
+    "boot_sd": 104.24221170348576,
+    "n_moves": 560
+   },
+   "a_no_tt": {
+    "raw": 1891.3454202755495,
+    "edge": false,
+    "boot_sd": 62.932426932606134,
+    "n_moves": 314
+   },
+   "b_no_tt": {
+    "raw": 1897.8073741093215,
+    "edge": false,
+    "boot_sd": 69.06893435944683,
+    "n_moves": 314
+   }
+  },
+  {
+   "user": "babayflex",
+   "actual": 2067.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2146.0843425680478,
+    "edge": false,
+    "boot_sd": 25.3550661305601,
+    "n_moves": 611
+   },
+   "b_all": {
+    "raw": 2122.112534867503,
+    "edge": false,
+    "boot_sd": 30.9510599632588,
+    "n_moves": 611
+   },
+   "a_no_tt": {
+    "raw": 2149.0677256579083,
+    "edge": false,
+    "boot_sd": 31.867583556750933,
+    "n_moves": 435
+   },
+   "b_no_tt": {
+    "raw": 2130.982294317219,
+    "edge": false,
+    "boot_sd": 38.27703711599422,
+    "n_moves": 435
+   }
+  },
+  {
+   "user": "koustavtheking",
+   "actual": 2107.5,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2297.6670672448936,
+    "edge": false,
+    "boot_sd": 131.6996699149821,
+    "n_moves": 523
+   },
+   "b_all": {
+    "raw": 2300.1843204718643,
+    "edge": false,
+    "boot_sd": 110.3307622743918,
+    "n_moves": 523
+   },
+   "a_no_tt": {
+    "raw": 2440.0393850844857,
+    "edge": false,
+    "boot_sd": 94.14748444273359,
+    "n_moves": 263
+   },
+   "b_no_tt": {
+    "raw": 2432.0675567228436,
+    "edge": false,
+    "boot_sd": 98.85790974061246,
+    "n_moves": 263
+   }
+  },
+  {
+   "user": "3chanss",
+   "actual": 2231.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 0.0,
+    "n_moves": 568
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 0.0,
+    "n_moves": 568
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 41.18688249291345,
+    "n_moves": 320
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 23.901436854389168,
+    "n_moves": 320
+   }
+  },
+  {
+   "user": "zencan1",
+   "actual": 2235.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2014.4417542508131,
+    "edge": false,
+    "boot_sd": 310.2140085986998,
+    "n_moves": 658
+   },
+   "b_all": {
+    "raw": 2295.373291272353,
+    "edge": false,
+    "boot_sd": 225.3889218949611,
+    "n_moves": 658
+   },
+   "a_no_tt": {
+    "raw": 1955.9565654029655,
+    "edge": false,
+    "boot_sd": 276.8301805778318,
+    "n_moves": 334
+   },
+   "b_no_tt": {
+    "raw": 2150.7226410189833,
+    "edge": false,
+    "boot_sd": 199.19847514909864,
+    "n_moves": 334
+   }
+  }
+ ],
+ "lichess_blitz": [
+  {
+   "user": "batesmchcc",
+   "actual": 711.05,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 939.5283613794022,
+    "edge": false,
+    "boot_sd": 32.55122175356806,
+    "n_moves": 401
+   },
+   "b_all": {
+    "raw": 931.6700832190717,
+    "edge": false,
+    "boot_sd": 30.672444519811915,
+    "n_moves": 401
+   },
+   "a_no_tt": {
+    "raw": 944.5897831505052,
+    "edge": false,
+    "boot_sd": 35.922828771776416,
+    "n_moves": 358
+   },
+   "b_no_tt": {
+    "raw": 948.8126748846695,
+    "edge": false,
+    "boot_sd": 36.25378626049001,
+    "n_moves": 358
+   }
+  },
+  {
+   "user": "bulotte",
+   "actual": 732.75,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 26.799961516789047,
+    "n_moves": 449
+   },
+   "b_all": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 27.898531672695846,
+    "n_moves": 449
+   },
+   "a_no_tt": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 26.799961516789047,
+    "n_moves": 449
+   },
+   "b_no_tt": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 27.898531672695846,
+    "n_moves": 449
+   }
+  },
+  {
+   "user": "kdrei",
+   "actual": 754.4,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 823.8908241152236,
+    "edge": false,
+    "boot_sd": 31.34551887772081,
+    "n_moves": 478
+   },
+   "b_all": {
+    "raw": 813.636820622121,
+    "edge": false,
+    "boot_sd": 33.68296757970288,
+    "n_moves": 478
+   },
+   "a_no_tt": {
+    "raw": 835.8943130934473,
+    "edge": false,
+    "boot_sd": 44.447180008609784,
+    "n_moves": 319
+   },
+   "b_no_tt": {
+    "raw": 827.5417111859958,
+    "edge": false,
+    "boot_sd": 42.055089309045115,
+    "n_moves": 319
+   }
+  },
+  {
+   "user": "clarkeybear",
+   "actual": 776.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 927.5161472377239,
+    "edge": false,
+    "boot_sd": 35.67235557601502,
+    "n_moves": 313
+   },
+   "b_all": {
+    "raw": 890.8883672640277,
+    "edge": false,
+    "boot_sd": 32.419648553835216,
+    "n_moves": 313
+   },
+   "a_no_tt": {
+    "raw": 938.2791262912127,
+    "edge": false,
+    "boot_sd": 43.60749555289509,
+    "n_moves": 278
+   },
+   "b_no_tt": {
+    "raw": 902.684628804032,
+    "edge": false,
+    "boot_sd": 37.18110463274476,
+    "n_moves": 278
+   }
+  },
+  {
+   "user": "raif_alp_2014",
+   "actual": 796.9,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 804.4579945799475,
+    "edge": false,
+    "boot_sd": 39.9198614785493,
+    "n_moves": 429
+   },
+   "b_all": {
+    "raw": 789.3320799964489,
+    "edge": false,
+    "boot_sd": 36.960680920484094,
+    "n_moves": 429
+   },
+   "a_no_tt": {
+    "raw": 780.4455068668341,
+    "edge": false,
+    "boot_sd": 24.641530579166588,
+    "n_moves": 309
+   },
+   "b_no_tt": {
+    "raw": 763.2564049728683,
+    "edge": false,
+    "boot_sd": 23.906911185631852,
+    "n_moves": 309
+   }
+  },
+  {
+   "user": "lulkekw",
+   "actual": 821.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 904.7837405185437,
+    "edge": false,
+    "boot_sd": 35.94570591826724,
+    "n_moves": 444
+   },
+   "b_all": {
+    "raw": 886.020377221178,
+    "edge": false,
+    "boot_sd": 30.381151388205897,
+    "n_moves": 444
+   },
+   "a_no_tt": {
+    "raw": 904.7837405185437,
+    "edge": false,
+    "boot_sd": 35.94570591826724,
+    "n_moves": 444
+   },
+   "b_no_tt": {
+    "raw": 886.020377221178,
+    "edge": false,
+    "boot_sd": 30.381151388205897,
+    "n_moves": 444
+   }
+  },
+  {
+   "user": "arle_v91",
+   "actual": 882.55,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1050.6583933308034,
+    "edge": false,
+    "boot_sd": 47.76239158300916,
+    "n_moves": 351
+   },
+   "b_all": {
+    "raw": 1026.2545827255883,
+    "edge": false,
+    "boot_sd": 43.11101729018751,
+    "n_moves": 351
+   },
+   "a_no_tt": {
+    "raw": 1072.8412391093884,
+    "edge": false,
+    "boot_sd": 41.72146163977821,
+    "n_moves": 282
+   },
+   "b_no_tt": {
+    "raw": 1044.9914073806067,
+    "edge": false,
+    "boot_sd": 41.36969358058551,
+    "n_moves": 282
+   }
+  },
+  {
+   "user": "bob123456789012",
+   "actual": 891.4,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 929.0496031454938,
+    "edge": false,
+    "boot_sd": 48.59135612511142,
+    "n_moves": 575
+   },
+   "b_all": {
+    "raw": 901.5322159949717,
+    "edge": false,
+    "boot_sd": 36.469054871230796,
+    "n_moves": 575
+   },
+   "a_no_tt": {
+    "raw": 920.8063248870574,
+    "edge": false,
+    "boot_sd": 39.91417450156336,
+    "n_moves": 391
+   },
+   "b_no_tt": {
+    "raw": 899.2418260631362,
+    "edge": false,
+    "boot_sd": 37.148819062969565,
+    "n_moves": 391
+   }
+  },
+  {
+   "user": "mvxds",
+   "actual": 918.75,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1407.9961798923428,
+    "edge": false,
+    "boot_sd": 79.97742640210315,
+    "n_moves": 453
+   },
+   "b_all": {
+    "raw": 1314.3744296867071,
+    "edge": false,
+    "boot_sd": 60.35880368472847,
+    "n_moves": 453
+   },
+   "a_no_tt": {
+    "raw": 1425.3733901376045,
+    "edge": false,
+    "boot_sd": 82.80456052712464,
+    "n_moves": 395
+   },
+   "b_no_tt": {
+    "raw": 1318.370255397205,
+    "edge": false,
+    "boot_sd": 62.80186240185725,
+    "n_moves": 395
+   }
+  },
+  {
+   "user": "deineleber",
+   "actual": 999.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1000.4615644012316,
+    "edge": false,
+    "boot_sd": 23.226887752529944,
+    "n_moves": 378
+   },
+   "b_all": {
+    "raw": 974.5700118795512,
+    "edge": false,
+    "boot_sd": 28.36267385294276,
+    "n_moves": 378
+   },
+   "a_no_tt": {
+    "raw": 1001.6554433221106,
+    "edge": false,
+    "boot_sd": 29.047111201969,
+    "n_moves": 283
+   },
+   "b_no_tt": {
+    "raw": 968.683227082875,
+    "edge": false,
+    "boot_sd": 35.44464330973934,
+    "n_moves": 283
+   }
+  },
+  {
+   "user": "wilhem_dada",
+   "actual": 1088.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1001.0737801954825,
+    "edge": false,
+    "boot_sd": 34.08787259165959,
+    "n_moves": 559
+   },
+   "b_all": {
+    "raw": 981.8877741541995,
+    "edge": false,
+    "boot_sd": 34.99518342876903,
+    "n_moves": 559
+   },
+   "a_no_tt": {
+    "raw": 998.077630918521,
+    "edge": false,
+    "boot_sd": 38.45519807976814,
+    "n_moves": 485
+   },
+   "b_no_tt": {
+    "raw": 977.1886424232424,
+    "edge": false,
+    "boot_sd": 37.825114898303504,
+    "n_moves": 485
+   }
+  },
+  {
+   "user": "theftcheese",
+   "actual": 1104.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1091.4605910538003,
+    "edge": false,
+    "boot_sd": 28.746784892241326,
+    "n_moves": 552
+   },
+   "b_all": {
+    "raw": 1078.9784159502453,
+    "edge": false,
+    "boot_sd": 25.707078979866612,
+    "n_moves": 552
+   },
+   "a_no_tt": {
+    "raw": 1098.4694710047966,
+    "edge": false,
+    "boot_sd": 29.715397418928635,
+    "n_moves": 529
+   },
+   "b_no_tt": {
+    "raw": 1086.5381308907877,
+    "edge": false,
+    "boot_sd": 26.36750874313152,
+    "n_moves": 529
+   }
+  },
+  {
+   "user": "mm_f_004",
+   "actual": 1119.85,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1136.9400619805601,
+    "edge": false,
+    "boot_sd": 57.4220491795681,
+    "n_moves": 388
+   },
+   "b_all": {
+    "raw": 1134.60106740817,
+    "edge": false,
+    "boot_sd": 46.762952877695426,
+    "n_moves": 388
+   },
+   "a_no_tt": {
+    "raw": 1136.9400619805601,
+    "edge": false,
+    "boot_sd": 57.4220491795681,
+    "n_moves": 388
+   },
+   "b_no_tt": {
+    "raw": 1134.60106740817,
+    "edge": false,
+    "boot_sd": 46.762952877695426,
+    "n_moves": 388
+   }
+  },
+  {
+   "user": "ibrahemmk",
+   "actual": 1122.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1111.9784478961735,
+    "edge": false,
+    "boot_sd": 40.95218731044127,
+    "n_moves": 527
+   },
+   "b_all": {
+    "raw": 1106.071535653186,
+    "edge": false,
+    "boot_sd": 42.569172834023604,
+    "n_moves": 527
+   },
+   "a_no_tt": {
+    "raw": 1096.3106250540338,
+    "edge": false,
+    "boot_sd": 53.962683827566345,
+    "n_moves": 321
+   },
+   "b_no_tt": {
+    "raw": 1092.128144633248,
+    "edge": false,
+    "boot_sd": 56.92431810844523,
+    "n_moves": 321
+   }
+  },
+  {
+   "user": "santo19471",
+   "actual": 1191.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1145.225471366353,
+    "edge": false,
+    "boot_sd": 42.51928841634668,
+    "n_moves": 487
+   },
+   "b_all": {
+    "raw": 1113.9263623515599,
+    "edge": false,
+    "boot_sd": 44.724813566083405,
+    "n_moves": 487
+   },
+   "a_no_tt": {
+    "raw": 1202.2270221957408,
+    "edge": false,
+    "boot_sd": 49.73839083126116,
+    "n_moves": 413
+   },
+   "b_no_tt": {
+    "raw": 1151.5459653726587,
+    "edge": false,
+    "boot_sd": 53.10697345384574,
+    "n_moves": 413
+   }
+  },
+  {
+   "user": "xylygun",
+   "actual": 1215.65,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1187.564361801921,
+    "edge": false,
+    "boot_sd": 41.524311552081855,
+    "n_moves": 438
+   },
+   "b_all": {
+    "raw": 1158.9847579998188,
+    "edge": false,
+    "boot_sd": 36.13329163776998,
+    "n_moves": 438
+   },
+   "a_no_tt": {
+    "raw": 1204.6573886955978,
+    "edge": false,
+    "boot_sd": 40.23197687077301,
+    "n_moves": 382
+   },
+   "b_no_tt": {
+    "raw": 1179.4736585127662,
+    "edge": false,
+    "boot_sd": 37.99982629919556,
+    "n_moves": 382
+   }
+  },
+  {
+   "user": "arsimd",
+   "actual": 1227.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1229.7368378979006,
+    "edge": false,
+    "boot_sd": 31.817089940379347,
+    "n_moves": 531
+   },
+   "b_all": {
+    "raw": 1237.5166090884943,
+    "edge": false,
+    "boot_sd": 43.26870180642205,
+    "n_moves": 531
+   },
+   "a_no_tt": {
+    "raw": 1226.2757976753921,
+    "edge": false,
+    "boot_sd": 29.525433025039327,
+    "n_moves": 525
+   },
+   "b_no_tt": {
+    "raw": 1232.8375694552901,
+    "edge": false,
+    "boot_sd": 41.317583654872585,
+    "n_moves": 525
+   }
+  },
+  {
+   "user": "yallaaaaah",
+   "actual": 1275.5,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1617.2066075939213,
+    "edge": false,
+    "boot_sd": 59.48245506774746,
+    "n_moves": 444
+   },
+   "b_all": {
+    "raw": 1537.5047174666345,
+    "edge": false,
+    "boot_sd": 57.51787290391488,
+    "n_moves": 444
+   },
+   "a_no_tt": {
+    "raw": 1617.2066075939213,
+    "edge": false,
+    "boot_sd": 59.48245506774746,
+    "n_moves": 444
+   },
+   "b_no_tt": {
+    "raw": 1537.5047174666345,
+    "edge": false,
+    "boot_sd": 57.51787290391488,
+    "n_moves": 444
+   }
+  },
+  {
+   "user": "johan_91",
+   "actual": 1293.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1285.4460449835735,
+    "edge": false,
+    "boot_sd": 45.97362261738106,
+    "n_moves": 564
+   },
+   "b_all": {
+    "raw": 1266.7135916282523,
+    "edge": false,
+    "boot_sd": 45.719319009621415,
+    "n_moves": 564
+   },
+   "a_no_tt": {
+    "raw": 1289.1322486441388,
+    "edge": false,
+    "boot_sd": 45.58425619855578,
+    "n_moves": 552
+   },
+   "b_no_tt": {
+    "raw": 1271.4504853392334,
+    "edge": false,
+    "boot_sd": 46.74866225820512,
+    "n_moves": 552
+   }
+  },
+  {
+   "user": "uglytuco",
+   "actual": 1302.65,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1481.1994814701825,
+    "edge": false,
+    "boot_sd": 44.14420250292654,
+    "n_moves": 442
+   },
+   "b_all": {
+    "raw": 1449.6196979791196,
+    "edge": false,
+    "boot_sd": 36.445089072398524,
+    "n_moves": 442
+   },
+   "a_no_tt": {
+    "raw": 1525.17574502954,
+    "edge": false,
+    "boot_sd": 39.82166237717502,
+    "n_moves": 377
+   },
+   "b_no_tt": {
+    "raw": 1493.9250218524369,
+    "edge": false,
+    "boot_sd": 38.74613668872134,
+    "n_moves": 377
+   }
+  },
+  {
+   "user": "gufeld79",
+   "actual": 1452.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1972.9025053408477,
+    "edge": false,
+    "boot_sd": 46.35237127971841,
+    "n_moves": 336
+   },
+   "b_all": {
+    "raw": 1988.611691292128,
+    "edge": false,
+    "boot_sd": 45.61048503924535,
+    "n_moves": 336
+   },
+   "a_no_tt": {
+    "raw": 1971.3537031543601,
+    "edge": false,
+    "boot_sd": 47.513125663798,
+    "n_moves": 307
+   },
+   "b_no_tt": {
+    "raw": 1988.6249738985177,
+    "edge": false,
+    "boot_sd": 46.762627367417096,
+    "n_moves": 307
+   }
+  },
+  {
+   "user": "campeon2004",
+   "actual": 1475.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1614.128385327391,
+    "edge": false,
+    "boot_sd": 73.61947762262317,
+    "n_moves": 337
+   },
+   "b_all": {
+    "raw": 1610.3997170145028,
+    "edge": false,
+    "boot_sd": 69.06402704928358,
+    "n_moves": 337
+   },
+   "a_no_tt": {
+    "raw": 1655.473379274021,
+    "edge": false,
+    "boot_sd": 57.96673730485387,
+    "n_moves": 303
+   },
+   "b_no_tt": {
+    "raw": 1655.4945848375467,
+    "edge": false,
+    "boot_sd": 56.95701085989136,
+    "n_moves": 303
+   }
+  },
+  {
+   "user": "fel_lur_ian",
+   "actual": 1486.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1662.7929271410321,
+    "edge": false,
+    "boot_sd": 83.92641496732217,
+    "n_moves": 622
+   },
+   "b_all": {
+    "raw": 1659.3345358500394,
+    "edge": false,
+    "boot_sd": 89.18229643393146,
+    "n_moves": 622
+   },
+   "a_no_tt": {
+    "raw": 1707.9640915829343,
+    "edge": false,
+    "boot_sd": 88.24527638187045,
+    "n_moves": 554
+   },
+   "b_no_tt": {
+    "raw": 1711.2324114507526,
+    "edge": false,
+    "boot_sd": 88.77538253999845,
+    "n_moves": 554
+   }
+  },
+  {
+   "user": "hulkcl",
+   "actual": 1488.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1436.3053527726056,
+    "edge": false,
+    "boot_sd": 48.612181157808564,
+    "n_moves": 587
+   },
+   "b_all": {
+    "raw": 1416.8765486080727,
+    "edge": false,
+    "boot_sd": 51.46891989320497,
+    "n_moves": 587
+   },
+   "a_no_tt": {
+    "raw": 1480.6280875088223,
+    "edge": false,
+    "boot_sd": 35.86544282103468,
+    "n_moves": 416
+   },
+   "b_no_tt": {
+    "raw": 1460.1520407410167,
+    "edge": false,
+    "boot_sd": 43.17544137611178,
+    "n_moves": 416
+   }
+  },
+  {
+   "user": "angelito2327x",
+   "actual": 1546.65,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1646.2683555851834,
+    "edge": false,
+    "boot_sd": 40.57329099738924,
+    "n_moves": 690
+   },
+   "b_all": {
+    "raw": 1662.5525143220839,
+    "edge": false,
+    "boot_sd": 41.77366250611615,
+    "n_moves": 690
+   },
+   "a_no_tt": {
+    "raw": 1651.828107147388,
+    "edge": false,
+    "boot_sd": 42.585353178768926,
+    "n_moves": 638
+   },
+   "b_no_tt": {
+    "raw": 1669.5867326467808,
+    "edge": false,
+    "boot_sd": 44.9594858135319,
+    "n_moves": 638
+   }
+  },
+  {
+   "user": "xevigallardo",
+   "actual": 1642.7,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1748.255714334675,
+    "edge": false,
+    "boot_sd": 52.8700637122578,
+    "n_moves": 527
+   },
+   "b_all": {
+    "raw": 1754.6627557905726,
+    "edge": false,
+    "boot_sd": 47.086142212385504,
+    "n_moves": 527
+   },
+   "a_no_tt": {
+    "raw": 1744.5051036739346,
+    "edge": false,
+    "boot_sd": 54.66105296292256,
+    "n_moves": 500
+   },
+   "b_no_tt": {
+    "raw": 1752.480540586779,
+    "edge": false,
+    "boot_sd": 49.01545488839168,
+    "n_moves": 500
+   }
+  },
+  {
+   "user": "andrew8761",
+   "actual": 1681.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1532.3835284241982,
+    "edge": false,
+    "boot_sd": 68.09759395169293,
+    "n_moves": 589
+   },
+   "b_all": {
+    "raw": 1476.9508278767114,
+    "edge": false,
+    "boot_sd": 90.39128999863568,
+    "n_moves": 589
+   },
+   "a_no_tt": {
+    "raw": 1526.4198253697552,
+    "edge": false,
+    "boot_sd": 64.8860755585338,
+    "n_moves": 527
+   },
+   "b_no_tt": {
+    "raw": 1452.4060291157584,
+    "edge": false,
+    "boot_sd": 85.86627162669271,
+    "n_moves": 527
+   }
+  },
+  {
+   "user": "saikia07",
+   "actual": 1723.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1822.7910093824066,
+    "edge": false,
+    "boot_sd": 93.15799804862793,
+    "n_moves": 457
+   },
+   "b_all": {
+    "raw": 1806.2488623539255,
+    "edge": false,
+    "boot_sd": 96.36552195476797,
+    "n_moves": 457
+   },
+   "a_no_tt": {
+    "raw": 1817.0707630494223,
+    "edge": false,
+    "boot_sd": 92.92971003010143,
+    "n_moves": 451
+   },
+   "b_no_tt": {
+    "raw": 1799.0894434062507,
+    "edge": false,
+    "boot_sd": 96.5735912079298,
+    "n_moves": 451
+   }
+  },
+  {
+   "user": "ojw24206",
+   "actual": 1730.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2001.8944318985382,
+    "edge": false,
+    "boot_sd": 57.2926526801524,
+    "n_moves": 429
+   },
+   "b_all": {
+    "raw": 2013.4627654726098,
+    "edge": false,
+    "boot_sd": 55.291470565843895,
+    "n_moves": 429
+   },
+   "a_no_tt": {
+    "raw": 2009.5291345020805,
+    "edge": false,
+    "boot_sd": 59.74963242039021,
+    "n_moves": 396
+   },
+   "b_no_tt": {
+    "raw": 2019.9059028956697,
+    "edge": false,
+    "boot_sd": 58.07838615286052,
+    "n_moves": 396
+   }
+  },
+  {
+   "user": "victor_1952",
+   "actual": 1862.75,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2010.0446468434695,
+    "edge": false,
+    "boot_sd": 45.39548848924611,
+    "n_moves": 651
+   },
+   "b_all": {
+    "raw": 2004.3490951546962,
+    "edge": false,
+    "boot_sd": 43.882567438777826,
+    "n_moves": 651
+   },
+   "a_no_tt": {
+    "raw": 2003.638383953501,
+    "edge": false,
+    "boot_sd": 48.455809199040594,
+    "n_moves": 591
+   },
+   "b_no_tt": {
+    "raw": 1998.2868070341465,
+    "edge": false,
+    "boot_sd": 46.75734450633583,
+    "n_moves": 591
+   }
+  },
+  {
+   "user": "hokum78",
+   "actual": 1872.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1921.1615947407493,
+    "edge": false,
+    "boot_sd": 48.093480647061064,
+    "n_moves": 500
+   },
+   "b_all": {
+    "raw": 1939.772879091513,
+    "edge": false,
+    "boot_sd": 53.305523101921295,
+    "n_moves": 500
+   },
+   "a_no_tt": {
+    "raw": 1949.365849381922,
+    "edge": false,
+    "boot_sd": 49.94090846312989,
+    "n_moves": 448
+   },
+   "b_no_tt": {
+    "raw": 1962.9531442663358,
+    "edge": false,
+    "boot_sd": 57.83491023211709,
+    "n_moves": 448
+   }
+  },
+  {
+   "user": "nbbarodia",
+   "actual": 1949.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2028.61766973625,
+    "edge": false,
+    "boot_sd": 32.934109668853885,
+    "n_moves": 633
+   },
+   "b_all": {
+    "raw": 2017.1824678710539,
+    "edge": false,
+    "boot_sd": 33.384292468422,
+    "n_moves": 633
+   },
+   "a_no_tt": {
+    "raw": 2037.7571066250307,
+    "edge": false,
+    "boot_sd": 32.33922326069195,
+    "n_moves": 600
+   },
+   "b_no_tt": {
+    "raw": 2027.8698909762068,
+    "edge": false,
+    "boot_sd": 32.42847446193941,
+    "n_moves": 600
+   }
+  },
+  {
+   "user": "sayyad_fattahi",
+   "actual": 1982.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1977.8679788254522,
+    "edge": false,
+    "boot_sd": 42.194101425962856,
+    "n_moves": 599
+   },
+   "b_all": {
+    "raw": 1958.2504870358073,
+    "edge": false,
+    "boot_sd": 45.5878518707899,
+    "n_moves": 599
+   },
+   "a_no_tt": {
+    "raw": 1989.4629151187137,
+    "edge": false,
+    "boot_sd": 43.964003320710134,
+    "n_moves": 519
+   },
+   "b_no_tt": {
+    "raw": 1973.8695313850935,
+    "edge": false,
+    "boot_sd": 48.505507309493794,
+    "n_moves": 519
+   }
+  },
+  {
+   "user": "horrillo69",
+   "actual": 2061.4,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2297.1883695347356,
+    "edge": false,
+    "boot_sd": 57.39114693061876,
+    "n_moves": 699
+   },
+   "b_all": {
+    "raw": 2332.0622177621676,
+    "edge": false,
+    "boot_sd": 73.71441884826868,
+    "n_moves": 699
+   },
+   "a_no_tt": {
+    "raw": 2318.296758872421,
+    "edge": false,
+    "boot_sd": 56.32662630247975,
+    "n_moves": 588
+   },
+   "b_no_tt": {
+    "raw": 2347.5696838372864,
+    "edge": false,
+    "boot_sd": 74.54425456320632,
+    "n_moves": 588
+   }
+  },
+  {
+   "user": "ostadfalahi",
+   "actual": 2096.5,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2219.0613026819915,
+    "edge": false,
+    "boot_sd": 52.440364210947635,
+    "n_moves": 650
+   },
+   "b_all": {
+    "raw": 2220.049147152356,
+    "edge": false,
+    "boot_sd": 51.82426933931599,
+    "n_moves": 650
+   },
+   "a_no_tt": {
+    "raw": 2222.2826769872568,
+    "edge": false,
+    "boot_sd": 53.38707860826245,
+    "n_moves": 640
+   },
+   "b_no_tt": {
+    "raw": 2224.9520106314894,
+    "edge": false,
+    "boot_sd": 52.17517239255592,
+    "n_moves": 640
+   }
+  },
+  {
+   "user": "alex1251",
+   "actual": 2098.85,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2085.3781528155564,
+    "edge": false,
+    "boot_sd": 72.14921764012458,
+    "n_moves": 654
+   },
+   "b_all": {
+    "raw": 2088.477844895508,
+    "edge": false,
+    "boot_sd": 69.87612113415884,
+    "n_moves": 654
+   },
+   "a_no_tt": {
+    "raw": 2172.954889749201,
+    "edge": false,
+    "boot_sd": 49.79425778652515,
+    "n_moves": 467
+   },
+   "b_no_tt": {
+    "raw": 2168.4467041411376,
+    "edge": false,
+    "boot_sd": 48.305208000976016,
+    "n_moves": 467
+   }
+  },
+  {
+   "user": "cape_64",
+   "actual": 2105.75,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2343.8347409839384,
+    "edge": false,
+    "boot_sd": 72.51774022642574,
+    "n_moves": 549
+   },
+   "b_all": {
+    "raw": 2396.5560322474184,
+    "edge": false,
+    "boot_sd": 82.58424350925401,
+    "n_moves": 549
+   },
+   "a_no_tt": {
+    "raw": 2375.1117026333345,
+    "edge": false,
+    "boot_sd": 79.56552256760983,
+    "n_moves": 492
+   },
+   "b_no_tt": {
+    "raw": 2416.426044554922,
+    "edge": false,
+    "boot_sd": 89.18245676210292,
+    "n_moves": 492
+   }
+  },
+  {
+   "user": "albertillus",
+   "actual": 2200.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2394.638033495408,
+    "edge": false,
+    "boot_sd": 66.77785623356141,
+    "n_moves": 666
+   },
+   "b_all": {
+    "raw": 2427.1949280987697,
+    "edge": false,
+    "boot_sd": 78.60765190791447,
+    "n_moves": 666
+   },
+   "a_no_tt": {
+    "raw": 2513.1343659488707,
+    "edge": false,
+    "boot_sd": 78.29666294655915,
+    "n_moves": 398
+   },
+   "b_no_tt": {
+    "raw": 2532.99976030681,
+    "edge": false,
+    "boot_sd": 74.57829971756944,
+    "n_moves": 398
+   }
+  },
+  {
+   "user": "anwarosman",
+   "actual": 2297.35,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2324.3935643564323,
+    "edge": false,
+    "boot_sd": 81.10310939557544,
+    "n_moves": 584
+   },
+   "b_all": {
+    "raw": 2344.192304103034,
+    "edge": false,
+    "boot_sd": 89.50870743273445,
+    "n_moves": 584
+   },
+   "a_no_tt": {
+    "raw": 2359.409282700422,
+    "edge": false,
+    "boot_sd": 94.9524781758883,
+    "n_moves": 430
+   },
+   "b_no_tt": {
+    "raw": 2381.805721096548,
+    "edge": false,
+    "boot_sd": 103.27072435993271,
+    "n_moves": 430
+   }
+  },
+  {
+   "user": "voidheadchess",
+   "actual": 2299.1,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2540.215819632627,
+    "edge": false,
+    "boot_sd": 59.61137125383021,
+    "n_moves": 404
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 52.41712835066018,
+    "n_moves": 404
+   },
+   "a_no_tt": {
+    "raw": 2536.513848090645,
+    "edge": false,
+    "boot_sd": 59.67671373096616,
+    "n_moves": 402
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 52.6903203851323,
+    "n_moves": 402
+   }
+  },
+  {
+   "user": "togabo",
+   "actual": 2359.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2275.375761679078,
+    "edge": false,
+    "boot_sd": 50.62552838484694,
+    "n_moves": 639
+   },
+   "b_all": {
+    "raw": 2296.9452652314612,
+    "edge": false,
+    "boot_sd": 48.40913857021046,
+    "n_moves": 639
+   },
+   "a_no_tt": {
+    "raw": 2235.9700014150258,
+    "edge": false,
+    "boot_sd": 52.30368808693697,
+    "n_moves": 377
+   },
+   "b_no_tt": {
+    "raw": 2225.421974022718,
+    "edge": false,
+    "boot_sd": 52.71177169471463,
+    "n_moves": 377
+   }
+  },
+  {
+   "user": "andersontaliscaaa",
+   "actual": 2401.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2191.385245901636,
+    "edge": false,
+    "boot_sd": 60.25696733155837,
+    "n_moves": 780
+   },
+   "b_all": {
+    "raw": 2203.6261514266466,
+    "edge": false,
+    "boot_sd": 55.21325616139172,
+    "n_moves": 780
+   },
+   "a_no_tt": {
+    "raw": 2248.1306696030692,
+    "edge": false,
+    "boot_sd": 58.56229909387686,
+    "n_moves": 684
+   },
+   "b_no_tt": {
+    "raw": 2247.524437122457,
+    "edge": false,
+    "boot_sd": 57.3210220582653,
+    "n_moves": 684
+   }
+  },
+  {
+   "user": "psc504",
+   "actual": 2449.4,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2504.1672813099235,
+    "edge": false,
+    "boot_sd": 60.33958015815558,
+    "n_moves": 704
+   },
+   "b_all": {
+    "raw": 2528.102320580602,
+    "edge": false,
+    "boot_sd": 59.18372968505217,
+    "n_moves": 704
+   },
+   "a_no_tt": {
+    "raw": 2506.2599501979835,
+    "edge": false,
+    "boot_sd": 63.016551834303996,
+    "n_moves": 629
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 55.799723739674995,
+    "n_moves": 629
+   }
+  },
+  {
+   "user": "resb",
+   "actual": 2451.5,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2523.6008883248737,
+    "edge": false,
+    "boot_sd": 64.91631998351684,
+    "n_moves": 691
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 65.58857620714953,
+    "n_moves": 691
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 39.84770577865772,
+    "n_moves": 436
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 33.1839841246316,
+    "n_moves": 436
+   }
+  },
+  {
+   "user": "reigns_destroyer",
+   "actual": 2508.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 28.525492940330466,
+    "n_moves": 615
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 25.381488353182156,
+    "n_moves": 615
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 27.613547212199645,
+    "n_moves": 472
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 22.153567445871126,
+    "n_moves": 472
+   }
+  }
+ ],
+ "chesscom_rapid": [
+  {
+   "user": "bacteriaaaaaaaaaa",
+   "actual": 498.3,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 842.3630659605906,
+    "edge": false,
+    "boot_sd": 26.520842053191583,
+    "n_moves": 460
+   },
+   "b_all": {
+    "raw": 816.0926125046269,
+    "edge": false,
+    "boot_sd": 30.727211462173262,
+    "n_moves": 460
+   },
+   "a_no_tt": {
+    "raw": 842.3630659605906,
+    "edge": false,
+    "boot_sd": 26.520842053191583,
+    "n_moves": 460
+   },
+   "b_no_tt": {
+    "raw": 816.0926125046269,
+    "edge": false,
+    "boot_sd": 30.727211462173262,
+    "n_moves": 460
+   }
+  },
+  {
+   "user": "ramssss27",
+   "actual": 559.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 803.0970183697953,
+    "edge": false,
+    "boot_sd": 34.891039036538395,
+    "n_moves": 535
+   },
+   "b_all": {
+    "raw": 757.8415910534005,
+    "edge": false,
+    "boot_sd": 33.63077571723326,
+    "n_moves": 535
+   },
+   "a_no_tt": {
+    "raw": 803.0970183697953,
+    "edge": false,
+    "boot_sd": 34.891039036538395,
+    "n_moves": 535
+   },
+   "b_no_tt": {
+    "raw": 757.8415910534005,
+    "edge": false,
+    "boot_sd": 33.63077571723326,
+    "n_moves": 535
+   }
+  },
+  {
+   "user": "mattia-ncez",
+   "actual": 585.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1002.251242497088,
+    "edge": false,
+    "boot_sd": 37.896359168255074,
+    "n_moves": 351
+   },
+   "b_all": {
+    "raw": 967.4617629021191,
+    "edge": false,
+    "boot_sd": 42.265641112557475,
+    "n_moves": 351
+   },
+   "a_no_tt": {
+    "raw": 1002.251242497088,
+    "edge": false,
+    "boot_sd": 37.896359168255074,
+    "n_moves": 351
+   },
+   "b_no_tt": {
+    "raw": 967.4617629021191,
+    "edge": false,
+    "boot_sd": 42.265641112557475,
+    "n_moves": 351
+   }
+  },
+  {
+   "user": "thegreatmolly",
+   "actual": 623.3,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1317.947778591878,
+    "edge": false,
+    "boot_sd": 61.98768057989011,
+    "n_moves": 543
+   },
+   "b_all": {
+    "raw": 1256.6026200873368,
+    "edge": false,
+    "boot_sd": 34.99264988786142,
+    "n_moves": 543
+   },
+   "a_no_tt": {
+    "raw": 1307.103694057973,
+    "edge": false,
+    "boot_sd": 60.464333095976215,
+    "n_moves": 537
+   },
+   "b_no_tt": {
+    "raw": 1249.6384811355058,
+    "edge": false,
+    "boot_sd": 35.15066549158197,
+    "n_moves": 537
+   }
+  },
+  {
+   "user": "lalocomotoradominguez",
+   "actual": 777.05,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1209.0505301365938,
+    "edge": false,
+    "boot_sd": 58.29597596102613,
+    "n_moves": 376
+   },
+   "b_all": {
+    "raw": 1203.1966879326724,
+    "edge": false,
+    "boot_sd": 60.28032990983985,
+    "n_moves": 376
+   },
+   "a_no_tt": {
+    "raw": 1209.0505301365938,
+    "edge": false,
+    "boot_sd": 58.29597596102613,
+    "n_moves": 376
+   },
+   "b_no_tt": {
+    "raw": 1203.1966879326724,
+    "edge": false,
+    "boot_sd": 60.28032990983985,
+    "n_moves": 376
+   }
+  },
+  {
+   "user": "jqatg2b",
+   "actual": 784.1,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1337.9464285714298,
+    "edge": false,
+    "boot_sd": 59.6996820681315,
+    "n_moves": 724
+   },
+   "b_all": {
+    "raw": 1265.9350741002074,
+    "edge": false,
+    "boot_sd": 51.05176739295848,
+    "n_moves": 724
+   },
+   "a_no_tt": {
+    "raw": 1341.4888913451941,
+    "edge": false,
+    "boot_sd": 59.54338112650494,
+    "n_moves": 709
+   },
+   "b_no_tt": {
+    "raw": 1269.3213226541818,
+    "edge": false,
+    "boot_sd": 51.55693059740385,
+    "n_moves": 709
+   }
+  },
+  {
+   "user": "mwh1982",
+   "actual": 960.9,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1386.512844909607,
+    "edge": false,
+    "boot_sd": 59.34963018850568,
+    "n_moves": 571
+   },
+   "b_all": {
+    "raw": 1373.9520494972953,
+    "edge": false,
+    "boot_sd": 53.27817412455365,
+    "n_moves": 571
+   },
+   "a_no_tt": {
+    "raw": 1386.512844909607,
+    "edge": false,
+    "boot_sd": 59.34963018850568,
+    "n_moves": 571
+   },
+   "b_no_tt": {
+    "raw": 1373.9520494972953,
+    "edge": false,
+    "boot_sd": 53.27817412455365,
+    "n_moves": 571
+   }
+  },
+  {
+   "user": "kawasaki19",
+   "actual": 971.1,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1328.5421613330234,
+    "edge": false,
+    "boot_sd": 61.237237878387496,
+    "n_moves": 621
+   },
+   "b_all": {
+    "raw": 1313.6792905081456,
+    "edge": false,
+    "boot_sd": 52.834000200480645,
+    "n_moves": 621
+   },
+   "a_no_tt": {
+    "raw": 1328.5421613330234,
+    "edge": false,
+    "boot_sd": 61.237237878387496,
+    "n_moves": 621
+   },
+   "b_no_tt": {
+    "raw": 1313.6792905081456,
+    "edge": false,
+    "boot_sd": 52.834000200480645,
+    "n_moves": 621
+   }
+  },
+  {
+   "user": "z_howie",
+   "actual": 973.85,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1315.454390415484,
+    "edge": false,
+    "boot_sd": 39.72930776197807,
+    "n_moves": 555
+   },
+   "b_all": {
+    "raw": 1288.3512544802836,
+    "edge": false,
+    "boot_sd": 53.95454016484679,
+    "n_moves": 555
+   },
+   "a_no_tt": {
+    "raw": 1315.454390415484,
+    "edge": false,
+    "boot_sd": 39.72930776197807,
+    "n_moves": 555
+   },
+   "b_no_tt": {
+    "raw": 1288.3512544802836,
+    "edge": false,
+    "boot_sd": 53.95454016484679,
+    "n_moves": 555
+   }
+  },
+  {
+   "user": "nvarntay",
+   "actual": 1059.3,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1627.2166105499384,
+    "edge": false,
+    "boot_sd": 94.63043780173325,
+    "n_moves": 651
+   },
+   "b_all": {
+    "raw": 1567.300524834561,
+    "edge": false,
+    "boot_sd": 75.67058182917228,
+    "n_moves": 651
+   },
+   "a_no_tt": {
+    "raw": 1624.3550124081041,
+    "edge": false,
+    "boot_sd": 96.4848226133485,
+    "n_moves": 626
+   },
+   "b_no_tt": {
+    "raw": 1562.425238642219,
+    "edge": false,
+    "boot_sd": 76.89175054737056,
+    "n_moves": 626
+   }
+  },
+  {
+   "user": "ddp12345",
+   "actual": 1080.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1525.2106314600892,
+    "edge": false,
+    "boot_sd": 45.66021772194101,
+    "n_moves": 571
+   },
+   "b_all": {
+    "raw": 1525.978653696762,
+    "edge": false,
+    "boot_sd": 52.74408254183378,
+    "n_moves": 571
+   },
+   "a_no_tt": {
+    "raw": 1525.2106314600892,
+    "edge": false,
+    "boot_sd": 45.66021772194101,
+    "n_moves": 571
+   },
+   "b_no_tt": {
+    "raw": 1525.978653696762,
+    "edge": false,
+    "boot_sd": 52.74408254183378,
+    "n_moves": 571
+   }
+  },
+  {
+   "user": "rino71",
+   "actual": 1080.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1388.7054983930846,
+    "edge": false,
+    "boot_sd": 38.95131813120074,
+    "n_moves": 572
+   },
+   "b_all": {
+    "raw": 1358.5208580076367,
+    "edge": false,
+    "boot_sd": 47.04693353264415,
+    "n_moves": 572
+   },
+   "a_no_tt": {
+    "raw": 1388.7054983930846,
+    "edge": false,
+    "boot_sd": 38.95131813120074,
+    "n_moves": 572
+   },
+   "b_no_tt": {
+    "raw": 1358.5208580076367,
+    "edge": false,
+    "boot_sd": 47.04693353264415,
+    "n_moves": 572
+   }
+  },
+  {
+   "user": "ser-sau2025",
+   "actual": 1306.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1653.0296610169523,
+    "edge": false,
+    "boot_sd": 55.66088673327186,
+    "n_moves": 578
+   },
+   "b_all": {
+    "raw": 1652.5518146576735,
+    "edge": false,
+    "boot_sd": 61.01043853327928,
+    "n_moves": 578
+   },
+   "a_no_tt": {
+    "raw": 1654.2871693570833,
+    "edge": false,
+    "boot_sd": 55.31999552296438,
+    "n_moves": 554
+   },
+   "b_no_tt": {
+    "raw": 1653.186167219064,
+    "edge": false,
+    "boot_sd": 60.057984078173845,
+    "n_moves": 554
+   }
+  },
+  {
+   "user": "gabbi615",
+   "actual": 1345.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1541.0357407211554,
+    "edge": false,
+    "boot_sd": 44.612153521125165,
+    "n_moves": 490
+   },
+   "b_all": {
+    "raw": 1544.054291680402,
+    "edge": false,
+    "boot_sd": 51.07470118013674,
+    "n_moves": 490
+   },
+   "a_no_tt": {
+    "raw": 1541.0357407211554,
+    "edge": false,
+    "boot_sd": 44.612153521125165,
+    "n_moves": 490
+   },
+   "b_no_tt": {
+    "raw": 1544.054291680402,
+    "edge": false,
+    "boot_sd": 51.07470118013674,
+    "n_moves": 490
+   }
+  },
+  {
+   "user": "housespaceprobe",
+   "actual": 1380.9,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1656.8175821856325,
+    "edge": false,
+    "boot_sd": 37.8645204612893,
+    "n_moves": 468
+   },
+   "b_all": {
+    "raw": 1640.5691982981027,
+    "edge": false,
+    "boot_sd": 46.12706215996715,
+    "n_moves": 468
+   },
+   "a_no_tt": {
+    "raw": 1656.8175821856325,
+    "edge": false,
+    "boot_sd": 37.8645204612893,
+    "n_moves": 468
+   },
+   "b_no_tt": {
+    "raw": 1640.5691982981027,
+    "edge": false,
+    "boot_sd": 46.12706215996715,
+    "n_moves": 468
+   }
+  },
+  {
+   "user": "ndjshsbdje",
+   "actual": 1421.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1772.8303362001564,
+    "edge": false,
+    "boot_sd": 52.501920529333965,
+    "n_moves": 605
+   },
+   "b_all": {
+    "raw": 1772.616043015474,
+    "edge": false,
+    "boot_sd": 55.23240165335827,
+    "n_moves": 605
+   },
+   "a_no_tt": {
+    "raw": 1772.8303362001564,
+    "edge": false,
+    "boot_sd": 52.501920529333965,
+    "n_moves": 605
+   },
+   "b_no_tt": {
+    "raw": 1772.616043015474,
+    "edge": false,
+    "boot_sd": 55.23240165335827,
+    "n_moves": 605
+   }
+  },
+  {
+   "user": "parashuram007070",
+   "actual": 1441.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1721.755410228373,
+    "edge": false,
+    "boot_sd": 60.61055215384909,
+    "n_moves": 849
+   },
+   "b_all": {
+    "raw": 1693.29249750206,
+    "edge": false,
+    "boot_sd": 59.44115463549074,
+    "n_moves": 849
+   },
+   "a_no_tt": {
+    "raw": 1721.755410228373,
+    "edge": false,
+    "boot_sd": 60.61055215384909,
+    "n_moves": 849
+   },
+   "b_no_tt": {
+    "raw": 1693.29249750206,
+    "edge": false,
+    "boot_sd": 59.44115463549074,
+    "n_moves": 849
+   }
+  },
+  {
+   "user": "tian87",
+   "actual": 1463.75,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1885.5935875216628,
+    "edge": false,
+    "boot_sd": 66.56703028555,
+    "n_moves": 643
+   },
+   "b_all": {
+    "raw": 1894.9287659339348,
+    "edge": false,
+    "boot_sd": 54.29136734033714,
+    "n_moves": 643
+   },
+   "a_no_tt": {
+    "raw": 1885.5935875216628,
+    "edge": false,
+    "boot_sd": 66.56703028555,
+    "n_moves": 643
+   },
+   "b_no_tt": {
+    "raw": 1894.9287659339348,
+    "edge": false,
+    "boot_sd": 54.29136734033714,
+    "n_moves": 643
+   }
+  },
+  {
+   "user": "gabfranca",
+   "actual": 1609.6,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1894.7629157820227,
+    "edge": false,
+    "boot_sd": 64.90417356489034,
+    "n_moves": 521
+   },
+   "b_all": {
+    "raw": 1889.1031183353505,
+    "edge": false,
+    "boot_sd": 71.88181819989347,
+    "n_moves": 521
+   },
+   "a_no_tt": {
+    "raw": 1894.7629157820227,
+    "edge": false,
+    "boot_sd": 64.90417356489034,
+    "n_moves": 521
+   },
+   "b_no_tt": {
+    "raw": 1889.1031183353505,
+    "edge": false,
+    "boot_sd": 71.88181819989347,
+    "n_moves": 521
+   }
+  },
+  {
+   "user": "dina_ranaivoarison",
+   "actual": 1611.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1637.178590169674,
+    "edge": false,
+    "boot_sd": 84.70999650528543,
+    "n_moves": 519
+   },
+   "b_all": {
+    "raw": 1588.2176423961025,
+    "edge": false,
+    "boot_sd": 107.31808569135556,
+    "n_moves": 519
+   },
+   "a_no_tt": {
+    "raw": 1636.410598819233,
+    "edge": false,
+    "boot_sd": 84.82841047028299,
+    "n_moves": 515
+   },
+   "b_no_tt": {
+    "raw": 1582.2070412154828,
+    "edge": false,
+    "boot_sd": 105.8230641768154,
+    "n_moves": 515
+   }
+  },
+  {
+   "user": "imgoog",
+   "actual": 1614.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1866.4753997214732,
+    "edge": false,
+    "boot_sd": 46.687042709972616,
+    "n_moves": 660
+   },
+   "b_all": {
+    "raw": 1861.99032135501,
+    "edge": false,
+    "boot_sd": 50.5033313582296,
+    "n_moves": 660
+   },
+   "a_no_tt": {
+    "raw": 1882.215558601782,
+    "edge": false,
+    "boot_sd": 44.52785740767733,
+    "n_moves": 621
+   },
+   "b_no_tt": {
+    "raw": 1877.0720402231093,
+    "edge": false,
+    "boot_sd": 49.44931481074284,
+    "n_moves": 621
+   }
+  },
+  {
+   "user": "incjuly271914",
+   "actual": 1905.5,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1976.1618416230792,
+    "edge": false,
+    "boot_sd": 76.13874124819395,
+    "n_moves": 457
+   },
+   "b_all": {
+    "raw": 1990.2495638546372,
+    "edge": false,
+    "boot_sd": 62.39930226436988,
+    "n_moves": 457
+   },
+   "a_no_tt": {
+    "raw": 1981.0302344166214,
+    "edge": false,
+    "boot_sd": 74.84206877897084,
+    "n_moves": 450
+   },
+   "b_no_tt": {
+    "raw": 1991.737942504159,
+    "edge": false,
+    "boot_sd": 62.0283888028907,
+    "n_moves": 450
+   }
+  },
+  {
+   "user": "rexiyy1",
+   "actual": 1912.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 708.3910765419175,
+    "n_moves": 449
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 601.2622917071832,
+    "n_moves": 449
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 713.4103211932771,
+    "n_moves": 439
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 601.1466455035544,
+    "n_moves": 439
+   }
+  },
+  {
+   "user": "igorushaman",
+   "actual": 1943.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2200.8599762408967,
+    "edge": false,
+    "boot_sd": 43.57131417274362,
+    "n_moves": 519
+   },
+   "b_all": {
+    "raw": 2197.980402830703,
+    "edge": false,
+    "boot_sd": 43.69991761504916,
+    "n_moves": 519
+   },
+   "a_no_tt": {
+    "raw": 2205.6826731003716,
+    "edge": false,
+    "boot_sd": 44.363300444935135,
+    "n_moves": 510
+   },
+   "b_no_tt": {
+    "raw": 2202.852321593817,
+    "edge": false,
+    "boot_sd": 45.05977129821677,
+    "n_moves": 510
+   }
+  },
+  {
+   "user": "fzr_zapra",
+   "actual": 2092.25,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2088.759546789763,
+    "edge": false,
+    "boot_sd": 39.36947992474176,
+    "n_moves": 611
+   },
+   "b_all": {
+    "raw": 2099.365714003652,
+    "edge": false,
+    "boot_sd": 39.20559735394658,
+    "n_moves": 611
+   },
+   "a_no_tt": {
+    "raw": 2088.759546789763,
+    "edge": false,
+    "boot_sd": 39.36947992474176,
+    "n_moves": 611
+   },
+   "b_no_tt": {
+    "raw": 2099.365714003652,
+    "edge": false,
+    "boot_sd": 39.20559735394658,
+    "n_moves": 611
+   }
+  },
+  {
+   "user": "raja_fathan",
+   "actual": 2194.5,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2108.5075433273764,
+    "edge": false,
+    "boot_sd": 32.127535886498755,
+    "n_moves": 530
+   },
+   "b_all": {
+    "raw": 2101.9986268975495,
+    "edge": false,
+    "boot_sd": 32.98441236510643,
+    "n_moves": 530
+   },
+   "a_no_tt": {
+    "raw": 2108.2373403878605,
+    "edge": false,
+    "boot_sd": 31.95470485536496,
+    "n_moves": 527
+   },
+   "b_no_tt": {
+    "raw": 2100.6971920255046,
+    "edge": false,
+    "boot_sd": 32.84394165168513,
+    "n_moves": 527
+   }
+  },
+  {
+   "user": "rofretrac",
+   "actual": 2250.7,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2260.4342463065245,
+    "edge": false,
+    "boot_sd": 45.75394325718496,
+    "n_moves": 776
+   },
+   "b_all": {
+    "raw": 2235.693540782655,
+    "edge": false,
+    "boot_sd": 31.545405369508128,
+    "n_moves": 776
+   },
+   "a_no_tt": {
+    "raw": 2262.2550453348927,
+    "edge": false,
+    "boot_sd": 47.35772754434254,
+    "n_moves": 743
+   },
+   "b_no_tt": {
+    "raw": 2240.2473150809333,
+    "edge": false,
+    "boot_sd": 31.74291159495034,
+    "n_moves": 743
+   }
+  },
+  {
+   "user": "kasperkilly",
+   "actual": 2259.0,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2332.545832067256,
+    "edge": false,
+    "boot_sd": 57.21400392760477,
+    "n_moves": 690
+   },
+   "b_all": {
+    "raw": 2348.988505747128,
+    "edge": false,
+    "boot_sd": 60.24942247301323,
+    "n_moves": 690
+   },
+   "a_no_tt": {
+    "raw": 2335.5327803898813,
+    "edge": false,
+    "boot_sd": 54.680938820387865,
+    "n_moves": 638
+   },
+   "b_no_tt": {
+    "raw": 2353.3050172551057,
+    "edge": false,
+    "boot_sd": 59.884649052688914,
+    "n_moves": 638
+   }
+  }
+ ],
+ "lichess_bullet": [
+  {
+   "user": "nikeambassador",
+   "actual": 743.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 708.1118107468183,
+    "edge": false,
+    "boot_sd": 26.009364711109566,
+    "n_moves": 279
+   },
+   "b_all": {
+    "raw": 692.2583629444293,
+    "edge": false,
+    "boot_sd": 28.820873263591903,
+    "n_moves": 279
+   },
+   "a_no_tt": {
+    "raw": 767.0600440928557,
+    "edge": false,
+    "boot_sd": 34.57009094762711,
+    "n_moves": 167
+   },
+   "b_no_tt": {
+    "raw": 740.4538947368421,
+    "edge": false,
+    "boot_sd": 27.19159958189441,
+    "n_moves": 167
+   }
+  },
+  {
+   "user": "farukssleep",
+   "actual": 776.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 28.408363127718314,
+    "n_moves": 370
+   },
+   "b_all": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 7.254968700850057,
+    "n_moves": 370
+   },
+   "a_no_tt": {
+    "raw": 686.9959688552657,
+    "edge": false,
+    "boot_sd": 27.59560446965063,
+    "n_moves": 170
+   },
+   "b_no_tt": {
+    "raw": 600.0,
+    "edge": true,
+    "boot_sd": 35.39965304162274,
+    "n_moves": 170
+   }
+  },
+  {
+   "user": "labattas",
+   "actual": 794.7,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1251.8691588785098,
+    "edge": false,
+    "boot_sd": 101.42920696801552,
+    "n_moves": 321
+   },
+   "b_all": {
+    "raw": 1083.3742447129887,
+    "edge": false,
+    "boot_sd": 95.98080014866983,
+    "n_moves": 321
+   },
+   "a_no_tt": {
+    "raw": 1238.8243015188416,
+    "edge": false,
+    "boot_sd": 119.70340374884965,
+    "n_moves": 171
+   },
+   "b_no_tt": {
+    "raw": 1112.1503615772951,
+    "edge": false,
+    "boot_sd": 82.61674935845434,
+    "n_moves": 171
+   }
+  },
+  {
+   "user": "banzemachess",
+   "actual": 889.05,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1061.4435962680243,
+    "edge": false,
+    "boot_sd": 53.30022800378428,
+    "n_moves": 488
+   },
+   "b_all": {
+    "raw": 1012.322760916738,
+    "edge": false,
+    "boot_sd": 33.4898108697722,
+    "n_moves": 488
+   },
+   "a_no_tt": {
+    "raw": 1061.3898999893995,
+    "edge": false,
+    "boot_sd": 51.41851934685792,
+    "n_moves": 380
+   },
+   "b_no_tt": {
+    "raw": 1032.276885338057,
+    "edge": false,
+    "boot_sd": 35.39118205605075,
+    "n_moves": 380
+   }
+  },
+  {
+   "user": "karmirz",
+   "actual": 922.9,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1399.4696710494156,
+    "edge": false,
+    "boot_sd": 61.163468094125285,
+    "n_moves": 360
+   },
+   "b_all": {
+    "raw": 1323.8130534075842,
+    "edge": false,
+    "boot_sd": 60.77906424155445,
+    "n_moves": 360
+   },
+   "a_no_tt": {
+    "raw": 1357.4477309952817,
+    "edge": false,
+    "boot_sd": 75.14876534637024,
+    "n_moves": 193
+   },
+   "b_no_tt": {
+    "raw": 1292.040673211783,
+    "edge": false,
+    "boot_sd": 79.28729378753084,
+    "n_moves": 193
+   }
+  },
+  {
+   "user": "hhh1965",
+   "actual": 994.9,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1584.6270598438848,
+    "edge": false,
+    "boot_sd": 47.42199710731101,
+    "n_moves": 391
+   },
+   "b_all": {
+    "raw": 1499.5898512018325,
+    "edge": false,
+    "boot_sd": 52.76785195141212,
+    "n_moves": 391
+   },
+   "a_no_tt": {
+    "raw": 1632.4420329455854,
+    "edge": false,
+    "boot_sd": 68.36227407707092,
+    "n_moves": 176
+   },
+   "b_no_tt": {
+    "raw": 1570.819412695619,
+    "edge": false,
+    "boot_sd": 76.63406805363189,
+    "n_moves": 176
+   }
+  },
+  {
+   "user": "indiasemcabelo",
+   "actual": 1068.05,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1386.899649983764,
+    "edge": false,
+    "boot_sd": 113.3043740119828,
+    "n_moves": 429
+   },
+   "b_all": {
+    "raw": 1147.8027034800136,
+    "edge": false,
+    "boot_sd": 83.82202843487195,
+    "n_moves": 429
+   },
+   "a_no_tt": {
+    "raw": 1513.6451805431166,
+    "edge": false,
+    "boot_sd": 116.03727947533925,
+    "n_moves": 249
+   },
+   "b_no_tt": {
+    "raw": 1312.010356381353,
+    "edge": false,
+    "boot_sd": 101.06883002327397,
+    "n_moves": 249
+   }
+  },
+  {
+   "user": "sirchrismorales",
+   "actual": 1107.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1100.507602116203,
+    "edge": false,
+    "boot_sd": 96.29708075809489,
+    "n_moves": 428
+   },
+   "b_all": {
+    "raw": 1090.4987743791967,
+    "edge": false,
+    "boot_sd": 58.25854893001108,
+    "n_moves": 428
+   },
+   "a_no_tt": {
+    "raw": 1226.071063595632,
+    "edge": false,
+    "boot_sd": 81.95205789053587,
+    "n_moves": 247
+   },
+   "b_no_tt": {
+    "raw": 1164.4980886308904,
+    "edge": false,
+    "boot_sd": 59.32904287025512,
+    "n_moves": 247
+   }
+  },
+  {
+   "user": "fringe65",
+   "actual": 1113.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1802.1791990568468,
+    "edge": false,
+    "boot_sd": 77.27752352537807,
+    "n_moves": 333
+   },
+   "b_all": {
+    "raw": 1802.7634901337353,
+    "edge": false,
+    "boot_sd": 102.92650792583538,
+    "n_moves": 333
+   },
+   "a_no_tt": {
+    "raw": 1807.5721225934158,
+    "edge": false,
+    "boot_sd": 112.17089917544664,
+    "n_moves": 195
+   },
+   "b_no_tt": {
+    "raw": 1820.9437544498046,
+    "edge": false,
+    "boot_sd": 161.1795025586781,
+    "n_moves": 195
+   }
+  },
+  {
+   "user": "alasbahi12",
+   "actual": 1288.15,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1005.5991483457333,
+    "edge": false,
+    "boot_sd": 29.898902075617492,
+    "n_moves": 466
+   },
+   "b_all": {
+    "raw": 957.648836168311,
+    "edge": false,
+    "boot_sd": 35.428351513270805,
+    "n_moves": 466
+   },
+   "a_no_tt": {
+    "raw": 1064.4291288406114,
+    "edge": false,
+    "boot_sd": 39.112878976182046,
+    "n_moves": 215
+   },
+   "b_no_tt": {
+    "raw": 989.8816461938493,
+    "edge": false,
+    "boot_sd": 48.065955974806904,
+    "n_moves": 215
+   }
+  },
+  {
+   "user": "hadi21132",
+   "actual": 1300.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1213.9476231721603,
+    "edge": false,
+    "boot_sd": 36.228425315036965,
+    "n_moves": 425
+   },
+   "b_all": {
+    "raw": 1206.221459714665,
+    "edge": false,
+    "boot_sd": 43.56044086903961,
+    "n_moves": 425
+   },
+   "a_no_tt": {
+    "raw": 1153.317319387011,
+    "edge": false,
+    "boot_sd": 59.71126069373576,
+    "n_moves": 263
+   },
+   "b_no_tt": {
+    "raw": 1121.9528789704927,
+    "edge": false,
+    "boot_sd": 64.68885404592768,
+    "n_moves": 263
+   }
+  },
+  {
+   "user": "german_er",
+   "actual": 1328.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1511.8556701030898,
+    "edge": false,
+    "boot_sd": 64.0180015310985,
+    "n_moves": 430
+   },
+   "b_all": {
+    "raw": 1461.1279810398478,
+    "edge": false,
+    "boot_sd": 57.72725003100401,
+    "n_moves": 430
+   },
+   "a_no_tt": {
+    "raw": 1582.1761400014195,
+    "edge": false,
+    "boot_sd": 71.84915218750257,
+    "n_moves": 241
+   },
+   "b_no_tt": {
+    "raw": 1554.2467138523687,
+    "edge": false,
+    "boot_sd": 73.45218059128352,
+    "n_moves": 241
+   }
+  },
+  {
+   "user": "aureliogd",
+   "actual": 1479.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1383.7152723277343,
+    "edge": false,
+    "boot_sd": 36.21015600442279,
+    "n_moves": 551
+   },
+   "b_all": {
+    "raw": 1395.5087464439218,
+    "edge": false,
+    "boot_sd": 41.2626342742029,
+    "n_moves": 551
+   },
+   "a_no_tt": {
+    "raw": 1438.8362403496571,
+    "edge": false,
+    "boot_sd": 43.5415679515249,
+    "n_moves": 359
+   },
+   "b_no_tt": {
+    "raw": 1447.4984430143181,
+    "edge": false,
+    "boot_sd": 47.90709343908376,
+    "n_moves": 359
+   }
+  },
+  {
+   "user": "israelahunanya",
+   "actual": 1484.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1642.3606188232332,
+    "edge": false,
+    "boot_sd": 73.58708895924069,
+    "n_moves": 498
+   },
+   "b_all": {
+    "raw": 1598.8528144870643,
+    "edge": false,
+    "boot_sd": 62.564769861204304,
+    "n_moves": 498
+   },
+   "a_no_tt": {
+    "raw": 1747.5662133142453,
+    "edge": false,
+    "boot_sd": 54.91723618593559,
+    "n_moves": 352
+   },
+   "b_no_tt": {
+    "raw": 1719.0635900187815,
+    "edge": false,
+    "boot_sd": 70.36602150062667,
+    "n_moves": 352
+   }
+  },
+  {
+   "user": "ollesafir",
+   "actual": 1499.35,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1410.48805460751,
+    "edge": false,
+    "boot_sd": 102.3700237904742,
+    "n_moves": 389
+   },
+   "b_all": {
+    "raw": 1439.6198521647377,
+    "edge": false,
+    "boot_sd": 83.11273395577085,
+    "n_moves": 389
+   },
+   "a_no_tt": {
+    "raw": 1527.8531502686337,
+    "edge": false,
+    "boot_sd": 79.41804891156974,
+    "n_moves": 261
+   },
+   "b_no_tt": {
+    "raw": 1535.0272867204621,
+    "edge": false,
+    "boot_sd": 66.45895683685508,
+    "n_moves": 261
+   }
+  },
+  {
+   "user": "ddggaa",
+   "actual": 1613.3,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1477.577602340439,
+    "edge": false,
+    "boot_sd": 49.6796914965262,
+    "n_moves": 470
+   },
+   "b_all": {
+    "raw": 1481.9397104349732,
+    "edge": false,
+    "boot_sd": 56.1727505465328,
+    "n_moves": 470
+   },
+   "a_no_tt": {
+    "raw": 1517.1777484397494,
+    "edge": false,
+    "boot_sd": 44.763951989441196,
+    "n_moves": 278
+   },
+   "b_no_tt": {
+    "raw": 1515.5957609318323,
+    "edge": false,
+    "boot_sd": 57.19712081915341,
+    "n_moves": 278
+   }
+  },
+  {
+   "user": "gretawins",
+   "actual": 1732.85,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1060.5769847891638,
+    "edge": false,
+    "boot_sd": 69.76710039509503,
+    "n_moves": 433
+   },
+   "b_all": {
+    "raw": 1029.7820303784433,
+    "edge": false,
+    "boot_sd": 65.77786348712782,
+    "n_moves": 433
+   },
+   "a_no_tt": {
+    "raw": 1131.5996878657863,
+    "edge": false,
+    "boot_sd": 83.07678350882648,
+    "n_moves": 202
+   },
+   "b_no_tt": {
+    "raw": 1037.42348644617,
+    "edge": false,
+    "boot_sd": 81.81559858631057,
+    "n_moves": 202
+   }
+  },
+  {
+   "user": "simonchitembey",
+   "actual": 1783.45,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1473.958214190399,
+    "edge": false,
+    "boot_sd": 82.20460652095437,
+    "n_moves": 355
+   },
+   "b_all": {
+    "raw": 1510.2430724355934,
+    "edge": false,
+    "boot_sd": 92.98332987419889,
+    "n_moves": 355
+   }
+  },
+  {
+   "user": "gablini",
+   "actual": 1882.45,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1360.6431383987206,
+    "edge": false,
+    "boot_sd": 38.37315940955733,
+    "n_moves": 486
+   },
+   "b_all": {
+    "raw": 1346.8211376980848,
+    "edge": false,
+    "boot_sd": 40.321522101800944,
+    "n_moves": 486
+   }
+  },
+  {
+   "user": "akansht01",
+   "actual": 1889.45,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1317.1381890102302,
+    "edge": false,
+    "boot_sd": 98.36768031492528,
+    "n_moves": 521
+   },
+   "b_all": {
+    "raw": 1294.1414178691382,
+    "edge": false,
+    "boot_sd": 96.53598482639839,
+    "n_moves": 521
+   },
+   "a_no_tt": {
+    "raw": 1821.5102974828378,
+    "edge": false,
+    "boot_sd": 56.01934367589245,
+    "n_moves": 66
+   },
+   "b_no_tt": {
+    "raw": 1753.6567762630298,
+    "edge": false,
+    "boot_sd": 65.10943897085886,
+    "n_moves": 66
+   }
+  },
+  {
+   "user": "stockfish_q",
+   "actual": 1926.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1542.0023767082632,
+    "edge": false,
+    "boot_sd": 49.046706991910234,
+    "n_moves": 618
+   },
+   "b_all": {
+    "raw": 1538.550230599566,
+    "edge": false,
+    "boot_sd": 53.663714439758756,
+    "n_moves": 618
+   }
+  },
+  {
+   "user": "chessoptmusprime",
+   "actual": 2000.15,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1697.383871524779,
+    "edge": false,
+    "boot_sd": 171.4158353485053,
+    "n_moves": 137
+   },
+   "b_all": {
+    "raw": 1669.5470211718361,
+    "edge": false,
+    "boot_sd": 183.7752032986255,
+    "n_moves": 137
+   }
+  },
+  {
+   "user": "xantheking77",
+   "actual": 2050.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1575.1640102827773,
+    "edge": false,
+    "boot_sd": 50.08971486197299,
+    "n_moves": 665
+   },
+   "b_all": {
+    "raw": 1579.9262469269534,
+    "edge": false,
+    "boot_sd": 48.6162238387099,
+    "n_moves": 665
+   },
+   "a_no_tt": {
+    "raw": 1722.1019108280243,
+    "edge": false,
+    "boot_sd": 42.804850920322146,
+    "n_moves": 315
+   },
+   "b_no_tt": {
+    "raw": 1730.4160125588714,
+    "edge": false,
+    "boot_sd": 49.8680403853728,
+    "n_moves": 315
+   }
+  },
+  {
+   "user": "axpert7200",
+   "actual": 2097.05,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1784.8318032997358,
+    "edge": false,
+    "boot_sd": 35.385457396767414,
+    "n_moves": 717
+   },
+   "b_all": {
+    "raw": 1787.0935551669945,
+    "edge": false,
+    "boot_sd": 41.03667560235572,
+    "n_moves": 717
+   }
+  },
+  {
+   "user": "pradeus",
+   "actual": 2213.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1935.9955151658228,
+    "edge": false,
+    "boot_sd": 44.572736473200365,
+    "n_moves": 601
+   },
+   "b_all": {
+    "raw": 1919.9106980134861,
+    "edge": false,
+    "boot_sd": 41.66834094139069,
+    "n_moves": 601
+   },
+   "a_no_tt": {
+    "raw": 1943.6530565693445,
+    "edge": false,
+    "boot_sd": 101.00020640010989,
+    "n_moves": 204
+   },
+   "b_no_tt": {
+    "raw": 1927.6768772024932,
+    "edge": false,
+    "boot_sd": 118.66059237742786,
+    "n_moves": 204
+   }
+  },
+  {
+   "user": "magnumcoqson",
+   "actual": 2218.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1859.7376154492,
+    "edge": false,
+    "boot_sd": 48.650847197345065,
+    "n_moves": 612
+   },
+   "b_all": {
+    "raw": 1872.0441630454031,
+    "edge": false,
+    "boot_sd": 41.193650412378254,
+    "n_moves": 612
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 0.0,
+    "n_moves": 1
+   },
+   "b_no_tt": {
+    "raw": 2519.8863636363635,
+    "edge": false,
+    "boot_sd": 0.0,
+    "n_moves": 1
+   }
+  },
+  {
+   "user": "ecstacy002",
+   "actual": 2404.15,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1290.1201262343518,
+    "edge": false,
+    "boot_sd": 75.1782802611065,
+    "n_moves": 852
+   },
+   "b_all": {
+    "raw": 1371.2860729422525,
+    "edge": false,
+    "boot_sd": 84.36997784694233,
+    "n_moves": 852
+   }
+  },
+  {
+   "user": "gitanomasia2",
+   "actual": 2529.45,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1675.459679748421,
+    "edge": false,
+    "boot_sd": 106.02721628524814,
+    "n_moves": 711
+   },
+   "b_all": {
+    "raw": 1703.3813481071045,
+    "edge": false,
+    "boot_sd": 127.92733675129895,
+    "n_moves": 711
+   }
+  }
+ ],
+ "lichess_rapid": [
+  {
+   "user": "devadethj",
+   "actual": 713.8,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 840.1012861102699,
+    "edge": false,
+    "boot_sd": 37.180854930174384,
+    "n_moves": 561
+   },
+   "b_all": {
+    "raw": 777.8837903376224,
+    "edge": false,
+    "boot_sd": 19.34762087195217,
+    "n_moves": 561
+   },
+   "a_no_tt": {
+    "raw": 840.1012861102699,
+    "edge": false,
+    "boot_sd": 37.180854930174384,
+    "n_moves": 561
+   },
+   "b_no_tt": {
+    "raw": 777.8837903376224,
+    "edge": false,
+    "boot_sd": 19.34762087195217,
+    "n_moves": 561
+   }
+  },
+  {
+   "user": "chess_kids_100",
+   "actual": 746.6,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 736.1821203382364,
+    "edge": false,
+    "boot_sd": 27.09938547272621,
+    "n_moves": 542
+   },
+   "b_all": {
+    "raw": 725.903498983371,
+    "edge": false,
+    "boot_sd": 31.389710500286316,
+    "n_moves": 542
+   },
+   "a_no_tt": {
+    "raw": 736.1821203382364,
+    "edge": false,
+    "boot_sd": 27.09938547272621,
+    "n_moves": 542
+   },
+   "b_no_tt": {
+    "raw": 725.903498983371,
+    "edge": false,
+    "boot_sd": 31.389710500286316,
+    "n_moves": 542
+   }
+  },
+  {
+   "user": "cybersunset25",
+   "actual": 750.1,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1049.7312008601637,
+    "edge": false,
+    "boot_sd": 66.8367792208844,
+    "n_moves": 268
+   },
+   "b_all": {
+    "raw": 964.4857654328133,
+    "edge": false,
+    "boot_sd": 39.41135635319297,
+    "n_moves": 268
+   },
+   "a_no_tt": {
+    "raw": 1049.7312008601637,
+    "edge": false,
+    "boot_sd": 66.8367792208844,
+    "n_moves": 268
+   },
+   "b_no_tt": {
+    "raw": 964.4857654328133,
+    "edge": false,
+    "boot_sd": 39.41135635319297,
+    "n_moves": 268
+   }
+  },
+  {
+   "user": "murphyp1992",
+   "actual": 834.95,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 884.7055250031982,
+    "edge": false,
+    "boot_sd": 27.192402371287503,
+    "n_moves": 530
+   },
+   "b_all": {
+    "raw": 863.1161095714225,
+    "edge": false,
+    "boot_sd": 26.44244820957564,
+    "n_moves": 530
+   },
+   "a_no_tt": {
+    "raw": 884.7055250031982,
+    "edge": false,
+    "boot_sd": 27.192402371287503,
+    "n_moves": 530
+   },
+   "b_no_tt": {
+    "raw": 863.1161095714225,
+    "edge": false,
+    "boot_sd": 26.44244820957564,
+    "n_moves": 530
+   }
+  },
+  {
+   "user": "why_not12122222222",
+   "actual": 848.7,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 784.1122439813141,
+    "edge": false,
+    "boot_sd": 32.23516230620618,
+    "n_moves": 394
+   },
+   "b_all": {
+    "raw": 760.9990960812466,
+    "edge": false,
+    "boot_sd": 27.12830628576919,
+    "n_moves": 394
+   },
+   "a_no_tt": {
+    "raw": 784.1122439813141,
+    "edge": false,
+    "boot_sd": 32.23516230620618,
+    "n_moves": 394
+   },
+   "b_no_tt": {
+    "raw": 760.9990960812466,
+    "edge": false,
+    "boot_sd": 27.12830628576919,
+    "n_moves": 394
+   }
+  },
+  {
+   "user": "tsw19o6",
+   "actual": 997.1,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 987.0178073374793,
+    "edge": false,
+    "boot_sd": 56.25522554361258,
+    "n_moves": 452
+   },
+   "b_all": {
+    "raw": 948.3643644684846,
+    "edge": false,
+    "boot_sd": 49.103554480895816,
+    "n_moves": 452
+   },
+   "a_no_tt": {
+    "raw": 993.8114871208704,
+    "edge": false,
+    "boot_sd": 56.894191776870535,
+    "n_moves": 447
+   },
+   "b_no_tt": {
+    "raw": 953.4827324256416,
+    "edge": false,
+    "boot_sd": 51.00820006561331,
+    "n_moves": 447
+   }
+  },
+  {
+   "user": "turgayirhan",
+   "actual": 1059.85,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 991.4207541538141,
+    "edge": false,
+    "boot_sd": 41.3095501748303,
+    "n_moves": 377
+   },
+   "b_all": {
+    "raw": 965.4391424619635,
+    "edge": false,
+    "boot_sd": 35.08486872286828,
+    "n_moves": 377
+   },
+   "a_no_tt": {
+    "raw": 993.0675308715378,
+    "edge": false,
+    "boot_sd": 41.149225622204085,
+    "n_moves": 374
+   },
+   "b_no_tt": {
+    "raw": 968.4946112615996,
+    "edge": false,
+    "boot_sd": 34.782392672996444,
+    "n_moves": 374
+   }
+  },
+  {
+   "user": "estrella_111",
+   "actual": 1143.75,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1016.6530510585317,
+    "edge": false,
+    "boot_sd": 43.16910148297959,
+    "n_moves": 577
+   },
+   "b_all": {
+    "raw": 974.0191927744859,
+    "edge": false,
+    "boot_sd": 53.55480707708641,
+    "n_moves": 577
+   },
+   "a_no_tt": {
+    "raw": 1016.6530510585317,
+    "edge": false,
+    "boot_sd": 43.16910148297959,
+    "n_moves": 577
+   },
+   "b_no_tt": {
+    "raw": 974.0191927744859,
+    "edge": false,
+    "boot_sd": 53.55480707708641,
+    "n_moves": 577
+   }
+  },
+  {
+   "user": "boyito123",
+   "actual": 1195.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1210.0295317466253,
+    "edge": false,
+    "boot_sd": 89.03375239758654,
+    "n_moves": 421
+   },
+   "b_all": {
+    "raw": 1181.591611120144,
+    "edge": false,
+    "boot_sd": 85.34003601965553,
+    "n_moves": 421
+   },
+   "a_no_tt": {
+    "raw": 1238.508648901353,
+    "edge": false,
+    "boot_sd": 93.80227328583923,
+    "n_moves": 404
+   },
+   "b_no_tt": {
+    "raw": 1221.108139729234,
+    "edge": false,
+    "boot_sd": 87.44461589159947,
+    "n_moves": 404
+   }
+  },
+  {
+   "user": "aguy6969",
+   "actual": 1286.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1331.745043444196,
+    "edge": false,
+    "boot_sd": 26.105232476436033,
+    "n_moves": 618
+   },
+   "b_all": {
+    "raw": 1346.6037567880376,
+    "edge": false,
+    "boot_sd": 47.43474358775487,
+    "n_moves": 618
+   },
+   "a_no_tt": {
+    "raw": 1335.8430362740726,
+    "edge": false,
+    "boot_sd": 27.086318313064165,
+    "n_moves": 595
+   },
+   "b_no_tt": {
+    "raw": 1359.4919024496094,
+    "edge": false,
+    "boot_sd": 49.60611018692484,
+    "n_moves": 595
+   }
+  },
+  {
+   "user": "yazanrama",
+   "actual": 1319.2,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1270.130173045737,
+    "edge": false,
+    "boot_sd": 31.232326557275236,
+    "n_moves": 538
+   },
+   "b_all": {
+    "raw": 1237.5931856716065,
+    "edge": false,
+    "boot_sd": 46.627210900489295,
+    "n_moves": 538
+   },
+   "a_no_tt": {
+    "raw": 1269.5021225544476,
+    "edge": false,
+    "boot_sd": 32.11503130696613,
+    "n_moves": 523
+   },
+   "b_no_tt": {
+    "raw": 1235.4592193131937,
+    "edge": false,
+    "boot_sd": 49.21547182003453,
+    "n_moves": 523
+   }
+  },
+  {
+   "user": "joemarshall",
+   "actual": 1328.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1378.5164747705248,
+    "edge": false,
+    "boot_sd": 26.65218526581635,
+    "n_moves": 480
+   },
+   "b_all": {
+    "raw": 1367.3649734272624,
+    "edge": false,
+    "boot_sd": 29.78693034916151,
+    "n_moves": 480
+   },
+   "a_no_tt": {
+    "raw": 1378.5164747705248,
+    "edge": false,
+    "boot_sd": 26.65218526581635,
+    "n_moves": 480
+   },
+   "b_no_tt": {
+    "raw": 1367.3649734272624,
+    "edge": false,
+    "boot_sd": 29.78693034916151,
+    "n_moves": 480
+   }
+  },
+  {
+   "user": "ivangroz",
+   "actual": 1496.7,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1522.306030089293,
+    "edge": false,
+    "boot_sd": 39.279867065652695,
+    "n_moves": 606
+   },
+   "b_all": {
+    "raw": 1509.597709177256,
+    "edge": false,
+    "boot_sd": 46.996154387265996,
+    "n_moves": 606
+   },
+   "a_no_tt": {
+    "raw": 1525.1561288215878,
+    "edge": false,
+    "boot_sd": 39.17881455054077,
+    "n_moves": 592
+   },
+   "b_no_tt": {
+    "raw": 1513.4560506314792,
+    "edge": false,
+    "boot_sd": 46.90519327035159,
+    "n_moves": 592
+   }
+  },
+  {
+   "user": "nikil07",
+   "actual": 1508.75,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1321.8675062874074,
+    "edge": false,
+    "boot_sd": 49.38915860588811,
+    "n_moves": 442
+   },
+   "b_all": {
+    "raw": 1255.1453403447304,
+    "edge": false,
+    "boot_sd": 53.91750066816195,
+    "n_moves": 442
+   },
+   "a_no_tt": {
+    "raw": 1321.8675062874074,
+    "edge": false,
+    "boot_sd": 49.38915860588811,
+    "n_moves": 442
+   },
+   "b_no_tt": {
+    "raw": 1255.1453403447304,
+    "edge": false,
+    "boot_sd": 53.91750066816195,
+    "n_moves": 442
+   }
+  },
+  {
+   "user": "abadassob",
+   "actual": 1533.0,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1539.2535271080067,
+    "edge": false,
+    "boot_sd": 51.02774129090006,
+    "n_moves": 505
+   },
+   "b_all": {
+    "raw": 1563.7638270949892,
+    "edge": false,
+    "boot_sd": 68.13701813607034,
+    "n_moves": 505
+   },
+   "a_no_tt": {
+    "raw": 1539.2535271080067,
+    "edge": false,
+    "boot_sd": 51.02774129090006,
+    "n_moves": 505
+   },
+   "b_no_tt": {
+    "raw": 1563.7638270949892,
+    "edge": false,
+    "boot_sd": 68.13701813607034,
+    "n_moves": 505
+   }
+  },
+  {
+   "user": "whitetroyw",
+   "actual": 1624.8,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1649.5824686233882,
+    "edge": false,
+    "boot_sd": 40.85826381700025,
+    "n_moves": 610
+   },
+   "b_all": {
+    "raw": 1634.4587323049745,
+    "edge": false,
+    "boot_sd": 41.788906920929804,
+    "n_moves": 610
+   },
+   "a_no_tt": {
+    "raw": 1643.92971246007,
+    "edge": false,
+    "boot_sd": 38.90922213038493,
+    "n_moves": 605
+   },
+   "b_no_tt": {
+    "raw": 1628.7279631136425,
+    "edge": false,
+    "boot_sd": 39.87725952366191,
+    "n_moves": 605
+   }
+  },
+  {
+   "user": "grad24051998",
+   "actual": 1691.8,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1808.6490283926728,
+    "edge": false,
+    "boot_sd": 42.08934022883191,
+    "n_moves": 653
+   },
+   "b_all": {
+    "raw": 1822.3310942097382,
+    "edge": false,
+    "boot_sd": 43.14712832974692,
+    "n_moves": 653
+   },
+   "a_no_tt": {
+    "raw": 1826.812878452227,
+    "edge": false,
+    "boot_sd": 49.689787372368,
+    "n_moves": 606
+   },
+   "b_no_tt": {
+    "raw": 1836.4997751461551,
+    "edge": false,
+    "boot_sd": 48.242473364671845,
+    "n_moves": 606
+   }
+  },
+  {
+   "user": "ten_player",
+   "actual": 1748.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1741.1646799585837,
+    "edge": false,
+    "boot_sd": 50.61196319793131,
+    "n_moves": 478
+   },
+   "b_all": {
+    "raw": 1743.0421143963172,
+    "edge": false,
+    "boot_sd": 53.964278330340115,
+    "n_moves": 478
+   },
+   "a_no_tt": {
+    "raw": 1741.1646799585837,
+    "edge": false,
+    "boot_sd": 50.61196319793131,
+    "n_moves": 478
+   },
+   "b_no_tt": {
+    "raw": 1743.0421143963172,
+    "edge": false,
+    "boot_sd": 53.964278330340115,
+    "n_moves": 478
+   }
+  },
+  {
+   "user": "dogaata1923",
+   "actual": 1832.35,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1899.8032753808402,
+    "edge": false,
+    "boot_sd": 74.80817498001832,
+    "n_moves": 596
+   },
+   "b_all": {
+    "raw": 1923.187938921462,
+    "edge": false,
+    "boot_sd": 64.2130830407411,
+    "n_moves": 596
+   },
+   "a_no_tt": {
+    "raw": 1899.8032753808402,
+    "edge": false,
+    "boot_sd": 74.80817498001832,
+    "n_moves": 596
+   },
+   "b_no_tt": {
+    "raw": 1923.187938921462,
+    "edge": false,
+    "boot_sd": 64.2130830407411,
+    "n_moves": 596
+   }
+  },
+  {
+   "user": "kutaisi23",
+   "actual": 1872.25,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1924.1086728207408,
+    "edge": false,
+    "boot_sd": 47.668544278328255,
+    "n_moves": 545
+   },
+   "b_all": {
+    "raw": 1936.1927954420125,
+    "edge": false,
+    "boot_sd": 55.46909452640102,
+    "n_moves": 545
+   },
+   "a_no_tt": {
+    "raw": 1924.1086728207408,
+    "edge": false,
+    "boot_sd": 47.668544278328255,
+    "n_moves": 545
+   },
+   "b_no_tt": {
+    "raw": 1936.1927954420125,
+    "edge": false,
+    "boot_sd": 55.46909452640102,
+    "n_moves": 545
+   }
+  },
+  {
+   "user": "aimen92sh",
+   "actual": 1886.8,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 1889.023475709165,
+    "edge": false,
+    "boot_sd": 46.79111081875236,
+    "n_moves": 640
+   },
+   "b_all": {
+    "raw": 1886.4504597435403,
+    "edge": false,
+    "boot_sd": 49.4741840670513,
+    "n_moves": 640
+   },
+   "a_no_tt": {
+    "raw": 1889.6045761796458,
+    "edge": false,
+    "boot_sd": 46.94759005118416,
+    "n_moves": 638
+   },
+   "b_no_tt": {
+    "raw": 1887.1830332447057,
+    "edge": false,
+    "boot_sd": 49.62654740537431,
+    "n_moves": 638
+   }
+  },
+  {
+   "user": "mohamedmosa80",
+   "actual": 2096.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2096.7220157919187,
+    "edge": false,
+    "boot_sd": 30.75436634485689,
+    "n_moves": 884
+   },
+   "b_all": {
+    "raw": 2094.711257016264,
+    "edge": false,
+    "boot_sd": 29.124007252980107,
+    "n_moves": 884
+   },
+   "a_no_tt": {
+    "raw": 2096.0050219275413,
+    "edge": false,
+    "boot_sd": 30.00681792751935,
+    "n_moves": 882
+   },
+   "b_no_tt": {
+    "raw": 2094.600745199197,
+    "edge": false,
+    "boot_sd": 28.82137015655272,
+    "n_moves": 882
+   }
+  },
+  {
+   "user": "clarkcarync",
+   "actual": 2099.5,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2121.098010316876,
+    "edge": false,
+    "boot_sd": 48.726813257535284,
+    "n_moves": 585
+   },
+   "b_all": {
+    "raw": 2115.3095935239444,
+    "edge": false,
+    "boot_sd": 46.3807436543724,
+    "n_moves": 585
+   },
+   "a_no_tt": {
+    "raw": 2121.098010316876,
+    "edge": false,
+    "boot_sd": 48.726813257535284,
+    "n_moves": 585
+   },
+   "b_no_tt": {
+    "raw": 2115.3095935239444,
+    "edge": false,
+    "boot_sd": 46.3807436543724,
+    "n_moves": 585
+   }
+  },
+  {
+   "user": "vermell",
+   "actual": 2162.2,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2207.5937297713385,
+    "edge": false,
+    "boot_sd": 41.317499524989756,
+    "n_moves": 691
+   },
+   "b_all": {
+    "raw": 2213.2128906250014,
+    "edge": false,
+    "boot_sd": 42.18435060814283,
+    "n_moves": 691
+   },
+   "a_no_tt": {
+    "raw": 2207.5937297713385,
+    "edge": false,
+    "boot_sd": 41.317499524989756,
+    "n_moves": 691
+   },
+   "b_no_tt": {
+    "raw": 2213.2128906250014,
+    "edge": false,
+    "boot_sd": 42.18435060814283,
+    "n_moves": 691
+   }
+  },
+  {
+   "user": "yyyzisheng",
+   "actual": 2282.8,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2221.8096430807664,
+    "edge": false,
+    "boot_sd": 253.33561167737474,
+    "n_moves": 591
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 188.74875065136465,
+    "n_moves": 591
+   },
+   "a_no_tt": {
+    "raw": 2340.6161240987503,
+    "edge": false,
+    "boot_sd": 227.03722693483772,
+    "n_moves": 560
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 175.8555145285696,
+    "n_moves": 560
+   }
+  },
+  {
+   "user": "daario_naharis",
+   "actual": 2322.35,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2292.028162616397,
+    "edge": false,
+    "boot_sd": 68.6742664346837,
+    "n_moves": 727
+   },
+   "b_all": {
+    "raw": 2311.3344492222454,
+    "edge": false,
+    "boot_sd": 61.37761289039554,
+    "n_moves": 727
+   },
+   "a_no_tt": {
+    "raw": 2297.8507770894457,
+    "edge": false,
+    "boot_sd": 62.67720024570738,
+    "n_moves": 704
+   },
+   "b_no_tt": {
+    "raw": 2308.615350586155,
+    "edge": false,
+    "boot_sd": 58.11079439969901,
+    "n_moves": 704
+   }
+  },
+  {
+   "user": "chesslh",
+   "actual": 2465.75,
+   "group": "A",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 15.438210420306472,
+    "n_moves": 808
+   },
+   "b_all": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 8.209502054610693,
+    "n_moves": 808
+   },
+   "a_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 13.711999705317744,
+    "n_moves": 740
+   },
+   "b_no_tt": {
+    "raw": 2600.0,
+    "edge": true,
+    "boot_sd": 6.784513882740558,
+    "n_moves": 740
+   }
+  },
+  {
+   "user": "kc6",
+   "actual": 2588.55,
+   "group": "B",
+   "n_games": 20,
+   "a_all": {
+    "raw": 2420.325915168084,
+    "edge": false,
+    "boot_sd": 74.88197277745775,
+    "n_moves": 448
+   },
+   "b_all": {
+    "raw": 2462.897576012334,
+    "edge": false,
+    "boot_sd": 65.64258280279338,
+    "n_moves": 448
+   },
+   "a_no_tt": {
+    "raw": 2420.325915168084,
+    "edge": false,
+    "boot_sd": 74.88197277745775,
+    "n_moves": 448
+   },
+   "b_no_tt": {
+    "raw": 2462.897576012334,
+    "edge": false,
+    "boot_sd": 65.64258280279338,
+    "n_moves": 448
+   }
+  }
+ ]
+}

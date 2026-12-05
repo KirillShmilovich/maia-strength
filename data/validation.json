@@ -1,0 +1,3734 @@
+{
+ "n_players": 202,
+ "window": "2025-08-01 onwards",
+ "games_per_player": 20,
+ "by_pool": {
+  "chesscom_blitz": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 192.55111234722014,
+    "medae_cal": 158.9981489979799,
+    "rmse_cal": 236.9039455638913,
+    "bias_cal": 81.10736716640749,
+    "mae_raw": 391.3885423599397,
+    "mae_baseline": 485.2423913043478,
+    "baseline": 1341.5413043478259,
+    "mae_diff_ci95": [
+     -405.9519867892774,
+     -186.200729177492
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9158122065680541,
+    "noise_sd_mean": 92.04044886646152,
+    "systematic_sd": 202.6663025456699,
+    "cal": {
+     "alpha": 814.4336958082403,
+     "beta": 0.6123288431770106,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 355.3,
+      "offset": 294.2,
+      "slope": 301.5,
+      "site slope": 266.0
+     }
+    },
+    "test_points": [
+     {
+      "actual": 497,
+      "cal": 1018,
+      "raw": 1438,
+      "n_games": 20
+     },
+     {
+      "actual": 571,
+      "cal": 713,
+      "raw": 1251,
+      "n_games": 20
+     },
+     {
+      "actual": 632,
+      "cal": 514,
+      "raw": 1129,
+      "n_games": 20
+     },
+     {
+      "actual": 720,
+      "cal": 852,
+      "raw": 1336,
+      "n_games": 20
+     },
+     {
+      "actual": 787,
+      "cal": 749,
+      "raw": 1273,
+      "n_games": 20
+     },
+     {
+      "actual": 856,
+      "cal": 1303,
+      "raw": 1612,
+      "n_games": 20
+     },
+     {
+      "actual": 919,
+      "cal": 1149,
+      "raw": 1518,
+      "n_games": 20
+     },
+     {
+      "actual": 1009,
+      "cal": 1233,
+      "raw": 1569,
+      "n_games": 20
+     },
+     {
+      "actual": 1076,
+      "cal": 1128,
+      "raw": 1505,
+      "n_games": 20
+     },
+     {
+      "actual": 1143,
+      "cal": 1561,
+      "raw": 1770,
+      "n_games": 20
+     },
+     {
+      "actual": 1219,
+      "cal": 1400,
+      "raw": 1672,
+      "n_games": 20
+     },
+     {
+      "actual": 1284,
+      "cal": 1283,
+      "raw": 1600,
+      "n_games": 20
+     },
+     {
+      "actual": 1502,
+      "cal": 1616,
+      "raw": 1804,
+      "n_games": 20
+     },
+     {
+      "actual": 1578,
+      "cal": 1437,
+      "raw": 1694,
+      "n_games": 20
+     },
+     {
+      "actual": 1620,
+      "cal": 1821,
+      "raw": 1929,
+      "n_games": 20
+     },
+     {
+      "actual": 1654,
+      "cal": 1571,
+      "raw": 1777,
+      "n_games": 20
+     },
+     {
+      "actual": 1810,
+      "cal": 1773,
+      "raw": 1900,
+      "n_games": 20
+     },
+     {
+      "actual": 1943,
+      "cal": 1667,
+      "raw": 1835,
+      "n_games": 20
+     },
+     {
+      "actual": 2006,
+      "cal": 2285,
+      "raw": 2214,
+      "n_games": 20
+     },
+     {
+      "actual": 2072,
+      "cal": 1717,
+      "raw": 1866,
+      "n_games": 20
+     },
+     {
+      "actual": 2242,
+      "cal": 2314,
+      "raw": 2231,
+      "n_games": 20
+     },
+     {
+      "actual": 2282,
+      "cal": 2105,
+      "raw": 2104,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     494,
+     550,
+     598,
+     656,
+     774,
+     818,
+     897,
+     987,
+     1037,
+     1096,
+     1205,
+     1270,
+     1361,
+     1505,
+     1596,
+     1646,
+     1700,
+     1912,
+     1949,
+     2065,
+     2184,
+     2259,
+     2296
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 170.48470068325207,
+    "medae_cal": 151.56020594125442,
+    "rmse_cal": 202.03204081733188,
+    "bias_cal": 41.31477571939881,
+    "mae_raw": 358.6312866527994,
+    "mae_baseline": 485.2423913043478,
+    "baseline": 1341.5413043478259,
+    "mae_diff_ci95": [
+     -431.3508601984995,
+     -203.1929383702353
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9332121584723759,
+    "noise_sd_mean": 85.35746965048064,
+    "systematic_sd": 178.39320950904803,
+    "cal": {
+     "alpha": 789.4766229468157,
+     "beta": 0.6240137520659346,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 351.0,
+      "offset": 291.7,
+      "slope": 295.1,
+      "site slope": 257.5
+     }
+    },
+    "test_points": [
+     {
+      "actual": 497,
+      "cal": 781,
+      "raw": 1277,
+      "n_games": 20
+     },
+     {
+      "actual": 571,
+      "cal": 577,
+      "raw": 1149,
+      "n_games": 20
+     },
+     {
+      "actual": 632,
+      "cal": 501,
+      "raw": 1102,
+      "n_games": 20
+     },
+     {
+      "actual": 720,
+      "cal": 689,
+      "raw": 1219,
+      "n_games": 20
+     },
+     {
+      "actual": 787,
+      "cal": 637,
+      "raw": 1187,
+      "n_games": 20
+     },
+     {
+      "actual": 856,
+      "cal": 1239,
+      "raw": 1563,
+      "n_games": 20
+     },
+     {
+      "actual": 919,
+      "cal": 1068,
+      "raw": 1456,
+      "n_games": 20
+     },
+     {
+      "actual": 1009,
+      "cal": 1254,
+      "raw": 1572,
+      "n_games": 20
+     },
+     {
+      "actual": 1076,
+      "cal": 1157,
+      "raw": 1511,
+      "n_games": 20
+     },
+     {
+      "actual": 1143,
+      "cal": 1498,
+      "raw": 1724,
+      "n_games": 20
+     },
+     {
+      "actual": 1219,
+      "cal": 1396,
+      "raw": 1661,
+      "n_games": 20
+     },
+     {
+      "actual": 1284,
+      "cal": 1203,
+      "raw": 1540,
+      "n_games": 20
+     },
+     {
+      "actual": 1502,
+      "cal": 1615,
+      "raw": 1797,
+      "n_games": 20
+     },
+     {
+      "actual": 1578,
+      "cal": 1425,
+      "raw": 1679,
+      "n_games": 20
+     },
+     {
+      "actual": 1620,
+      "cal": 1822,
+      "raw": 1927,
+      "n_games": 20
+     },
+     {
+      "actual": 1654,
+      "cal": 1588,
+      "raw": 1780,
+      "n_games": 20
+     },
+     {
+      "actual": 1810,
+      "cal": 1775,
+      "raw": 1897,
+      "n_games": 20
+     },
+     {
+      "actual": 1943,
+      "cal": 1682,
+      "raw": 1839,
+      "n_games": 20
+     },
+     {
+      "actual": 2006,
+      "cal": 2302,
+      "raw": 2226,
+      "n_games": 20
+     },
+     {
+      "actual": 2072,
+      "cal": 1757,
+      "raw": 1886,
+      "n_games": 20
+     },
+     {
+      "actual": 2242,
+      "cal": 2283,
+      "raw": 2214,
+      "n_games": 20
+     },
+     {
+      "actual": 2282,
+      "cal": 2086,
+      "raw": 2091,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     494,
+     550,
+     598,
+     656,
+     774,
+     818,
+     897,
+     987,
+     1037,
+     1096,
+     1205,
+     1270,
+     1361,
+     1505,
+     1596,
+     1646,
+     1700,
+     1912,
+     1949,
+     2065,
+     2184,
+     2259,
+     2296
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 204.41899935715838,
+    "medae_cal": 184.60614289222804,
+    "rmse_cal": 258.8464985645652,
+    "bias_cal": 110.18322750820826,
+    "mae_raw": 408.1415222806718,
+    "mae_baseline": 485.2423913043478,
+    "baseline": 1341.5413043478259,
+    "mae_diff_ci95": [
+     -395.93747117633933,
+     -166.79198919714557
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9064702127840716,
+    "noise_sd_mean": 94.82606965471471,
+    "systematic_sd": 214.17091938180832,
+    "cal": {
+     "alpha": 798.5839770989706,
+     "beta": 0.625031406412063,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 351.2,
+      "offset": 288.5,
+      "slope": 293.6,
+      "site slope": 260.8
+     }
+    },
+    "test_points": [
+     {
+      "actual": 497,
+      "cal": 1034,
+      "raw": 1445,
+      "n_games": 20
+     },
+     {
+      "actual": 571,
+      "cal": 810,
+      "raw": 1305,
+      "n_games": 20
+     },
+     {
+      "actual": 632,
+      "cal": 617,
+      "raw": 1184,
+      "n_games": 20
+     },
+     {
+      "actual": 720,
+      "cal": 854,
+      "raw": 1333,
+      "n_games": 20
+     },
+     {
+      "actual": 787,
+      "cal": 789,
+      "raw": 1292,
+      "n_games": 20
+     },
+     {
+      "actual": 856,
+      "cal": 1424,
+      "raw": 1689,
+      "n_games": 20
+     },
+     {
+      "actual": 919,
+      "cal": 1132,
+      "raw": 1506,
+      "n_games": 20
+     },
+     {
+      "actual": 1009,
+      "cal": 1268,
+      "raw": 1591,
+      "n_games": 20
+     },
+     {
+      "actual": 1076,
+      "cal": 1130,
+      "raw": 1505,
+      "n_games": 20
+     },
+     {
+      "actual": 1143,
+      "cal": 1593,
+      "raw": 1794,
+      "n_games": 20
+     },
+     {
+      "actual": 1219,
+      "cal": 1376,
+      "raw": 1658,
+      "n_games": 20
+     },
+     {
+      "actual": 1284,
+      "cal": 1269,
+      "raw": 1592,
+      "n_games": 20
+     },
+     {
+      "actual": 1502,
+      "cal": 1654,
+      "raw": 1832,
+      "n_games": 20
+     },
+     {
+      "actual": 1578,
+      "cal": 1426,
+      "raw": 1690,
+      "n_games": 20
+     },
+     {
+      "actual": 1620,
+      "cal": 1867,
+      "raw": 1965,
+      "n_games": 20
+     },
+     {
+      "actual": 1654,
+      "cal": 1598,
+      "raw": 1797,
+      "n_games": 20
+     },
+     {
+      "actual": 1810,
+      "cal": 1839,
+      "raw": 1948,
+      "n_games": 20
+     },
+     {
+      "actual": 1943,
+      "cal": 1693,
+      "raw": 1857,
+      "n_games": 20
+     },
+     {
+      "actual": 2006,
+      "cal": 2331,
+      "raw": 2255,
+      "n_games": 20
+     },
+     {
+      "actual": 2072,
+      "cal": 1737,
+      "raw": 1884,
+      "n_games": 20
+     },
+     {
+      "actual": 2242,
+      "cal": 2340,
+      "raw": 2261,
+      "n_games": 20
+     },
+     {
+      "actual": 2282,
+      "cal": 2069,
+      "raw": 2092,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     494,
+     550,
+     598,
+     656,
+     774,
+     818,
+     897,
+     987,
+     1037,
+     1096,
+     1205,
+     1270,
+     1361,
+     1505,
+     1596,
+     1646,
+     1700,
+     1912,
+     1949,
+     2065,
+     2184,
+     2259,
+     2296
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 181.87996302791547,
+    "medae_cal": 156.75936325469763,
+    "rmse_cal": 221.32381023902104,
+    "bias_cal": 70.48367003443364,
+    "mae_raw": 373.7950637406242,
+    "mae_baseline": 485.2423913043478,
+    "baseline": 1341.5413043478259,
+    "mae_diff_ci95": [
+     -423.01430005672495,
+     -188.86270493526197
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9245117606168932,
+    "noise_sd_mean": 87.18620678608814,
+    "systematic_sd": 190.82674493751853,
+    "cal": {
+     "alpha": 778.715082781683,
+     "beta": 0.6333488435259369,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 349.6,
+      "offset": 288.5,
+      "slope": 293.5,
+      "site slope": 256.2
+     }
+    },
+    "test_points": [
+     {
+      "actual": 497,
+      "cal": 792,
+      "raw": 1280,
+      "n_games": 20
+     },
+     {
+      "actual": 571,
+      "cal": 663,
+      "raw": 1199,
+      "n_games": 20
+     },
+     {
+      "actual": 632,
+      "cal": 569,
+      "raw": 1139,
+      "n_games": 20
+     },
+     {
+      "actual": 720,
+      "cal": 720,
+      "raw": 1235,
+      "n_games": 20
+     },
+     {
+      "actual": 787,
+      "cal": 668,
+      "raw": 1202,
+      "n_games": 20
+     },
+     {
+      "actual": 856,
+      "cal": 1337,
+      "raw": 1626,
+      "n_games": 20
+     },
+     {
+      "actual": 919,
+      "cal": 1049,
+      "raw": 1443,
+      "n_games": 20
+     },
+     {
+      "actual": 1009,
+      "cal": 1268,
+      "raw": 1582,
+      "n_games": 20
+     },
+     {
+      "actual": 1076,
+      "cal": 1161,
+      "raw": 1514,
+      "n_games": 20
+     },
+     {
+      "actual": 1143,
+      "cal": 1565,
+      "raw": 1770,
+      "n_games": 20
+     },
+     {
+      "actual": 1219,
+      "cal": 1383,
+      "raw": 1655,
+      "n_games": 20
+     },
+     {
+      "actual": 1284,
+      "cal": 1194,
+      "raw": 1535,
+      "n_games": 20
+     },
+     {
+      "actual": 1502,
+      "cal": 1652,
+      "raw": 1825,
+      "n_games": 20
+     },
+     {
+      "actual": 1578,
+      "cal": 1415,
+      "raw": 1675,
+      "n_games": 20
+     },
+     {
+      "actual": 1620,
+      "cal": 1869,
+      "raw": 1963,
+      "n_games": 20
+     },
+     {
+      "actual": 1654,
+      "cal": 1616,
+      "raw": 1802,
+      "n_games": 20
+     },
+     {
+      "actual": 1810,
+      "cal": 1847,
+      "raw": 1948,
+      "n_games": 20
+     },
+     {
+      "actual": 1943,
+      "cal": 1705,
+      "raw": 1858,
+      "n_games": 20
+     },
+     {
+      "actual": 2006,
+      "cal": 2349,
+      "raw": 2267,
+      "n_games": 20
+     },
+     {
+      "actual": 2072,
+      "cal": 1774,
+      "raw": 1903,
+      "n_games": 20
+     },
+     {
+      "actual": 2242,
+      "cal": 2311,
+      "raw": 2243,
+      "n_games": 20
+     },
+     {
+      "actual": 2282,
+      "cal": 2065,
+      "raw": 2087,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     494,
+     550,
+     598,
+     656,
+     774,
+     818,
+     897,
+     987,
+     1037,
+     1096,
+     1205,
+     1270,
+     1361,
+     1505,
+     1596,
+     1646,
+     1700,
+     1912,
+     1949,
+     2065,
+     2184,
+     2259,
+     2296
+    ]
+   }
+  },
+  "chesscom_bullet": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 268.2403720803553,
+    "medae_cal": 196.89316762314638,
+    "rmse_cal": 401.531296039684,
+    "bias_cal": 106.96532382066847,
+    "mae_raw": 294.15404761118356,
+    "mae_baseline": 455.0857142857143,
+    "baseline": 1307.7357142857143,
+    "mae_diff_ci95": [
+     -372.26924016113105,
+     -1.5240533001666299
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.7377166239207558,
+    "noise_sd_mean": 180.46079656402543,
+    "systematic_sd": 342.3736293915249,
+    "cal": {
+     "alpha": 625.4334089975558,
+     "beta": 0.6123288431770106,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 209.3,
+      "offset": 213.7,
+      "slope": 234.1,
+      "site slope": 199.2
+     }
+    },
+    "test_points": [
+     {
+      "actual": 551,
+      "cal": 559,
+      "raw": 968,
+      "n_games": 20
+     },
+     {
+      "actual": 709,
+      "cal": 1020,
+      "raw": 1250,
+      "n_games": 20
+     },
+     {
+      "actual": 761,
+      "cal": 1918,
+      "raw": 1800,
+      "n_games": 20
+     },
+     {
+      "actual": 930,
+      "cal": 1107,
+      "raw": 1303,
+      "n_games": 20
+     },
+     {
+      "actual": 1110,
+      "cal": 877,
+      "raw": 1162,
+      "n_games": 20
+     },
+     {
+      "actual": 1145,
+      "cal": 1154,
+      "raw": 1332,
+      "n_games": 20
+     },
+     {
+      "actual": 1230,
+      "cal": 1527,
+      "raw": 1561,
+      "n_games": 20
+     },
+     {
+      "actual": 1473,
+      "cal": 1378,
+      "raw": 1469,
+      "n_games": 20
+     },
+     {
+      "actual": 1538,
+      "cal": 1549,
+      "raw": 1574,
+      "n_games": 20
+     },
+     {
+      "actual": 1632,
+      "cal": 1415,
+      "raw": 1492,
+      "n_games": 20
+     },
+     {
+      "actual": 1855,
+      "cal": 1439,
+      "raw": 1507,
+      "n_games": 20
+     },
+     {
+      "actual": 1965,
+      "cal": 1798,
+      "raw": 1726,
+      "n_games": 20
+     },
+     {
+      "actual": 2108,
+      "cal": 2731,
+      "raw": 2298,
+      "n_games": 20
+     },
+     {
+      "actual": 2235,
+      "cal": 2268,
+      "raw": 2014,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     518,
+     579,
+     715,
+     927,
+     962,
+     1142,
+     1228,
+     1232,
+     1504,
+     1632,
+     1635,
+     1936,
+     2067,
+     2231
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 291.5172656066693,
+    "medae_cal": 258.71744785724934,
+    "rmse_cal": 404.1665215652718,
+    "bias_cal": 133.26664816867046,
+    "mae_raw": 275.84436365787667,
+    "mae_baseline": 455.0857142857143,
+    "baseline": 1307.7357142857143,
+    "mae_diff_ci95": [
+     -315.1890885206518,
+     0.009886963146069476
+    ],
+    "beats_baseline": false,
+    "r_cal": 0.7759554629142712,
+    "noise_sd_mean": 148.27736200530168,
+    "systematic_sd": 351.5741764646656,
+    "cal": {
+     "alpha": 606.7310595314099,
+     "beta": 0.6240137520659346,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 210.0,
+      "offset": 214.9,
+      "slope": 233.7,
+      "site slope": 204.6
+     }
+    },
+    "test_points": [
+     {
+      "actual": 551,
+      "cal": 599,
+      "raw": 980,
+      "n_games": 20
+     },
+     {
+      "actual": 709,
+      "cal": 981,
+      "raw": 1219,
+      "n_games": 20
+     },
+     {
+      "actual": 761,
+      "cal": 1851,
+      "raw": 1762,
+      "n_games": 20
+     },
+     {
+      "actual": 930,
+      "cal": 1118,
+      "raw": 1304,
+      "n_games": 20
+     },
+     {
+      "actual": 1110,
+      "cal": 864,
+      "raw": 1146,
+      "n_games": 20
+     },
+     {
+      "actual": 1145,
+      "cal": 1136,
+      "raw": 1315,
+      "n_games": 20
+     },
+     {
+      "actual": 1230,
+      "cal": 1529,
+      "raw": 1561,
+      "n_games": 20
+     },
+     {
+      "actual": 1473,
+      "cal": 1435,
+      "raw": 1502,
+      "n_games": 20
+     },
+     {
+      "actual": 1538,
+      "cal": 1508,
+      "raw": 1548,
+      "n_games": 20
+     },
+     {
+      "actual": 1632,
+      "cal": 1271,
+      "raw": 1400,
+      "n_games": 20
+     },
+     {
+      "actual": 1855,
+      "cal": 1530,
+      "raw": 1561,
+      "n_games": 20
+     },
+     {
+      "actual": 1965,
+      "cal": 1868,
+      "raw": 1773,
+      "n_games": 20
+     },
+     {
+      "actual": 2108,
+      "cal": 2714,
+      "raw": 2300,
+      "n_games": 20
+     },
+     {
+      "actual": 2235,
+      "cal": 2706,
+      "raw": 2295,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     518,
+     579,
+     715,
+     927,
+     962,
+     1142,
+     1228,
+     1232,
+     1504,
+     1632,
+     1635,
+     1936,
+     2067,
+     2231
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 244.8986204310493,
+    "medae_cal": 154.99103462277674,
+    "rmse_cal": 379.6829981850738,
+    "bias_cal": 115.21982828140197,
+    "mae_raw": 298.8405245858748,
+    "mae_baseline": 455.0857142857143,
+    "baseline": 1307.7357142857143,
+    "mae_diff_ci95": [
+     -386.65827288478954,
+     -30.162513505843272
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.781989040105229,
+    "noise_sd_mean": 156.4874474105887,
+    "systematic_sd": 326.182846091773,
+    "cal": {
+     "alpha": 663.7940541210295,
+     "beta": 0.625031406412063,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 240.1,
+      "offset": 201.4,
+      "slope": 214.9,
+      "site slope": 190.8
+     }
+    },
+    "test_points": [
+     {
+      "actual": 551,
+      "cal": 543,
+      "raw": 1003,
+      "n_games": 20
+     },
+     {
+      "actual": 709,
+      "cal": 980,
+      "raw": 1276,
+      "n_games": 20
+     },
+     {
+      "actual": 761,
+      "cal": 1824,
+      "raw": 1804,
+      "n_games": 20
+     },
+     {
+      "actual": 930,
+      "cal": 1072,
+      "raw": 1334,
+      "n_games": 20
+     },
+     {
+      "actual": 1110,
+      "cal": 817,
+      "raw": 1175,
+      "n_games": 20
+     },
+     {
+      "actual": 1145,
+      "cal": 1052,
+      "raw": 1321,
+      "n_games": 20
+     },
+     {
+      "actual": 1230,
+      "cal": 1489,
+      "raw": 1594,
+      "n_games": 20
+     },
+     {
+      "actual": 1473,
+      "cal": 1519,
+      "raw": 1613,
+      "n_games": 20
+     },
+     {
+      "actual": 1538,
+      "cal": 1544,
+      "raw": 1629,
+      "n_games": 20
+     },
+     {
+      "actual": 1632,
+      "cal": 1502,
+      "raw": 1603,
+      "n_games": 20
+     },
+     {
+      "actual": 1855,
+      "cal": 1640,
+      "raw": 1689,
+      "n_games": 20
+     },
+     {
+      "actual": 1965,
+      "cal": 1964,
+      "raw": 1891,
+      "n_games": 20
+     },
+     {
+      "actual": 2108,
+      "cal": 2842,
+      "raw": 2440,
+      "n_games": 20
+     },
+     {
+      "actual": 2235,
+      "cal": 2067,
+      "raw": 1956,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     518,
+     579,
+     715,
+     927,
+     962,
+     1142,
+     1228,
+     1232,
+     1504,
+     1632,
+     1635,
+     1936,
+     2067,
+     2231
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 250.49872139555336,
+    "medae_cal": 162.41058879477941,
+    "rmse_cal": 372.17005465942964,
+    "bias_cal": 137.22708125882718,
+    "mae_raw": 277.7559855024296,
+    "mae_baseline": 455.0857142857143,
+    "baseline": 1307.7357142857143,
+    "mae_diff_ci95": [
+     -382.6402491528337,
+     -28.234593559391172
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.8164898112496489,
+    "noise_sd_mean": 137.44977301183786,
+    "systematic_sd": 317.46942790350755,
+    "cal": {
+     "alpha": 638.3275271434146,
+     "beta": 0.6333488435259369,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 233.7,
+      "offset": 207.1,
+      "slope": 220.4,
+      "site slope": 200.9
+     }
+    },
+    "test_points": [
+     {
+      "actual": 551,
+      "cal": 552,
+      "raw": 988,
+      "n_games": 20
+     },
+     {
+      "actual": 709,
+      "cal": 966,
+      "raw": 1250,
+      "n_games": 20
+     },
+     {
+      "actual": 761,
+      "cal": 1779,
+      "raw": 1765,
+      "n_games": 20
+     },
+     {
+      "actual": 930,
+      "cal": 1085,
+      "raw": 1325,
+      "n_games": 20
+     },
+     {
+      "actual": 1110,
+      "cal": 805,
+      "raw": 1148,
+      "n_games": 20
+     },
+     {
+      "actual": 1145,
+      "cal": 1042,
+      "raw": 1298,
+      "n_games": 20
+     },
+     {
+      "actual": 1230,
+      "cal": 1500,
+      "raw": 1588,
+      "n_games": 20
+     },
+     {
+      "actual": 1473,
+      "cal": 1586,
+      "raw": 1643,
+      "n_games": 20
+     },
+     {
+      "actual": 1538,
+      "cal": 1534,
+      "raw": 1610,
+      "n_games": 20
+     },
+     {
+      "actual": 1632,
+      "cal": 1421,
+      "raw": 1538,
+      "n_games": 20
+     },
+     {
+      "actual": 1855,
+      "cal": 1685,
+      "raw": 1706,
+      "n_games": 20
+     },
+     {
+      "actual": 1965,
+      "cal": 1989,
+      "raw": 1898,
+      "n_games": 20
+     },
+     {
+      "actual": 2108,
+      "cal": 2832,
+      "raw": 2432,
+      "n_games": 20
+     },
+     {
+      "actual": 2235,
+      "cal": 2388,
+      "raw": 2151,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     518,
+     579,
+     715,
+     927,
+     962,
+     1142,
+     1228,
+     1232,
+     1504,
+     1632,
+     1635,
+     1936,
+     2067,
+     2231
+    ]
+   }
+  },
+  "lichess_blitz": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 116.62843312442001,
+    "medae_cal": 102.1983618585408,
+    "rmse_cal": 146.22297648870494,
+    "bias_cal": 74.80771969184664,
+    "mae_raw": 116.62843312442001,
+    "mae_baseline": 480.76166007905135,
+    "baseline": 1545.778260869565,
+    "mae_diff_ci95": [
+     -476.8476679600828,
+     -251.00422829572537
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9764171878034306,
+    "noise_sd_mean": 53.367155904620866,
+    "systematic_sd": 113.74054069844381,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 132.7,
+      "offset": 136.2,
+      "slope": 146.4,
+      "site slope": 251.7
+     }
+    },
+    "test_points": [
+     {
+      "actual": 733,
+      "cal": 600,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 776,
+      "cal": 928,
+      "raw": 928,
+      "n_games": 20
+     },
+     {
+      "actual": 821,
+      "cal": 905,
+      "raw": 905,
+      "n_games": 20
+     },
+     {
+      "actual": 891,
+      "cal": 929,
+      "raw": 929,
+      "n_games": 20
+     },
+     {
+      "actual": 1000,
+      "cal": 1000,
+      "raw": 1000,
+      "n_games": 20
+     },
+     {
+      "actual": 1105,
+      "cal": 1091,
+      "raw": 1091,
+      "n_games": 20
+     },
+     {
+      "actual": 1122,
+      "cal": 1112,
+      "raw": 1112,
+      "n_games": 20
+     },
+     {
+      "actual": 1216,
+      "cal": 1188,
+      "raw": 1188,
+      "n_games": 20
+     },
+     {
+      "actual": 1276,
+      "cal": 1617,
+      "raw": 1617,
+      "n_games": 20
+     },
+     {
+      "actual": 1303,
+      "cal": 1481,
+      "raw": 1481,
+      "n_games": 20
+     },
+     {
+      "actual": 1476,
+      "cal": 1614,
+      "raw": 1614,
+      "n_games": 20
+     },
+     {
+      "actual": 1488,
+      "cal": 1436,
+      "raw": 1436,
+      "n_games": 20
+     },
+     {
+      "actual": 1643,
+      "cal": 1748,
+      "raw": 1748,
+      "n_games": 20
+     },
+     {
+      "actual": 1724,
+      "cal": 1823,
+      "raw": 1823,
+      "n_games": 20
+     },
+     {
+      "actual": 1863,
+      "cal": 2010,
+      "raw": 2010,
+      "n_games": 20
+     },
+     {
+      "actual": 1950,
+      "cal": 2029,
+      "raw": 2029,
+      "n_games": 20
+     },
+     {
+      "actual": 2061,
+      "cal": 2297,
+      "raw": 2297,
+      "n_games": 20
+     },
+     {
+      "actual": 2099,
+      "cal": 2085,
+      "raw": 2085,
+      "n_games": 20
+     },
+     {
+      "actual": 2200,
+      "cal": 2395,
+      "raw": 2395,
+      "n_games": 20
+     },
+     {
+      "actual": 2299,
+      "cal": 2540,
+      "raw": 2540,
+      "n_games": 20
+     },
+     {
+      "actual": 2402,
+      "cal": 2191,
+      "raw": 2191,
+      "n_games": 20
+     },
+     {
+      "actual": 2452,
+      "cal": 2524,
+      "raw": 2524,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     711,
+     754,
+     797,
+     883,
+     919,
+     1088,
+     1120,
+     1192,
+     1228,
+     1294,
+     1453,
+     1487,
+     1547,
+     1681,
+     1730,
+     1873,
+     1982,
+     2096,
+     2106,
+     2297,
+     2359,
+     2449,
+     2508
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 107.11665101064483,
+    "medae_cal": 106.42731750457926,
+    "rmse_cal": 130.82787564436973,
+    "bias_cal": -22.847431125078568,
+    "mae_raw": 119.08546152539049,
+    "mae_baseline": 480.76166007905135,
+    "baseline": 1545.778260869565,
+    "mae_diff_ci95": [
+     -478.4253655598516,
+     -275.1962462213431
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9789036596544268,
+    "noise_sd_mean": 53.02573673071917,
+    "systematic_sd": 117.39761147812129,
+    "cal": {
+     "alpha": 93.17700777892627,
+     "beta": 1.0,
+     "form": "offset",
+     "loo_mae": {
+      "none": 139.4,
+      "offset": 137.5,
+      "slope": 145.1,
+      "site slope": 231.7
+     }
+    },
+    "test_points": [
+     {
+      "actual": 733,
+      "cal": 507,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 776,
+      "cal": 798,
+      "raw": 891,
+      "n_games": 20
+     },
+     {
+      "actual": 821,
+      "cal": 793,
+      "raw": 886,
+      "n_games": 20
+     },
+     {
+      "actual": 891,
+      "cal": 808,
+      "raw": 902,
+      "n_games": 20
+     },
+     {
+      "actual": 1000,
+      "cal": 881,
+      "raw": 975,
+      "n_games": 20
+     },
+     {
+      "actual": 1105,
+      "cal": 986,
+      "raw": 1079,
+      "n_games": 20
+     },
+     {
+      "actual": 1122,
+      "cal": 1013,
+      "raw": 1106,
+      "n_games": 20
+     },
+     {
+      "actual": 1216,
+      "cal": 1066,
+      "raw": 1159,
+      "n_games": 20
+     },
+     {
+      "actual": 1276,
+      "cal": 1444,
+      "raw": 1538,
+      "n_games": 20
+     },
+     {
+      "actual": 1303,
+      "cal": 1356,
+      "raw": 1450,
+      "n_games": 20
+     },
+     {
+      "actual": 1476,
+      "cal": 1517,
+      "raw": 1610,
+      "n_games": 20
+     },
+     {
+      "actual": 1488,
+      "cal": 1324,
+      "raw": 1417,
+      "n_games": 20
+     },
+     {
+      "actual": 1643,
+      "cal": 1661,
+      "raw": 1755,
+      "n_games": 20
+     },
+     {
+      "actual": 1724,
+      "cal": 1713,
+      "raw": 1806,
+      "n_games": 20
+     },
+     {
+      "actual": 1863,
+      "cal": 1911,
+      "raw": 2004,
+      "n_games": 20
+     },
+     {
+      "actual": 1950,
+      "cal": 1924,
+      "raw": 2017,
+      "n_games": 20
+     },
+     {
+      "actual": 2061,
+      "cal": 2239,
+      "raw": 2332,
+      "n_games": 20
+     },
+     {
+      "actual": 2099,
+      "cal": 1995,
+      "raw": 2088,
+      "n_games": 20
+     },
+     {
+      "actual": 2200,
+      "cal": 2334,
+      "raw": 2427,
+      "n_games": 20
+     },
+     {
+      "actual": 2299,
+      "cal": 2507,
+      "raw": 2600,
+      "n_games": 20
+     },
+     {
+      "actual": 2402,
+      "cal": 2110,
+      "raw": 2204,
+      "n_games": 20
+     },
+     {
+      "actual": 2452,
+      "cal": 2507,
+      "raw": 2600,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     711,
+     754,
+     797,
+     883,
+     919,
+     1088,
+     1120,
+     1192,
+     1228,
+     1294,
+     1453,
+     1487,
+     1547,
+     1681,
+     1730,
+     1873,
+     1982,
+     2096,
+     2106,
+     2297,
+     2359,
+     2449,
+     2508
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 104.48877306989361,
+    "medae_cal": 110.05364438033314,
+    "rmse_cal": 128.63380812833103,
+    "bias_cal": -10.65938205534347,
+    "mae_raw": 127.79797022786879,
+    "mae_baseline": 480.76166007905135,
+    "baseline": 1545.778260869565,
+    "mae_diff_ci95": [
+     -483.0971778601701,
+     -273.6397444528528
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9784542116060104,
+    "noise_sd_mean": 50.86147805085073,
+    "systematic_sd": 117.66964017229478,
+    "cal": {
+     "alpha": 107.81610154378679,
+     "beta": 1.0,
+     "form": "offset",
+     "loo_mae": {
+      "none": 143.3,
+      "offset": 141.2,
+      "slope": 151.2,
+      "site slope": 186.3
+     }
+    },
+    "test_points": [
+     {
+      "actual": 733,
+      "cal": 492,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 776,
+      "cal": 830,
+      "raw": 938,
+      "n_games": 20
+     },
+     {
+      "actual": 821,
+      "cal": 797,
+      "raw": 905,
+      "n_games": 20
+     },
+     {
+      "actual": 891,
+      "cal": 813,
+      "raw": 921,
+      "n_games": 20
+     },
+     {
+      "actual": 1000,
+      "cal": 894,
+      "raw": 1002,
+      "n_games": 20
+     },
+     {
+      "actual": 1105,
+      "cal": 991,
+      "raw": 1098,
+      "n_games": 20
+     },
+     {
+      "actual": 1122,
+      "cal": 988,
+      "raw": 1096,
+      "n_games": 20
+     },
+     {
+      "actual": 1216,
+      "cal": 1097,
+      "raw": 1205,
+      "n_games": 20
+     },
+     {
+      "actual": 1276,
+      "cal": 1509,
+      "raw": 1617,
+      "n_games": 20
+     },
+     {
+      "actual": 1303,
+      "cal": 1417,
+      "raw": 1525,
+      "n_games": 20
+     },
+     {
+      "actual": 1476,
+      "cal": 1548,
+      "raw": 1655,
+      "n_games": 20
+     },
+     {
+      "actual": 1488,
+      "cal": 1373,
+      "raw": 1481,
+      "n_games": 20
+     },
+     {
+      "actual": 1643,
+      "cal": 1637,
+      "raw": 1745,
+      "n_games": 20
+     },
+     {
+      "actual": 1724,
+      "cal": 1709,
+      "raw": 1817,
+      "n_games": 20
+     },
+     {
+      "actual": 1863,
+      "cal": 1896,
+      "raw": 2004,
+      "n_games": 20
+     },
+     {
+      "actual": 1950,
+      "cal": 1930,
+      "raw": 2038,
+      "n_games": 20
+     },
+     {
+      "actual": 2061,
+      "cal": 2210,
+      "raw": 2318,
+      "n_games": 20
+     },
+     {
+      "actual": 2099,
+      "cal": 2065,
+      "raw": 2173,
+      "n_games": 20
+     },
+     {
+      "actual": 2200,
+      "cal": 2405,
+      "raw": 2513,
+      "n_games": 20
+     },
+     {
+      "actual": 2299,
+      "cal": 2429,
+      "raw": 2537,
+      "n_games": 20
+     },
+     {
+      "actual": 2402,
+      "cal": 2140,
+      "raw": 2248,
+      "n_games": 20
+     },
+     {
+      "actual": 2452,
+      "cal": 2492,
+      "raw": 2600,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     711,
+     754,
+     797,
+     883,
+     919,
+     1088,
+     1120,
+     1192,
+     1228,
+     1294,
+     1453,
+     1487,
+     1547,
+     1681,
+     1730,
+     1873,
+     1982,
+     2096,
+     2106,
+     2297,
+     2359,
+     2449,
+     2508
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 23,
+    "n_test": 22,
+    "mae_cal": 109.45929970172274,
+    "medae_cal": 105.32338627468215,
+    "rmse_cal": 132.82428819503403,
+    "bias_cal": -12.017290864519937,
+    "mae_raw": 127.23701579774685,
+    "mae_baseline": 480.76166007905135,
+    "baseline": 1545.778260869565,
+    "mae_diff_ci95": [
+     -476.7698820486309,
+     -272.62658746412035
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9798702312531682,
+    "noise_sd_mean": 50.72191117060761,
+    "systematic_sd": 122.16858836049461,
+    "cal": {
+     "alpha": 100.11336475164411,
+     "beta": 1.0,
+     "form": "offset",
+     "loo_mae": {
+      "none": 155.1,
+      "offset": 151.1,
+      "slope": 163.0,
+      "site slope": 198.3
+     }
+    },
+    "test_points": [
+     {
+      "actual": 733,
+      "cal": 500,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 776,
+      "cal": 803,
+      "raw": 903,
+      "n_games": 20
+     },
+     {
+      "actual": 821,
+      "cal": 786,
+      "raw": 886,
+      "n_games": 20
+     },
+     {
+      "actual": 891,
+      "cal": 799,
+      "raw": 899,
+      "n_games": 20
+     },
+     {
+      "actual": 1000,
+      "cal": 869,
+      "raw": 969,
+      "n_games": 20
+     },
+     {
+      "actual": 1105,
+      "cal": 986,
+      "raw": 1087,
+      "n_games": 20
+     },
+     {
+      "actual": 1122,
+      "cal": 992,
+      "raw": 1092,
+      "n_games": 20
+     },
+     {
+      "actual": 1216,
+      "cal": 1079,
+      "raw": 1179,
+      "n_games": 20
+     },
+     {
+      "actual": 1276,
+      "cal": 1437,
+      "raw": 1538,
+      "n_games": 20
+     },
+     {
+      "actual": 1303,
+      "cal": 1394,
+      "raw": 1494,
+      "n_games": 20
+     },
+     {
+      "actual": 1476,
+      "cal": 1555,
+      "raw": 1655,
+      "n_games": 20
+     },
+     {
+      "actual": 1488,
+      "cal": 1360,
+      "raw": 1460,
+      "n_games": 20
+     },
+     {
+      "actual": 1643,
+      "cal": 1652,
+      "raw": 1752,
+      "n_games": 20
+     },
+     {
+      "actual": 1724,
+      "cal": 1699,
+      "raw": 1799,
+      "n_games": 20
+     },
+     {
+      "actual": 1863,
+      "cal": 1898,
+      "raw": 1998,
+      "n_games": 20
+     },
+     {
+      "actual": 1950,
+      "cal": 1928,
+      "raw": 2028,
+      "n_games": 20
+     },
+     {
+      "actual": 2061,
+      "cal": 2247,
+      "raw": 2348,
+      "n_games": 20
+     },
+     {
+      "actual": 2099,
+      "cal": 2068,
+      "raw": 2168,
+      "n_games": 20
+     },
+     {
+      "actual": 2200,
+      "cal": 2433,
+      "raw": 2533,
+      "n_games": 20
+     },
+     {
+      "actual": 2299,
+      "cal": 2500,
+      "raw": 2600,
+      "n_games": 20
+     },
+     {
+      "actual": 2402,
+      "cal": 2147,
+      "raw": 2248,
+      "n_games": 20
+     },
+     {
+      "actual": 2452,
+      "cal": 2500,
+      "raw": 2600,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     711,
+     754,
+     797,
+     883,
+     919,
+     1088,
+     1120,
+     1192,
+     1228,
+     1294,
+     1453,
+     1487,
+     1547,
+     1681,
+     1730,
+     1873,
+     1982,
+     2096,
+     2106,
+     2297,
+     2359,
+     2449,
+     2508
+    ]
+   }
+  },
+  "chesscom_rapid": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 166.57794773698546,
+    "medae_cal": 171.116244486033,
+    "rmse_cal": 193.93996805028988,
+    "bias_cal": 20.1200734215521,
+    "mae_raw": 300.5645612161181,
+    "mae_baseline": 458.9387755102039,
+    "baseline": 1320.2035714285716,
+    "mae_diff_ci95": [
+     -446.5426458638765,
+     -150.92719599891424
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.93464156343268,
+    "noise_sd_mean": 79.32563616389153,
+    "systematic_sd": 175.82757832619066,
+    "cal": {
+     "alpha": 599.2227290553733,
+     "beta": 0.7623617370074766,
+     "form": "slope",
+     "loo_mae": {
+      "none": 296.8,
+      "offset": 113.0,
+      "slope": 91.3,
+      "site slope": 149.5
+     }
+    },
+    "test_points": [
+     {
+      "actual": 560,
+      "cal": 267,
+      "raw": 803,
+      "n_games": 20
+     },
+     {
+      "actual": 623,
+      "cal": 943,
+      "raw": 1318,
+      "n_games": 20
+     },
+     {
+      "actual": 784,
+      "cal": 969,
+      "raw": 1338,
+      "n_games": 20
+     },
+     {
+      "actual": 971,
+      "cal": 957,
+      "raw": 1329,
+      "n_games": 20
+     },
+     {
+      "actual": 1059,
+      "cal": 1348,
+      "raw": 1627,
+      "n_games": 20
+     },
+     {
+      "actual": 1081,
+      "cal": 1036,
+      "raw": 1389,
+      "n_games": 20
+     },
+     {
+      "actual": 1345,
+      "cal": 1235,
+      "raw": 1541,
+      "n_games": 20
+     },
+     {
+      "actual": 1422,
+      "cal": 1539,
+      "raw": 1773,
+      "n_games": 20
+     },
+     {
+      "actual": 1464,
+      "cal": 1687,
+      "raw": 1886,
+      "n_games": 20
+     },
+     {
+      "actual": 1611,
+      "cal": 1362,
+      "raw": 1637,
+      "n_games": 20
+     },
+     {
+      "actual": 1906,
+      "cal": 1806,
+      "raw": 1976,
+      "n_games": 20
+     },
+     {
+      "actual": 1944,
+      "cal": 2101,
+      "raw": 2201,
+      "n_games": 20
+     },
+     {
+      "actual": 2194,
+      "cal": 1980,
+      "raw": 2109,
+      "n_games": 20
+     },
+     {
+      "actual": 2259,
+      "cal": 2274,
+      "raw": 2333,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     498,
+     585,
+     777,
+     961,
+     974,
+     1080,
+     1306,
+     1381,
+     1441,
+     1610,
+     1614,
+     1912,
+     2092,
+     2251
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 160.6805674372128,
+    "medae_cal": 146.09453180274045,
+    "rmse_cal": 187.67865916651058,
+    "bias_cal": 8.390044287798228,
+    "mae_raw": 283.37366159713685,
+    "mae_baseline": 458.9387755102039,
+    "baseline": 1320.2035714285716,
+    "mae_diff_ci95": [
+     -450.16287950600974,
+     -157.4349168047624
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9404583442292453,
+    "noise_sd_mean": 74.50307543799671,
+    "systematic_sd": 172.0528349480711,
+    "cal": {
+     "alpha": 573.1980666280951,
+     "beta": 0.7722008442405204,
+     "form": "slope",
+     "loo_mae": {
+      "none": 285.1,
+      "offset": 111.0,
+      "slope": 98.9,
+      "site slope": 150.3
+     }
+    },
+    "test_points": [
+     {
+      "actual": 560,
+      "cal": 239,
+      "raw": 758,
+      "n_games": 20
+     },
+     {
+      "actual": 623,
+      "cal": 885,
+      "raw": 1257,
+      "n_games": 20
+     },
+     {
+      "actual": 784,
+      "cal": 897,
+      "raw": 1266,
+      "n_games": 20
+     },
+     {
+      "actual": 971,
+      "cal": 959,
+      "raw": 1314,
+      "n_games": 20
+     },
+     {
+      "actual": 1059,
+      "cal": 1287,
+      "raw": 1567,
+      "n_games": 20
+     },
+     {
+      "actual": 1081,
+      "cal": 1017,
+      "raw": 1359,
+      "n_games": 20
+     },
+     {
+      "actual": 1345,
+      "cal": 1257,
+      "raw": 1544,
+      "n_games": 20
+     },
+     {
+      "actual": 1422,
+      "cal": 1553,
+      "raw": 1773,
+      "n_games": 20
+     },
+     {
+      "actual": 1464,
+      "cal": 1712,
+      "raw": 1895,
+      "n_games": 20
+     },
+     {
+      "actual": 1611,
+      "cal": 1314,
+      "raw": 1588,
+      "n_games": 20
+     },
+     {
+      "actual": 1906,
+      "cal": 1835,
+      "raw": 1990,
+      "n_games": 20
+     },
+     {
+      "actual": 1944,
+      "cal": 2104,
+      "raw": 2198,
+      "n_games": 20
+     },
+     {
+      "actual": 2194,
+      "cal": 1980,
+      "raw": 2102,
+      "n_games": 20
+     },
+     {
+      "actual": 2259,
+      "cal": 2300,
+      "raw": 2349,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     498,
+     585,
+     777,
+     961,
+     974,
+     1080,
+     1306,
+     1381,
+     1441,
+     1610,
+     1614,
+     1912,
+     2092,
+     2251
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 165.56866116527993,
+    "medae_cal": 173.98553068926645,
+    "rmse_cal": 192.10382527104355,
+    "bias_cal": 18.0419454123342,
+    "mae_raw": 300.70863476345687,
+    "mae_baseline": 458.9387755102039,
+    "baseline": 1320.2035714285716,
+    "mae_diff_ci95": [
+     -446.80321762802765,
+     -152.7827365844871
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9358026616345319,
+    "noise_sd_mean": 78.91528326791473,
+    "systematic_sd": 174.2146548263112,
+    "cal": {
+     "alpha": 598.0177002472924,
+     "beta": 0.7644427310876755,
+     "form": "slope",
+     "loo_mae": {
+      "none": 298.3,
+      "offset": 111.5,
+      "slope": 92.4,
+      "site slope": 139.9
+     }
+    },
+    "test_points": [
+     {
+      "actual": 560,
+      "cal": 268,
+      "raw": 803,
+      "n_games": 20
+     },
+     {
+      "actual": 623,
+      "cal": 928,
+      "raw": 1307,
+      "n_games": 20
+     },
+     {
+      "actual": 784,
+      "cal": 973,
+      "raw": 1341,
+      "n_games": 20
+     },
+     {
+      "actual": 971,
+      "cal": 956,
+      "raw": 1329,
+      "n_games": 20
+     },
+     {
+      "actual": 1059,
+      "cal": 1343,
+      "raw": 1624,
+      "n_games": 20
+     },
+     {
+      "actual": 1081,
+      "cal": 1034,
+      "raw": 1389,
+      "n_games": 20
+     },
+     {
+      "actual": 1345,
+      "cal": 1234,
+      "raw": 1541,
+      "n_games": 20
+     },
+     {
+      "actual": 1422,
+      "cal": 1537,
+      "raw": 1773,
+      "n_games": 20
+     },
+     {
+      "actual": 1464,
+      "cal": 1684,
+      "raw": 1886,
+      "n_games": 20
+     },
+     {
+      "actual": 1611,
+      "cal": 1358,
+      "raw": 1636,
+      "n_games": 20
+     },
+     {
+      "actual": 1906,
+      "cal": 1809,
+      "raw": 1981,
+      "n_games": 20
+     },
+     {
+      "actual": 1944,
+      "cal": 2103,
+      "raw": 2206,
+      "n_games": 20
+     },
+     {
+      "actual": 2194,
+      "cal": 1976,
+      "raw": 2108,
+      "n_games": 20
+     },
+     {
+      "actual": 2259,
+      "cal": 2273,
+      "raw": 2336,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     498,
+     585,
+     777,
+     961,
+     974,
+     1080,
+     1306,
+     1381,
+     1441,
+     1610,
+     1614,
+     1912,
+     2092,
+     2251
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 160.73659833219216,
+    "medae_cal": 145.2347095345459,
+    "rmse_cal": 187.38290043661937,
+    "bias_cal": 5.525534015829684,
+    "mae_raw": 284.0547807673568,
+    "mae_baseline": 458.9387755102039,
+    "baseline": 1320.2035714285716,
+    "mae_diff_ci95": [
+     -449.1396611230672,
+     -158.3094924379853
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9405429635678075,
+    "noise_sd_mean": 74.19688211359798,
+    "systematic_sd": 171.97861068894804,
+    "cal": {
+     "alpha": 571.2067652638227,
+     "beta": 0.7749862634232003,
+     "form": "slope",
+     "loo_mae": {
+      "none": 286.0,
+      "offset": 109.3,
+      "slope": 99.5,
+      "site slope": 143.9
+     }
+    },
+    "test_points": [
+     {
+      "actual": 560,
+      "cal": 241,
+      "raw": 758,
+      "n_games": 20
+     },
+     {
+      "actual": 623,
+      "cal": 875,
+      "raw": 1250,
+      "n_games": 20
+     },
+     {
+      "actual": 784,
+      "cal": 901,
+      "raw": 1269,
+      "n_games": 20
+     },
+     {
+      "actual": 971,
+      "cal": 958,
+      "raw": 1314,
+      "n_games": 20
+     },
+     {
+      "actual": 1059,
+      "cal": 1279,
+      "raw": 1562,
+      "n_games": 20
+     },
+     {
+      "actual": 1081,
+      "cal": 1016,
+      "raw": 1359,
+      "n_games": 20
+     },
+     {
+      "actual": 1345,
+      "cal": 1255,
+      "raw": 1544,
+      "n_games": 20
+     },
+     {
+      "actual": 1422,
+      "cal": 1550,
+      "raw": 1773,
+      "n_games": 20
+     },
+     {
+      "actual": 1464,
+      "cal": 1708,
+      "raw": 1895,
+      "n_games": 20
+     },
+     {
+      "actual": 1611,
+      "cal": 1305,
+      "raw": 1582,
+      "n_games": 20
+     },
+     {
+      "actual": 1906,
+      "cal": 1833,
+      "raw": 1992,
+      "n_games": 20
+     },
+     {
+      "actual": 1944,
+      "cal": 2105,
+      "raw": 2203,
+      "n_games": 20
+     },
+     {
+      "actual": 2194,
+      "cal": 1974,
+      "raw": 2101,
+      "n_games": 20
+     },
+     {
+      "actual": 2259,
+      "cal": 2300,
+      "raw": 2353,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     498,
+     585,
+     777,
+     961,
+     974,
+     1080,
+     1306,
+     1381,
+     1441,
+     1610,
+     1614,
+     1912,
+     2092,
+     2251
+    ]
+   }
+  },
+  "lichess_bullet": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 315.3780870723637,
+    "medae_cal": 292.658490064744,
+    "rmse_cal": 381.36657954747665,
+    "bias_cal": -157.779952066902,
+    "mae_raw": 315.3780870723637,
+    "mae_baseline": 447.2785714285714,
+    "baseline": 1509.282142857143,
+    "mae_diff_ci95": [
+     -254.1651101516601,
+     -18.72062409503938
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.7449466517115333,
+    "noise_sd_mean": 79.60765210908869,
+    "systematic_sd": 337.94759423198485,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 406.5,
+      "offset": 410.6,
+      "slope": 1319.7,
+      "site slope": 415.3
+     }
+    },
+    "test_points": [
+     {
+      "actual": 777,
+      "cal": 600,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 889,
+      "cal": 1061,
+      "raw": 1061,
+      "n_games": 20
+     },
+     {
+      "actual": 995,
+      "cal": 1585,
+      "raw": 1585,
+      "n_games": 20
+     },
+     {
+      "actual": 1108,
+      "cal": 1101,
+      "raw": 1101,
+      "n_games": 20
+     },
+     {
+      "actual": 1288,
+      "cal": 1006,
+      "raw": 1006,
+      "n_games": 20
+     },
+     {
+      "actual": 1329,
+      "cal": 1512,
+      "raw": 1512,
+      "n_games": 20
+     },
+     {
+      "actual": 1485,
+      "cal": 1642,
+      "raw": 1642,
+      "n_games": 20
+     },
+     {
+      "actual": 1613,
+      "cal": 1478,
+      "raw": 1478,
+      "n_games": 20
+     },
+     {
+      "actual": 1783,
+      "cal": 1474,
+      "raw": 1474,
+      "n_games": 20
+     },
+     {
+      "actual": 1889,
+      "cal": 1317,
+      "raw": 1317,
+      "n_games": 20
+     },
+     {
+      "actual": 2000,
+      "cal": 1697,
+      "raw": 1697,
+      "n_games": 20
+     },
+     {
+      "actual": 2097,
+      "cal": 1785,
+      "raw": 1785,
+      "n_games": 20
+     },
+     {
+      "actual": 2219,
+      "cal": 1860,
+      "raw": 1860,
+      "n_games": 20
+     },
+     {
+      "actual": 2529,
+      "cal": 1675,
+      "raw": 1675,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     743,
+     795,
+     923,
+     1068,
+     1113,
+     1300,
+     1479,
+     1499,
+     1733,
+     1882,
+     1926,
+     2050,
+     2213,
+     2404
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 245.69048295842543,
+    "medae_cal": 207.14351075982086,
+    "rmse_cal": 320.1222883598097,
+    "bias_cal": -1.9439531603100346,
+    "mae_raw": 300.89682206192373,
+    "mae_baseline": 447.2785714285714,
+    "baseline": 1509.282142857143,
+    "mae_diff_ci95": [
+     -356.88013862866376,
+     -43.60529215206132
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.7883498056511105,
+    "noise_sd_mean": 102.71775653486505,
+    "systematic_sd": 303.18898898752224,
+    "cal": {
+     "alpha": 167.068812115196,
+     "beta": 0.7827124512811565,
+     "form": "site slope",
+     "loo_mae": {
+      "none": 369.3,
+      "offset": 378.0,
+      "slope": 775.6,
+      "site slope": 363.4
+     }
+    },
+    "test_points": [
+     {
+      "actual": 777,
+      "cal": 553,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 889,
+      "cal": 1080,
+      "raw": 1012,
+      "n_games": 20
+     },
+     {
+      "actual": 995,
+      "cal": 1702,
+      "raw": 1500,
+      "n_games": 20
+     },
+     {
+      "actual": 1108,
+      "cal": 1180,
+      "raw": 1090,
+      "n_games": 20
+     },
+     {
+      "actual": 1288,
+      "cal": 1010,
+      "raw": 958,
+      "n_games": 20
+     },
+     {
+      "actual": 1329,
+      "cal": 1653,
+      "raw": 1461,
+      "n_games": 20
+     },
+     {
+      "actual": 1485,
+      "cal": 1829,
+      "raw": 1599,
+      "n_games": 20
+     },
+     {
+      "actual": 1613,
+      "cal": 1680,
+      "raw": 1482,
+      "n_games": 20
+     },
+     {
+      "actual": 1783,
+      "cal": 1716,
+      "raw": 1510,
+      "n_games": 20
+     },
+     {
+      "actual": 1889,
+      "cal": 1440,
+      "raw": 1294,
+      "n_games": 20
+     },
+     {
+      "actual": 2000,
+      "cal": 1920,
+      "raw": 1670,
+      "n_games": 20
+     },
+     {
+      "actual": 2097,
+      "cal": 2070,
+      "raw": 1787,
+      "n_games": 20
+     },
+     {
+      "actual": 2219,
+      "cal": 2178,
+      "raw": 1872,
+      "n_games": 20
+     },
+     {
+      "actual": 2529,
+      "cal": 1963,
+      "raw": 1703,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     743,
+     795,
+     923,
+     1068,
+     1113,
+     1300,
+     1479,
+     1499,
+     1733,
+     1882,
+     1926,
+     2050,
+     2213,
+     2404
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 11,
+    "n_test": 10,
+    "mae_cal": 230.31322062278178,
+    "medae_cal": 198.03038557439413,
+    "rmse_cal": 282.98950544362646,
+    "bias_cal": 134.8458493464746,
+    "mae_raw": 230.31322062278178,
+    "mae_baseline": 353.3227272727273,
+    "baseline": 1356.1136363636365,
+    "mae_diff_ci95": [
+     -299.6684872203424,
+     49.805387048742645
+    ],
+    "beats_baseline": false,
+    "r_cal": 0.8684122177815133,
+    "noise_sd_mean": 54.447149505839015,
+    "systematic_sd": 242.76565864212543,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 314.3,
+      "offset": 353.9,
+      "slope": 644.5,
+      "site slope": 364.6
+     }
+    },
+    "test_points": [
+     {
+      "actual": 777,
+      "cal": 687,
+      "raw": 687,
+      "n_games": 20
+     },
+     {
+      "actual": 889,
+      "cal": 1061,
+      "raw": 1061,
+      "n_games": 20
+     },
+     {
+      "actual": 995,
+      "cal": 1632,
+      "raw": 1632,
+      "n_games": 20
+     },
+     {
+      "actual": 1108,
+      "cal": 1226,
+      "raw": 1226,
+      "n_games": 20
+     },
+     {
+      "actual": 1288,
+      "cal": 1064,
+      "raw": 1064,
+      "n_games": 20
+     },
+     {
+      "actual": 1329,
+      "cal": 1582,
+      "raw": 1582,
+      "n_games": 20
+     },
+     {
+      "actual": 1485,
+      "cal": 1748,
+      "raw": 1748,
+      "n_games": 20
+     },
+     {
+      "actual": 1613,
+      "cal": 1517,
+      "raw": 1517,
+      "n_games": 20
+     },
+     {
+      "actual": 1889,
+      "cal": 1822,
+      "raw": 1822,
+      "n_games": 20
+     },
+     {
+      "actual": 2219,
+      "cal": 2600,
+      "raw": 2600,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     743,
+     795,
+     923,
+     1068,
+     1113,
+     1300,
+     1479,
+     1499,
+     1733,
+     2050,
+     2213
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 11,
+    "n_test": 10,
+    "mae_cal": 224.5256870783369,
+    "medae_cal": 201.12335692618433,
+    "rmse_cal": 264.59021303028874,
+    "bias_cal": 82.86252375607911,
+    "mae_raw": 224.5256870783369,
+    "mae_baseline": 353.3227272727273,
+    "baseline": 1356.1136363636365,
+    "mae_diff_ci95": [
+     -300.48887325441603,
+     38.1484294262927
+    ],
+    "beats_baseline": false,
+    "r_cal": 0.866228869589647,
+    "noise_sd_mean": 56.62691279723374,
+    "systematic_sd": 244.81661654234443,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 289.7,
+      "offset": 320.2,
+      "slope": 521.3,
+      "site slope": 328.7
+     }
+    },
+    "test_points": [
+     {
+      "actual": 777,
+      "cal": 600,
+      "raw": 600,
+      "n_games": 20
+     },
+     {
+      "actual": 889,
+      "cal": 1032,
+      "raw": 1032,
+      "n_games": 20
+     },
+     {
+      "actual": 995,
+      "cal": 1571,
+      "raw": 1571,
+      "n_games": 20
+     },
+     {
+      "actual": 1108,
+      "cal": 1164,
+      "raw": 1164,
+      "n_games": 20
+     },
+     {
+      "actual": 1288,
+      "cal": 990,
+      "raw": 990,
+      "n_games": 20
+     },
+     {
+      "actual": 1329,
+      "cal": 1554,
+      "raw": 1554,
+      "n_games": 20
+     },
+     {
+      "actual": 1485,
+      "cal": 1719,
+      "raw": 1719,
+      "n_games": 20
+     },
+     {
+      "actual": 1613,
+      "cal": 1516,
+      "raw": 1516,
+      "n_games": 20
+     },
+     {
+      "actual": 1889,
+      "cal": 1754,
+      "raw": 1754,
+      "n_games": 20
+     },
+     {
+      "actual": 2219,
+      "cal": 2520,
+      "raw": 2520,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     743,
+     795,
+     923,
+     1068,
+     1113,
+     1300,
+     1479,
+     1499,
+     1733,
+     2050,
+     2213
+    ]
+   }
+  },
+  "lichess_rapid": {
+   "a_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 57.70962053289902,
+    "medae_cal": 45.44438660776734,
+    "rmse_cal": 81.49677918494551,
+    "bias_cal": -19.449059072141072,
+    "mae_raw": 57.70962053289902,
+    "mae_baseline": 469.2142857142858,
+    "baseline": 1512.5249999999996,
+    "mae_diff_ci95": [
+     -565.9481752797586,
+     -259.41278555354967
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9896089800408325,
+    "noise_sd_mean": 46.146371534794426,
+    "systematic_sd": 64.29596809210395,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 71.1,
+      "offset": 79.3,
+      "slope": 90.0,
+      "site slope": 174.3
+     }
+    },
+    "test_points": [
+     {
+      "actual": 747,
+      "cal": 736,
+      "raw": 736,
+      "n_games": 20
+     },
+     {
+      "actual": 835,
+      "cal": 885,
+      "raw": 885,
+      "n_games": 20
+     },
+     {
+      "actual": 997,
+      "cal": 987,
+      "raw": 987,
+      "n_games": 20
+     },
+     {
+      "actual": 1144,
+      "cal": 1017,
+      "raw": 1017,
+      "n_games": 20
+     },
+     {
+      "actual": 1286,
+      "cal": 1332,
+      "raw": 1332,
+      "n_games": 20
+     },
+     {
+      "actual": 1328,
+      "cal": 1379,
+      "raw": 1379,
+      "n_games": 20
+     },
+     {
+      "actual": 1509,
+      "cal": 1322,
+      "raw": 1322,
+      "n_games": 20
+     },
+     {
+      "actual": 1625,
+      "cal": 1650,
+      "raw": 1650,
+      "n_games": 20
+     },
+     {
+      "actual": 1748,
+      "cal": 1741,
+      "raw": 1741,
+      "n_games": 20
+     },
+     {
+      "actual": 1872,
+      "cal": 1924,
+      "raw": 1924,
+      "n_games": 20
+     },
+     {
+      "actual": 2096,
+      "cal": 2097,
+      "raw": 2097,
+      "n_games": 20
+     },
+     {
+      "actual": 2162,
+      "cal": 2208,
+      "raw": 2208,
+      "n_games": 20
+     },
+     {
+      "actual": 2322,
+      "cal": 2292,
+      "raw": 2292,
+      "n_games": 20
+     },
+     {
+      "actual": 2589,
+      "cal": 2420,
+      "raw": 2420,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     714,
+     750,
+     849,
+     1060,
+     1195,
+     1319,
+     1497,
+     1533,
+     1692,
+     1832,
+     1887,
+     2100,
+     2283,
+     2466
+    ]
+   },
+   "b_all": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 63.45939035289134,
+    "medae_cal": 43.875304479388944,
+    "rmse_cal": 94.34337748586606,
+    "bias_cal": -27.438067758789746,
+    "mae_raw": 63.45939035289134,
+    "mae_baseline": 469.2142857142858,
+    "baseline": 1512.5249999999996,
+    "mae_diff_ci95": [
+     -569.0998674537984,
+     -246.32852203007758
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9867937435278175,
+    "noise_sd_mean": 47.39452214751629,
+    "systematic_sd": 76.82177154630887,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 69.7,
+      "offset": 75.1,
+      "slope": 82.9,
+      "site slope": 167.4
+     }
+    },
+    "test_points": [
+     {
+      "actual": 747,
+      "cal": 726,
+      "raw": 726,
+      "n_games": 20
+     },
+     {
+      "actual": 835,
+      "cal": 863,
+      "raw": 863,
+      "n_games": 20
+     },
+     {
+      "actual": 997,
+      "cal": 948,
+      "raw": 948,
+      "n_games": 20
+     },
+     {
+      "actual": 1144,
+      "cal": 974,
+      "raw": 974,
+      "n_games": 20
+     },
+     {
+      "actual": 1286,
+      "cal": 1347,
+      "raw": 1347,
+      "n_games": 20
+     },
+     {
+      "actual": 1328,
+      "cal": 1367,
+      "raw": 1367,
+      "n_games": 20
+     },
+     {
+      "actual": 1509,
+      "cal": 1255,
+      "raw": 1255,
+      "n_games": 20
+     },
+     {
+      "actual": 1625,
+      "cal": 1634,
+      "raw": 1634,
+      "n_games": 20
+     },
+     {
+      "actual": 1748,
+      "cal": 1743,
+      "raw": 1743,
+      "n_games": 20
+     },
+     {
+      "actual": 1872,
+      "cal": 1936,
+      "raw": 1936,
+      "n_games": 20
+     },
+     {
+      "actual": 2096,
+      "cal": 2095,
+      "raw": 2095,
+      "n_games": 20
+     },
+     {
+      "actual": 2162,
+      "cal": 2213,
+      "raw": 2213,
+      "n_games": 20
+     },
+     {
+      "actual": 2322,
+      "cal": 2311,
+      "raw": 2311,
+      "n_games": 20
+     },
+     {
+      "actual": 2589,
+      "cal": 2463,
+      "raw": 2463,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     714,
+     750,
+     849,
+     1060,
+     1195,
+     1319,
+     1497,
+     1533,
+     1692,
+     1832,
+     1887,
+     2100,
+     2283,
+     2466
+    ]
+   },
+   "a_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 56.69547086794604,
+    "medae_cal": 47.49338302270564,
+    "rmse_cal": 81.3789802998473,
+    "bias_cal": -18.71016356795386,
+    "mae_raw": 56.69547086794604,
+    "mae_baseline": 469.2142857142858,
+    "baseline": 1512.5249999999996,
+    "mae_diff_ci95": [
+     -566.7039139042872,
+     -261.11303078308475
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9895973746016755,
+    "noise_sd_mean": 45.47267240056125,
+    "systematic_sd": 64.84369112453872,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 74.6,
+      "offset": 75.4,
+      "slope": 86.7,
+      "site slope": 123.4
+     }
+    },
+    "test_points": [
+     {
+      "actual": 747,
+      "cal": 736,
+      "raw": 736,
+      "n_games": 20
+     },
+     {
+      "actual": 835,
+      "cal": 885,
+      "raw": 885,
+      "n_games": 20
+     },
+     {
+      "actual": 997,
+      "cal": 994,
+      "raw": 994,
+      "n_games": 20
+     },
+     {
+      "actual": 1144,
+      "cal": 1017,
+      "raw": 1017,
+      "n_games": 20
+     },
+     {
+      "actual": 1286,
+      "cal": 1336,
+      "raw": 1336,
+      "n_games": 20
+     },
+     {
+      "actual": 1328,
+      "cal": 1379,
+      "raw": 1379,
+      "n_games": 20
+     },
+     {
+      "actual": 1509,
+      "cal": 1322,
+      "raw": 1322,
+      "n_games": 20
+     },
+     {
+      "actual": 1625,
+      "cal": 1644,
+      "raw": 1644,
+      "n_games": 20
+     },
+     {
+      "actual": 1748,
+      "cal": 1741,
+      "raw": 1741,
+      "n_games": 20
+     },
+     {
+      "actual": 1872,
+      "cal": 1924,
+      "raw": 1924,
+      "n_games": 20
+     },
+     {
+      "actual": 2096,
+      "cal": 2096,
+      "raw": 2096,
+      "n_games": 20
+     },
+     {
+      "actual": 2162,
+      "cal": 2208,
+      "raw": 2208,
+      "n_games": 20
+     },
+     {
+      "actual": 2322,
+      "cal": 2298,
+      "raw": 2298,
+      "n_games": 20
+     },
+     {
+      "actual": 2589,
+      "cal": 2420,
+      "raw": 2420,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     714,
+     750,
+     849,
+     1060,
+     1195,
+     1319,
+     1497,
+     1533,
+     1692,
+     1832,
+     1887,
+     2100,
+     2283,
+     2466
+    ]
+   },
+   "b_no_tt": {
+    "usable": true,
+    "n_fit": 14,
+    "n_test": 14,
+    "mae_cal": 63.807148850479955,
+    "medae_cal": 41.31612050081043,
+    "rmse_cal": 94.8112165102044,
+    "bias_cal": -26.76334390348696,
+    "mae_raw": 63.807148850479955,
+    "mae_baseline": 469.2142857142858,
+    "baseline": 1512.5249999999996,
+    "mae_diff_ci95": [
+     -569.067471462733,
+     -245.8718545371581
+    ],
+    "beats_baseline": true,
+    "r_cal": 0.9865374072806172,
+    "noise_sd_mean": 47.27182687132697,
+    "systematic_sd": 77.70627119799168,
+    "cal": {
+     "alpha": 0.0,
+     "beta": 1.0,
+     "form": "none",
+     "loo_mae": {
+      "none": 72.2,
+      "offset": 73.2,
+      "slope": 81.1,
+      "site slope": 121.1
+     }
+    },
+    "test_points": [
+     {
+      "actual": 747,
+      "cal": 726,
+      "raw": 726,
+      "n_games": 20
+     },
+     {
+      "actual": 835,
+      "cal": 863,
+      "raw": 863,
+      "n_games": 20
+     },
+     {
+      "actual": 997,
+      "cal": 953,
+      "raw": 953,
+      "n_games": 20
+     },
+     {
+      "actual": 1144,
+      "cal": 974,
+      "raw": 974,
+      "n_games": 20
+     },
+     {
+      "actual": 1286,
+      "cal": 1359,
+      "raw": 1359,
+      "n_games": 20
+     },
+     {
+      "actual": 1328,
+      "cal": 1367,
+      "raw": 1367,
+      "n_games": 20
+     },
+     {
+      "actual": 1509,
+      "cal": 1255,
+      "raw": 1255,
+      "n_games": 20
+     },
+     {
+      "actual": 1625,
+      "cal": 1629,
+      "raw": 1629,
+      "n_games": 20
+     },
+     {
+      "actual": 1748,
+      "cal": 1743,
+      "raw": 1743,
+      "n_games": 20
+     },
+     {
+      "actual": 1872,
+      "cal": 1936,
+      "raw": 1936,
+      "n_games": 20
+     },
+     {
+      "actual": 2096,
+      "cal": 2095,
+      "raw": 2095,
+      "n_games": 20
+     },
+     {
+      "actual": 2162,
+      "cal": 2213,
+      "raw": 2213,
+      "n_games": 20
+     },
+     {
+      "actual": 2322,
+      "cal": 2309,
+      "raw": 2309,
+      "n_games": 20
+     },
+     {
+      "actual": 2589,
+      "cal": 2463,
+      "raw": 2463,
+      "n_games": 20
+     }
+    ],
+    "fit_actuals": [
+     714,
+     750,
+     849,
+     1060,
+     1195,
+     1319,
+     1497,
+     1533,
+     1692,
+     1832,
+     1887,
+     2100,
+     2283,
+     2466
+    ]
+   }
+  }
+ },
+ "conversion": {
+  "bullet": {
+   "intercept": 561.7161790342869,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  },
+  "blitz": {
+   "intercept": 472.620328220484,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  },
+  "rapid": {
+   "intercept": 563.62751858595,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  }
+ },
+ "temporal": {
+  "chesscom_blitz": {
+   "variant": "a_all",
+   "tau": 1.0,
+   "tau_n": 23,
+   "n_test": 22,
+   "split_half_coverage80": 0.682,
+   "split_half_mae": 164.898,
+   "actual_half_change_sd": 26.8,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.727,
+   "inject": 200.0,
+   "inject_coverage80": 0.727,
+   "inject_n": 22,
+   "inject_detect_rate": 0.318,
+   "inject_bias": 55.498
+  },
+  "chesscom_bullet": {
+   "variant": "a_all",
+   "tau": 0.8945,
+   "tau_n": 13,
+   "n_test": 14,
+   "split_half_coverage80": 0.929,
+   "split_half_mae": 151.215,
+   "actual_half_change_sd": 27.4,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.643,
+   "inject": 200.0,
+   "inject_coverage80": 0.75,
+   "inject_n": 12,
+   "inject_detect_rate": 0.167,
+   "inject_bias": 31.325
+  },
+  "lichess_blitz": {
+   "variant": "a_all",
+   "tau": 0.932,
+   "tau_n": 22,
+   "n_test": 22,
+   "split_half_coverage80": 0.818,
+   "split_half_mae": 70.995,
+   "actual_half_change_sd": 22.4,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.818,
+   "inject": 200.0,
+   "inject_coverage80": 0.882,
+   "inject_n": 17,
+   "inject_detect_rate": 0.176,
+   "inject_bias": -6.28
+  },
+  "chesscom_rapid": {
+   "variant": "a_all",
+   "tau": 0.9628,
+   "tau_n": 13,
+   "n_test": 14,
+   "split_half_coverage80": 0.786,
+   "split_half_mae": 119.285,
+   "actual_half_change_sd": 21.9,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.571,
+   "inject": 200.0,
+   "inject_coverage80": 0.786,
+   "inject_n": 14,
+   "inject_detect_rate": 0.429,
+   "inject_bias": 92.49
+  },
+  "lichess_bullet": {
+   "variant": "a_all",
+   "tau": 0.9444,
+   "tau_n": 14,
+   "n_test": 13,
+   "split_half_coverage80": 0.769,
+   "split_half_mae": 106.251,
+   "actual_half_change_sd": 18.2,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.538,
+   "inject": 200.0,
+   "inject_coverage80": 0.583,
+   "inject_n": 12,
+   "inject_detect_rate": 0.333,
+   "inject_bias": 46.639
+  },
+  "lichess_rapid": {
+   "variant": "a_all",
+   "tau": 1.0,
+   "tau_n": 13,
+   "n_test": 14,
+   "split_half_coverage80": 1.0,
+   "split_half_mae": 64.984,
+   "actual_half_change_sd": 19.1,
+   "strong_evidence_rate": 0.0,
+   "any_evidence_rate": 0.0,
+   "trend_coverage80": 0.643,
+   "inject": 200.0,
+   "inject_coverage80": 0.909,
+   "inject_n": 11,
+   "inject_detect_rate": 0.273,
+   "inject_bias": -23.143
+  }
+ }
+}

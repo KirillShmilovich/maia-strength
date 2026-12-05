@@ -14,9 +14,11 @@ Design
 - Each player is put in group A (fit) or B (test), alternating by rating within each pool.
   Everything fitted - the Chess.com->Lichess rating conversion and the corrections - uses group A
   only; every reported error is measured on group B only.
-- Correction ("classical calibration"): raw = alpha_pool + beta_platform * actual, fitted on A,
-  inverted to estimate = (raw - alpha) / beta.  This mapping does not depend on how many games a
-  player has, unlike regressing actual on raw.
+- Correction ("classical calibration"): raw = alpha + beta * actual, fitted on A and inverted to
+  estimate = (raw - alpha) / beta.  This mapping does not depend on how many games a player has,
+  unlike regressing actual on raw.  Four forms are tried per pool: none (Maia's own scale),
+  offset only, a slope for the pool, and one slope shared by the site's three pools.  The form
+  with the lowest leave-one-out error on group A is used; group B plays no part in the choice.
 """
 from __future__ import annotations
 
@@ -298,16 +300,23 @@ def player_estimates(pg, sc, conv, variants=VARIANTS):
     return rows
 
 
+CORRECTIONS = ("none", "offset", "slope", "site slope")   # simplest first; ties go to the simpler form
+
+
+def _usable(r, key):
+    return r["group"] == "A" and key in r and not r[key]["edge"]  # grid-edge estimates are clipped: not fitted
+
+
 def _fit_lines(groups: dict, key="b_all", platform_slope=True):
     """Fit raw = alpha_pool + beta_platform * actual on group-A rows. groups: {pool: rows}."""
     out = {}
     for platform in ("lichess", "chesscom"):
         pools = [k for k in groups if k.startswith(platform)]
-        X, y, idx = [], [], []
+        X, y = [], []
         for j, k in enumerate(pools):
             for r in groups[k]:
-                if r["group"] != "A" or key not in r or r[key]["edge"]:
-                    continue  # grid-edge estimates are clipped; keep them out of the fit (not the test)
+                if not _usable(r, key):
+                    continue
                 onehot = [0] * len(pools)
                 onehot[j] = 1
                 X.append(onehot + [r["actual"]])
@@ -317,6 +326,52 @@ def _fit_lines(groups: dict, key="b_all", platform_slope=True):
         coef, *_ = np.linalg.lstsq(np.array(X, float), np.array(y, float), rcond=None)
         for j, k in enumerate(pools):
             out[k] = {"alpha": float(coef[j]), "beta": float(coef[-1])}
+    return out
+
+
+def _fit_form(form, groups, k, key):
+    """One correction form for pool k, fitted on the group-A rows in `groups`."""
+    if form == "site slope":
+        return _fit_lines(groups, key).get(k)
+    A = [r for r in groups[k] if _usable(r, key)]
+    if len(A) < 3:
+        return None
+    act = np.array([r["actual"] for r in A], float)
+    raw = np.array([r[key]["raw"] for r in A], float)
+    if form == "none":
+        return {"alpha": 0.0, "beta": 1.0}
+    if form == "offset":
+        return {"alpha": float(np.mean(raw - act)), "beta": 1.0}
+    beta, alpha = np.polyfit(act, raw, 1)
+    return {"alpha": float(alpha), "beta": float(beta)}
+
+
+def choose_corrections(groups: dict, key: str) -> dict:
+    """Per pool, the correction form with the lowest leave-one-out error on group A."""
+    out = {}
+    for k, rows in groups.items():
+        A = [i for i, r in enumerate(rows) if _usable(r, key)]
+        if len(A) < 5:
+            continue
+        loo = {}
+        for form in CORRECTIONS:
+            errs = []
+            for i in A:
+                g = dict(groups)
+                g[k] = rows[:i] + rows[i + 1:]
+                line = _fit_form(form, g, k, key)
+                if not line or line["beta"] <= 0.05:
+                    errs = None
+                    break
+                errs.append(abs((rows[i][key]["raw"] - line["alpha"]) / line["beta"] - rows[i]["actual"]))
+            if errs:
+                loo[form] = float(np.mean(errs))
+        if not loo:
+            continue
+        best = min(loo, key=lambda f: (round(loo[f], 6), CORRECTIONS.index(f)))
+        line = _fit_form(best, groups, k, key)
+        if line:
+            out[k] = {**line, "form": best, "loo_mae": {f: round(v, 1) for f, v in loo.items()}}
     return out
 
 
@@ -386,10 +441,13 @@ def temporal_validation(groups, cal, by_pool, inject=200.0):
             lt = temporal.linear_trend(C, tau, line)
             m["tcov"].append(lt["p10"] <= b_act <= lt["p90"])
             shift = x * inject * line["beta"]                       # +inject rating points from first to last game
-            Cj = np.array([np.interp(R - sft, R, c) for c, sft in zip(C, shift)])
-            li = temporal.linear_trend(Cj, tau, line)
-            m["icov"].append(li["p10"] <= b_act + inject <= li["p90"]); m["idet"].append(li["p10"] > 0)
-            m["ierr"].append(li["change"] - (b_act + inject))
+            raw_lo = line["alpha"] + line["beta"] * min(lt["line"])
+            raw_hi = line["alpha"] + line["beta"] * max(lt["line"])
+            if raw_lo + shift[0] > R[0] + 100 and raw_hi + shift[-1] < R[-1] - 100:   # keep the shifted curve on the grid
+                Cj = np.array([np.interp(R - sft, R, c) for c, sft in zip(C, shift)])
+                li = temporal.linear_trend(Cj, tau, line)
+                m["icov"].append(li["p10"] <= b_act + inject <= li["p90"]); m["idet"].append(li["p10"] > 0)
+                m["ierr"].append(li["change"] - (b_act + inject))
         if not m["any"]:
             continue
         f = lambda key: round(float(np.mean(m[key])), 3) if m[key] else None  # noqa: E731
@@ -398,7 +456,7 @@ def temporal_validation(groups, cal, by_pool, inject=200.0):
                   "actual_half_change_sd": round(float(np.std(m["dact"])), 1) if m["dact"] else None,
                   "strong_evidence_rate": f("strong"), "any_evidence_rate": f("any"),
                   "trend_coverage80": f("tcov"), "inject": inject, "inject_coverage80": f("icov"),
-                  "inject_detect_rate": f("idet"), "inject_bias": f("ierr")}
+                  "inject_n": len(m["icov"]), "inject_detect_rate": f("idet"), "inject_bias": f("ierr")}
     return out
 
 
@@ -413,12 +471,13 @@ def cmd_fit(a):
         {k: [{kk: vv for kk, vv in r.items() if not kk.startswith("_")} for r in rows] for k, rows in groups.items()}, indent=1))
 
     cal = {"_meta": {"model": sc.model_name, "precision": "bf16" if sc.bf16 else "fp32", "window": WINDOW,
-                     "method": "classical: raw = alpha + beta*actual on group A; estimate = (raw-alpha)/beta"},
+                     "method": "classical: raw = alpha + beta*actual on group A; estimate = (raw-alpha)/beta; "
+                               "form per pool chosen by leave-one-out error on group A"},
            "conversion": conv}
     val = {"n_players": sum(len(v) for v in manifest.values()), "window": WINDOW,
            "games_per_player": GAMES_PER_PLAYER, "by_pool": {}, "conversion": conv}
     for v in VARIANTS:
-        lines = _fit_lines(groups, v)
+        lines = choose_corrections(groups, v)
         for k, line in lines.items():
             cal.setdefault(k, {})[v] = line
     for k, rows in groups.items():
@@ -461,7 +520,7 @@ def cmd_fit(a):
     for k, out in val["by_pool"].items():
         o = out.get("a_all", {})
         if o.get("usable"):
-            print(f"{k:16s} test n={o['n_test']:3d}  MAE {o['mae_cal']:.0f}  (raw {o['mae_raw']:.0f}, guess-the-mean "
+            print(f"{k:16s} [{o['cal']['form']:>10s}] test n={o['n_test']:3d}  MAE {o['mae_cal']:.0f}  (raw {o['mae_raw']:.0f}, guess-the-mean "
                   f"{o['mae_baseline']:.0f})  r={o['r_cal']:.2f}  beats baseline: {o['beats_baseline']}")
 
 

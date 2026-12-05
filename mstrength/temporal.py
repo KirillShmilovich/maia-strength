@@ -148,12 +148,14 @@ def track(per_game: np.ndarray, tau: float, cal: dict | None = None, n_paths: in
     }
 
 
-def linear_trend(per_game: np.ndarray, tau: float, cal: dict | None = None) -> dict | None:
+def linear_trend(per_game: np.ndarray, tau: float | None = None, cal: dict | None = None,
+                 n_boot: int = 1000, seed: int = 4) -> dict | None:
     """Best straight line through strength over the games: s_t = a + b * x_t with x_t running from
     -1/2 (first game) to +1/2 (last), so b is the change from the first to the last game.
 
-    Fitted by maximum likelihood on a grid. The 80% range is the likelihood-ratio interval on the
-    tempered likelihood (tau), which keeps it consistent with the game-level bootstrap."""
+    Fitted by maximum likelihood on a grid. The 80% range comes from resampling whole games (each
+    keeping its place in time) and refitting, like every other range in the report. `tau` is
+    accepted for compatibility and not used: the resampling already measures game-to-game noise."""
     T = per_game.shape[0]
     if T < 8:
         return None
@@ -161,21 +163,28 @@ def linear_trend(per_game: np.ndarray, tau: float, cal: dict | None = None) -> d
     A = np.arange(600.0, 2600.0 + 1e-9, 10.0)
     B = np.arange(-1200.0, 1200.0 + 1e-9, 10.0)
     rows = np.arange(T)[None, :]
-    LL = np.empty((len(A), len(B)))
+    L = np.empty((T, len(A), len(B)), np.float32)            # per-game log-likelihood of each line
     for j, b in enumerate(B):
         pos = np.clip((A[:, None] + b * x[None, :] - R[0]) / STEP, 0, len(R) - 1)
         i0 = np.minimum(np.floor(pos).astype(int), len(R) - 2)
         f = pos - i0
-        LL[:, j] = (per_game[rows, i0] * (1 - f) + per_game[rows, i0 + 1] * f).sum(1)
-    prof = LL.max(0) * tau
-    jb = int(np.argmax(prof))
-    ia = int(np.argmax(LL[:, jb]))
-    inside = B[2 * (prof.max() - prof) <= 1.6424]          # chi-square(1) 80% quantile
+        L[:, :, j] = (per_game[rows, i0] * (1 - f) + per_game[rows, i0 + 1] * f).T
+    flat = L.reshape(T, -1)
+    best = int(np.argmax(flat.sum(0)))
+    ia, jb = divmod(best, len(B))
+    rng = np.random.default_rng(seed)
+    slopes = []
+    for k in range(0, n_boot, 200):
+        idx = rng.integers(0, T, size=(min(200, n_boot - k), T))
+        W = np.stack([np.bincount(r, minlength=T) for r in idx]).astype(np.float32)
+        slopes.append(B[np.argmax(W @ flat, 1) % len(B)])
+    slopes = np.concatenate(slopes)
     ok = cal is not None and cal.get("beta", 0) > 0.05
     k = (1 / cal["beta"]) if ok else 1.0
     a_hat, b_hat = A[ia], B[jb]
     line = a_hat + b_hat * x
-    return {"change": float(b_hat * k), "p10": float(inside.min() * k), "p90": float(inside.max() * k),
+    return {"change": float(b_hat * k), "p10": float(np.percentile(slopes, 10) * k),
+            "p90": float(np.percentile(slopes, 90) * k), "p_up": float((slopes > 0).mean()),
             "per100": float(b_hat * k * 100 / max(T - 1, 1)), "games": int(T),
             "edge": bool(jb in (0, len(B) - 1)),
             "line": [round(float(calibrate(v, cal) if ok else v), 1) for v in (line[0], line[-1])]}

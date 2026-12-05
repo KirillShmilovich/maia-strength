@@ -1,0 +1,301 @@
+{
+ "_meta": {
+  "model": "maia3-5m",
+  "precision": "fp32",
+  "window": "2025-08-01 onwards",
+  "method": "classical: raw = alpha + beta*actual on group A; estimate = (raw-alpha)/beta; form per pool chosen by leave-one-out error on group A"
+ },
+ "conversion": {
+  "bullet": {
+   "intercept": 561.7161790342869,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  },
+  "blitz": {
+   "intercept": 472.620328220484,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  },
+  "rapid": {
+   "intercept": 563.62751858595,
+   "slope": 0.7972452093289846,
+   "fitted_on": "group A, blind mode"
+  }
+ },
+ "chesscom_blitz": {
+  "a_all": {
+   "alpha": 814.4336958082403,
+   "beta": 0.6123288431770106,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 355.3,
+    "offset": 294.2,
+    "slope": 301.5,
+    "site slope": 266.0
+   }
+  },
+  "b_all": {
+   "alpha": 789.4766229468157,
+   "beta": 0.6240137520659346,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 351.0,
+    "offset": 291.7,
+    "slope": 295.1,
+    "site slope": 257.5
+   }
+  },
+  "a_no_tt": {
+   "alpha": 798.5839770989706,
+   "beta": 0.625031406412063,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 351.2,
+    "offset": 288.5,
+    "slope": 293.6,
+    "site slope": 260.8
+   }
+  },
+  "b_no_tt": {
+   "alpha": 778.715082781683,
+   "beta": 0.6333488435259369,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 349.6,
+    "offset": 288.5,
+    "slope": 293.5,
+    "site slope": 256.2
+   }
+  }
+ },
+ "chesscom_bullet": {
+  "a_all": {
+   "alpha": 625.4334089975558,
+   "beta": 0.6123288431770106,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 209.3,
+    "offset": 213.7,
+    "slope": 234.1,
+    "site slope": 199.2
+   }
+  },
+  "b_all": {
+   "alpha": 606.7310595314099,
+   "beta": 0.6240137520659346,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 210.0,
+    "offset": 214.9,
+    "slope": 233.7,
+    "site slope": 204.6
+   }
+  },
+  "a_no_tt": {
+   "alpha": 663.7940541210295,
+   "beta": 0.625031406412063,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 240.1,
+    "offset": 201.4,
+    "slope": 214.9,
+    "site slope": 190.8
+   }
+  },
+  "b_no_tt": {
+   "alpha": 638.3275271434146,
+   "beta": 0.6333488435259369,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 233.7,
+    "offset": 207.1,
+    "slope": 220.4,
+    "site slope": 200.9
+   }
+  }
+ },
+ "lichess_blitz": {
+  "a_all": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 132.7,
+    "offset": 136.2,
+    "slope": 146.4,
+    "site slope": 251.7
+   }
+  },
+  "b_all": {
+   "alpha": 93.17700777892627,
+   "beta": 1.0,
+   "form": "offset",
+   "loo_mae": {
+    "none": 139.4,
+    "offset": 137.5,
+    "slope": 145.1,
+    "site slope": 231.7
+   }
+  },
+  "a_no_tt": {
+   "alpha": 107.81610154378679,
+   "beta": 1.0,
+   "form": "offset",
+   "loo_mae": {
+    "none": 143.3,
+    "offset": 141.2,
+    "slope": 151.2,
+    "site slope": 186.3
+   }
+  },
+  "b_no_tt": {
+   "alpha": 100.11336475164411,
+   "beta": 1.0,
+   "form": "offset",
+   "loo_mae": {
+    "none": 155.1,
+    "offset": 151.1,
+    "slope": 163.0,
+    "site slope": 198.3
+   }
+  }
+ },
+ "chesscom_rapid": {
+  "a_all": {
+   "alpha": 599.2227290553733,
+   "beta": 0.7623617370074766,
+   "form": "slope",
+   "loo_mae": {
+    "none": 296.8,
+    "offset": 113.0,
+    "slope": 91.3,
+    "site slope": 149.5
+   }
+  },
+  "b_all": {
+   "alpha": 573.1980666280951,
+   "beta": 0.7722008442405204,
+   "form": "slope",
+   "loo_mae": {
+    "none": 285.1,
+    "offset": 111.0,
+    "slope": 98.9,
+    "site slope": 150.3
+   }
+  },
+  "a_no_tt": {
+   "alpha": 598.0177002472924,
+   "beta": 0.7644427310876755,
+   "form": "slope",
+   "loo_mae": {
+    "none": 298.3,
+    "offset": 111.5,
+    "slope": 92.4,
+    "site slope": 139.9
+   }
+  },
+  "b_no_tt": {
+   "alpha": 571.2067652638227,
+   "beta": 0.7749862634232003,
+   "form": "slope",
+   "loo_mae": {
+    "none": 286.0,
+    "offset": 109.3,
+    "slope": 99.5,
+    "site slope": 143.9
+   }
+  }
+ },
+ "lichess_bullet": {
+  "a_all": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 406.5,
+    "offset": 410.6,
+    "slope": 1319.7,
+    "site slope": 415.3
+   }
+  },
+  "b_all": {
+   "alpha": 167.068812115196,
+   "beta": 0.7827124512811565,
+   "form": "site slope",
+   "loo_mae": {
+    "none": 369.3,
+    "offset": 378.0,
+    "slope": 775.6,
+    "site slope": 363.4
+   }
+  },
+  "a_no_tt": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 314.3,
+    "offset": 353.9,
+    "slope": 644.5,
+    "site slope": 364.6
+   }
+  },
+  "b_no_tt": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 289.7,
+    "offset": 320.2,
+    "slope": 521.3,
+    "site slope": 328.7
+   }
+  }
+ },
+ "lichess_rapid": {
+  "a_all": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 71.1,
+    "offset": 79.3,
+    "slope": 90.0,
+    "site slope": 174.3
+   }
+  },
+  "b_all": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 69.7,
+    "offset": 75.1,
+    "slope": 82.9,
+    "site slope": 167.4
+   }
+  },
+  "a_no_tt": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 74.6,
+    "offset": 75.4,
+    "slope": 86.7,
+    "site slope": 123.4
+   }
+  },
+  "b_no_tt": {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "form": "none",
+   "loo_mae": {
+    "none": 72.2,
+    "offset": 73.2,
+    "slope": 81.1,
+    "site slope": 121.1
+   }
+  }
+ }
+}
