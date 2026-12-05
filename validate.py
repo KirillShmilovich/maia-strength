@@ -159,15 +159,15 @@ def cmd_sample(a):
     VDIR.mkdir(parents=True, exist_ok=True)
     manifest_p = VDIR / "players.json"
     manifest = json.loads(manifest_p.read_text()) if manifest_p.exists() else {}
-    exclude = {"lichess": {a.lichess.lower()}, "chesscom": {a.chesscom.lower()}}
     users = {"lichess": a.lichess, "chesscom": a.chesscom}
+    exclude = {p: {u.lower()} if u else set() for p, u in users.items()}
 
     def run(platform):
         for speed in ("blitz", "bullet", "rapid"):
             k = pool_key(platform, speed)
             if k in manifest and len(manifest[k]) >= TARGETS[(platform, speed)]:
                 continue
-            seeds = user_opponents(platform, users[platform], speed)
+            seeds = user_opponents(platform, users[platform], speed) if users[platform] else {}
             seeds.update(leaderboard_seeds(platform, speed))
             manifest[k] = sample_pool(platform, speed, seeds, exclude[platform], TARGETS[(platform, speed)])
             manifest_p.write_text(json.dumps(manifest, indent=1))
@@ -348,7 +348,6 @@ def cmd_fit(a):
     pools = {k: load_pool_games(k, v) for k, v in manifest.items()}
     groups = {k: player_estimates(pg, sc, conv) for k, pg in pools.items()}
     (VDIR / "player_estimates.json").write_text(json.dumps(groups, indent=1))
-    user_r = json.loads(Path(a.user_ratings).read_text()) if a.user_ratings and Path(a.user_ratings).exists() else {}
 
     cal = {"_meta": {"model": sc.model_name, "precision": "bf16" if sc.bf16 else "fp32", "window": WINDOW,
                      "method": "classical: raw = alpha + beta*actual on group A; estimate = (raw-alpha)/beta"},
@@ -389,17 +388,8 @@ def cmd_fit(a):
                  "systematic_sd": sys_sd, "cal": line,
                  "test_points": [{"actual": round(float(x)), "cal": round(float(y)), "raw": round(float(z)),
                                   "n_games": r["n_games"]} for x, y, z, r in zip(act, est, raw, B)]}
-            ur = user_r.get(k)
-            if ur:  # players near the user's own rating: can the method tell them apart?
-                near = np.abs(act - ur) <= 300
-                nearA = [r["actual"] for r in A if abs(r["actual"] - ur) <= 300]
-                if near.sum() >= 5 and nearA:
-                    nb = np.abs(act[near] - np.mean(nearA))
-                    nlo, nhi = _paired_ci(ae[near], nb)
-                    o["near_user"] = {"band": [ur - 300, ur + 300], "n": int(near.sum()),
-                                      "mae_cal": float(ae[near].mean()), "mae_baseline": float(nb.mean()),
-                                      "mae_diff_ci95": [nlo, nhi], "beats_baseline": bool(nhi < 0),
-                                      "point_better": bool(ae[near].mean() < nb.mean())}
+            # fit-group ratings, so a report can redo the comparison for players near any given rating
+            o["fit_actuals"] = sorted(round(float(r["actual"])) for r in A)
             out[v] = o
         val["by_pool"][k] = out
     (ROOT / "data" / "calibration.json").write_text(json.dumps(cal, indent=1))
@@ -414,12 +404,10 @@ def cmd_fit(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["sample", "score", "fit", "all"])
-    ap.add_argument("--lichess", default="kunakunakuna", help="your Lichess name (excluded; opponents seed the sample)")
-    ap.add_argument("--chesscom", default="kunakunakunakuna", help="your Chess.com name")
+    ap.add_argument("--lichess", default=None, help="sample step: your Lichess name (excluded; your opponents seed the sample)")
+    ap.add_argument("--chesscom", default=None, help="sample step: your Chess.com name (same)")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--bf16", action="store_true")
-    ap.add_argument("--user-ratings", default=str(ROOT / "data" / "user_ratings.json"),
-                    help="JSON {pool: your average rating}; used for the near-your-level comparison")
     a = ap.parse_args()
     steps = ["sample", "score", "fit"] if a.step == "all" else [a.step]
     for s in steps:

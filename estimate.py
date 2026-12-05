@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Estimate your chess strength from the moves you played, using Maia-3.
 
-    python estimate.py --lichess kunakunakuna --chesscom kunakunakunakuna --speed all --games 100
+    python estimate.py --lichess LICHESS_NAME --chesscom CHESSCOM_NAME --speed all --games 100
     python estimate.py USERNAME --speed blitz --games 100          # Lichess only (positional = Lichess)
 
 Downloads (and caches) your rated standard games from Lichess and/or Chess.com,
@@ -45,6 +45,21 @@ def parse_args(argv=None):
     p.add_argument("--validation", default=str(ROOT / "data" / "validation.json"))
     p.add_argument("--out", default=None, help="output HTML path (default reports/<names>.html)")
     return p.parse_args(argv)
+
+
+def correctness_checks(scorer, games, cache: Path) -> dict:
+    """Probability / castling / promotion / colour checks, run once per model and cached."""
+    p = cache / "checks" / f"{scorer.model_name}.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    print("  correctness checks (first run with this model)")
+    sys.path.insert(0, str(ROOT / "tests"))
+    import test_maia
+    test_maia.use_scorer(scorer)
+    res = test_maia.run_all(games=[g for g in games if g.get("platform", "lichess") == "lichess"][:8] or None)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(res, indent=1))
+    return res
 
 
 def main(argv=None):
@@ -128,8 +143,7 @@ def main(argv=None):
     print("5/5 Estimating and writing the report")
     results = {k: analyze(gl, scores, evals, me, k, cal, current_rating=current.get(k)) for k, gl in pools.items()}
     validation = json.loads(Path(a.validation).read_text()) if Path(a.validation).exists() else None
-    checks_p = ROOT / "data" / "checks.json"
-    checks = json.loads(checks_p.read_text()) if checks_p.exists() else None
+    checks = correctness_checks(scorer, [g for gl in pools.values() for g in gl], cache)
     meta = {"usernames": names, "model": scorer.model_name, "precision": "bf16" if a.bf16 else "fp32",
             "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "games_requested": a.games,
             "calibrated": bool(cal), "training_window": "Jan 2023 – Jul 2025 (Lichess)", "conversion": conv}
@@ -139,8 +153,6 @@ def main(argv=None):
     write_report(out, meta, results, validation, checks)
     out.with_suffix(".json").write_text(json.dumps({"meta": meta, "results": {
         k: {kk: vv for kk, vv in r.items() if kk != "details"} for k, r in results.items()}}, indent=1))
-    # the user's average ratings, used by validate.py for the near-your-level comparison
-    (ROOT / "data" / "user_ratings.json").write_text(json.dumps({k: r["actual"]["mean"] for k, r in results.items()}))
 
     print()
     for k, r in results.items():

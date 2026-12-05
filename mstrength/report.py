@@ -1,11 +1,13 @@
 """Build the single-file interactive HTML report."""
 from __future__ import annotations
 
+import copy
 import json
 import math
 from pathlib import Path
 
 import chess.svg
+import numpy as np
 
 TEMPLATE = Path(__file__).with_name("report_template.html")
 POOL_NAMES = {"lichess": "Lichess", "chesscom": "Chess.com"}
@@ -19,6 +21,29 @@ def pool_label(pool: str) -> str:
 def headline_est(r: dict) -> dict:
     e = r["me"]["a_all"] if r["me"]["a_all"]["n_moves"] else r["me"]["b_all"]
     return e
+
+
+def near_user(v: dict, rating: float, half: int = 300, n_boot: int = 4000) -> dict | None:
+    """Held-out error for validation players within +-half of `rating`, against guessing the mean
+    rating of fit-group players in the same band. Computed here, not stored, because it depends on
+    your current rating."""
+    pts, fit = v.get("test_points") or [], v.get("fit_actuals") or []
+    if not pts or rating is None:
+        return None
+    act = np.array([p["actual"] for p in pts], float)
+    est = np.array([p["cal"] for p in pts], float)
+    near = np.abs(act - rating) <= half
+    band_fit = [a for a in fit if abs(a - rating) <= half]
+    if near.sum() < 5 or not band_fit:
+        return None
+    ae = np.abs(est[near] - act[near])
+    be = np.abs(act[near] - np.mean(band_fit))
+    idx = np.random.default_rng(1).integers(0, len(ae), size=(n_boot, len(ae)))
+    d = ae[idx].mean(1) - be[idx].mean(1)
+    lo, hi = float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
+    return {"band": [round(rating - half), round(rating + half)], "n": int(near.sum()),
+            "mae_cal": float(ae.mean()), "mae_baseline": float(be.mean()),
+            "mae_diff_ci95": [lo, hi], "beats_baseline": hi < 0}
 
 
 def trust_note(r: dict, validation: dict | None) -> dict:
@@ -98,6 +123,13 @@ def headline(results: dict, calibrated: bool) -> dict:
 
 
 def write_report(out: Path, meta: dict, results: dict, validation: dict | None, checks: dict | None):
+    validation = copy.deepcopy(validation)
+    for k, r in results.items():  # "players near your level", for your current average rating in this pool
+        for v in ((validation or {}).get("by_pool") or {}).get(k, {}).values():
+            if v.get("usable"):
+                nu = near_user(v, r["actual"]["mean"])
+                if nu:
+                    v["near_user"] = nu
     for r in results.values():
         r["trust"] = trust_note(r, validation)
         r["label"] = pool_label(r["pool"])

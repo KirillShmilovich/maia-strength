@@ -2,7 +2,8 @@
 
 Run:  python -m pytest -q tests/test_maia.py     (or: python tests/test_maia.py)
 
-Writes a small JSON summary to data/checks.json that the report displays.
+`python tests/test_maia.py` prints a JSON summary. estimate.py runs the same checks once per model
+(run_all) and caches the summary for the report.
 """
 from __future__ import annotations
 
@@ -30,6 +31,12 @@ def scorer() -> Maia3Scorer:
     if _SC is None:
         _SC = Maia3Scorer(threads=4)
     return _SC
+
+
+def use_scorer(sc: Maia3Scorer) -> None:
+    """Run the checks against an existing scorer (estimate.py passes the model it is using)."""
+    global _SC
+    _SC = sc
 
 
 def lp_for(board: chess.Board, elo=1500, opp=1500, hist=None):
@@ -171,6 +178,7 @@ def history_and_precision_check(games: list[dict], n_games=8):
     from mstrength.score import parse_moves
     res = {}
     sc = scorer()
+    prev_bf16, sc.bf16 = sc.bf16, False   # compare in fp32, restore the caller's setting at the end
     rows = {"uci": [], "none": []}
     bf_diff = []
     illegal_mass = []
@@ -203,6 +211,7 @@ def history_and_precision_check(games: list[dict], n_games=8):
     res["mean_illegal_mass_unmasked"] = sum(illegal_mass) / len(illegal_mass)
     res["bf16_mean_abs_logp_diff"] = sum(abs(x) for x in bf_diff) / len(bf_diff)
     res["bf16_mean_logp_bias"] = sum(bf_diff) / len(bf_diff)
+    sc.bf16 = prev_bf16
     return res
 
 
@@ -223,21 +232,18 @@ def _games():
     return [g for g in out if usable(g)]
 
 
-def run_all() -> dict:
-    out = {}
+def run_all(games: list[dict] | None = None) -> dict:
+    out = {"model": scorer().model_name}
     test_every_legal_move_has_unique_index(); out["unique_move_indices"] = "pass"
     out["prob_sum_max_error"] = test_probabilities_sum_to_one()
     out["castling"] = test_castling_encoded_king_two_squares()
     out["promotion"] = test_promotion_both_colors()
     out["colour_symmetry_max_logp_diff"] = test_colour_symmetry()
-    games = _games()
+    games = _games() if games is None else games
     if games:
         out["real_games"] = history_and_precision_check(games, 8)
     return out
 
 
 if __name__ == "__main__":
-    res = run_all()
-    print(json.dumps(res, indent=2))
-    (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "checks.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps(run_all(), indent=2))

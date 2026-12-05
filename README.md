@@ -7,7 +7,7 @@ time control is reported separately. The result is an interactive, self-containe
 report (light theme).
 
 ```bash
-python estimate.py --lichess kunakunakuna --chesscom kunakunakunakuna --speed all --games 100
+python estimate.py --lichess LICHESS_NAME --chesscom CHESSCOM_NAME --speed all --games 100
 python estimate.py YOUR_LICHESS_NAME --speed blitz --games 100      # Lichess only (positional = Lichess)
 python estimate.py --chesscom YOUR_CHESSCOM_NAME --speed rapid
 ```
@@ -24,8 +24,8 @@ Python 3.10+.
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt        # Maia-3 inference code + torch + python-chess
 sudo apt-get install stockfish          # win-probability stats for games Lichess never analysed (all Chess.com games)
-python tests/test_maia.py               # correctness checks; writes data/checks.json (shown in the report)
-python validate.py all                  # ~3 h on 4 cores: correction + error measurement (see Validation)
+python tests/test_maia.py               # optional: correctness checks (estimate.py also runs them once per model)
+python validate.py all --lichess LICHESS_NAME --chesscom CHESSCOM_NAME   # optional, ~2 h: refit the correction
 ```
 
 The first run downloads the Maia-3 5M checkpoint (20 MB) from Hugging Face.
@@ -129,13 +129,14 @@ So every corrected number is in that pool's own rating points.
 ## Validation (`validate.py`)
 
 ```bash
-python validate.py sample   # ~200 players across the range, 6 pools (~5 min, network only)
+python validate.py sample --lichess LICHESS_NAME --chesscom CHESSCOM_NAME   # ~200 players, 6 pools (~5 min, network only)
 python validate.py score    # Maia on 20 games per player, both modes (~3 h on 4 cores)
 python validate.py fit      # correction, conversion, held-out errors -> data/calibration.json, data/validation.json
 ```
 
 **Players.**
-- Sampled by snowball from your opponents and each site's leaderboards.
+- Sampled by snowball from your opponents (if you give your usernames, which also excludes
+  you) and each site's leaderboards.
 - Rating-binned so every part of the range is covered:
   - Lichess 600–2600;
   - Chess.com 400–2400.
@@ -163,7 +164,8 @@ python validate.py fit      # correction, conversion, held-out errors -> data/ca
   bootstrap 95% interval. The report says plainly when the method is *not* clearly better
   than this guess.
 - The same comparison restricted to players within ±300 of your rating, which is the
-  harder question of telling nearby players apart.
+  harder question of telling nearby players apart. The report computes this when it is
+  built, from the stored test points and your current average rating, so it stays current.
 
 **Expected error for you.** The test-set error is split into:
 - a systematic part (how wrong the method is for a player even with infinite games);
@@ -174,6 +176,19 @@ expected error for your number of games.
 
 `estimate.py` picks up `data/calibration.json` and `data/validation.json` automatically.
 Without them every number is labelled **uncalibrated**.
+
+### What is committed and what is computed
+
+Only expensive, stable results are stored in the repository:
+- `data/calibration.json` and `data/validation.json`, from about 2 hours of scoring;
+- `data/validation/players.json`, the sampled players and games, needed to reproduce them.
+
+Everything that is cheap to get or changes over time is fetched or computed when it is
+needed, and cached under `data/cache/` (not committed):
+- your games and ratings;
+- Maia scores and engine evaluations;
+- the correctness checks;
+- the near-your-level comparison.
 
 ## Files
 
@@ -188,5 +203,4 @@ mstrength/engine.py         Lichess evals / Stockfish -> win probability lost, g
 mstrength/estimator.py      likelihood curves, game-level bootstrap, per-game and rolling estimates
 mstrength/report.py         builds the single-file HTML report from report_template.html
 tests/test_maia.py          correctness checks
-tools/                      helper scripts used for the long background runs
 ```
