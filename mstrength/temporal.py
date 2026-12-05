@@ -13,7 +13,8 @@ strength matches the bootstrap over whole games (tau = model-based variance / bo
 variance of the estimate).
 
 Inference is exact on a 5-point grid (forward filtering, backward smoothing, and backward
-sampling of whole paths). The drift size sigma is not fixed in advance. Each candidate
+sampling of whole paths); game curves are interpolated with cubics between Maia's 100-point
+ratings. The drift size sigma is not fixed in advance. Each candidate
 value, including sigma = 0 ("your strength never changed"), is weighted by its marginal
 likelihood: how well it predicted each game from the ones before it (Bayesian model
 averaging, 50% prior weight on "no change"). The Bayes factor of drift vs no drift is the
@@ -46,6 +47,33 @@ def temper_factor(per_game: np.ndarray, n_boot: int = 1000) -> float | None:
     if bv <= 0:
         return None
     return float(np.clip((-1.0 / curv) / bv, 0.02, 1.0))
+
+
+def _tangents(per_game: np.ndarray) -> np.ndarray:
+    """Slopes of each game's curve at the grid points (per grid step), for cubic interpolation."""
+    m = np.empty_like(per_game)
+    m[:, 1:-1] = (per_game[:, 2:] - per_game[:, :-2]) / 2
+    m[:, 0] = per_game[:, 1] - per_game[:, 0]
+    m[:, -1] = per_game[:, -1] - per_game[:, -2]
+    return m
+
+
+def interp_curves(per_game: np.ndarray, pos: np.ndarray, rows=None, M=None) -> np.ndarray:
+    """Cubic Hermite interpolation of the per-game curves at fractional grid positions `pos`
+    (clipped to the grid). Straight lines between grid points would make every in-between
+    rating look slightly worse than the grid ratings (the curves bend downwards), which pulls
+    fits onto grid values; a cubic follows the curvature instead. `rows` picks the game for each
+    element of `pos` (default: pos has one row per game)."""
+    if M is None:
+        M = _tangents(per_game)
+    if rows is None:
+        rows = np.arange(per_game.shape[0])[:, None]
+    pos = np.clip(pos, 0, per_game.shape[1] - 1)
+    i0 = np.minimum(np.floor(pos).astype(int), per_game.shape[1] - 2)
+    f = pos - i0
+    f2, f3 = f * f, f * f * f
+    return ((2 * f3 - 3 * f2 + 1) * per_game[rows, i0] + (f3 - 2 * f2 + f) * M[rows, i0]
+            + (-2 * f3 + 3 * f2) * per_game[rows, i0 + 1] + (f3 - f2) * M[rows, i0 + 1])
 
 
 def _kernel(sigma: float):
@@ -109,7 +137,7 @@ def track(per_game: np.ndarray, tau: float, cal: dict | None = None, n_paths: in
     """
     T = per_game.shape[0]
     rng = np.random.default_rng(seed)
-    ll = np.array([np.interp(GRID, R, c) for c in per_game]) * tau
+    ll = interp_curves(per_game, np.broadcast_to((GRID - R[0]) / STEP, (T, len(GRID)))) * tau
     logc = ll.max(1)
     E = np.exp(ll - logc[:, None])
     runs = {s: _run(E, logc, _kernel(s), 0, rng) for s in SIGMAS}
@@ -162,13 +190,10 @@ def linear_trend(per_game: np.ndarray, tau: float | None = None, cal: dict | Non
     x = (np.arange(T) - (T - 1) / 2) / max(T - 1, 1)
     A = np.arange(600.0, 2600.0 + 1e-9, 10.0)
     B = np.arange(-1200.0, 1200.0 + 1e-9, 10.0)
-    rows = np.arange(T)[None, :]
+    rows, M = np.arange(T)[None, :], _tangents(per_game)
     L = np.empty((T, len(A), len(B)), np.float32)            # per-game log-likelihood of each line
     for j, b in enumerate(B):
-        pos = np.clip((A[:, None] + b * x[None, :] - R[0]) / STEP, 0, len(R) - 1)
-        i0 = np.minimum(np.floor(pos).astype(int), len(R) - 2)
-        f = pos - i0
-        L[:, :, j] = (per_game[rows, i0] * (1 - f) + per_game[rows, i0 + 1] * f).T
+        L[:, :, j] = interp_curves(per_game, (A[:, None] + b * x[None, :] - R[0]) / STEP, rows, M).T
     flat = L.reshape(T, -1)
     best = int(np.argmax(flat.sum(0)))
     ia, jb = divmod(best, len(B))

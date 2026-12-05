@@ -3638,12 +3638,12 @@
    "actual_half_change_sd": 26.8,
    "strong_evidence_rate": 0.0,
    "any_evidence_rate": 0.0,
-   "trend_coverage80": 0.727,
+   "trend_coverage80": 0.682,
    "inject": 200.0,
-   "inject_coverage80": 0.727,
+   "inject_coverage80": 0.773,
    "inject_n": 22,
-   "inject_detect_rate": 0.318,
-   "inject_bias": 55.498
+   "inject_detect_rate": 0.364,
+   "inject_bias": 62.179
   },
   "chesscom_bullet": {
    "variant": "a_all",
@@ -3655,12 +3655,12 @@
    "actual_half_change_sd": 27.4,
    "strong_evidence_rate": 0.0,
    "any_evidence_rate": 0.0,
-   "trend_coverage80": 0.643,
+   "trend_coverage80": 0.786,
    "inject": 200.0,
    "inject_coverage80": 0.75,
    "inject_n": 12,
-   "inject_detect_rate": 0.167,
-   "inject_bias": 31.325
+   "inject_detect_rate": 0.417,
+   "inject_bias": 44.935
   },
   "lichess_blitz": {
    "variant": "a_all",
@@ -3676,8 +3676,8 @@
    "inject": 200.0,
    "inject_coverage80": 0.882,
    "inject_n": 17,
-   "inject_detect_rate": 0.176,
-   "inject_bias": -6.28
+   "inject_detect_rate": 0.412,
+   "inject_bias": 9.603
   },
   "chesscom_rapid": {
    "variant": "a_all",
@@ -3689,12 +3689,12 @@
    "actual_half_change_sd": 21.9,
    "strong_evidence_rate": 0.0,
    "any_evidence_rate": 0.0,
-   "trend_coverage80": 0.571,
+   "trend_coverage80": 0.714,
    "inject": 200.0,
-   "inject_coverage80": 0.786,
+   "inject_coverage80": 0.714,
    "inject_n": 14,
-   "inject_detect_rate": 0.429,
-   "inject_bias": 92.49
+   "inject_detect_rate": 0.714,
+   "inject_bias": 99.986
   },
   "lichess_bullet": {
    "variant": "a_all",
@@ -3706,12 +3706,12 @@
    "actual_half_change_sd": 18.2,
    "strong_evidence_rate": 0.0,
    "any_evidence_rate": 0.0,
-   "trend_coverage80": 0.538,
+   "trend_coverage80": 0.615,
    "inject": 200.0,
    "inject_coverage80": 0.583,
    "inject_n": 12,
-   "inject_detect_rate": 0.333,
-   "inject_bias": 46.639
+   "inject_detect_rate": 0.667,
+   "inject_bias": 49.972
   },
   "lichess_rapid": {
    "variant": "a_all",
@@ -3723,12 +3723,12 @@
    "actual_half_change_sd": 19.1,
    "strong_evidence_rate": 0.0,
    "any_evidence_rate": 0.0,
-   "trend_coverage80": 0.643,
+   "trend_coverage80": 0.786,
    "inject": 200.0,
-   "inject_coverage80": 0.909,
+   "inject_coverage80": 0.818,
    "inject_n": 11,
-   "inject_detect_rate": 0.273,
-   "inject_bias": -23.143
+   "inject_detect_rate": 0.455,
+   "inject_bias": -8.598
   }
  }
 }

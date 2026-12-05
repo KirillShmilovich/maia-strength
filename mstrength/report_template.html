@@ -36,6 +36,7 @@ header.top { padding: 36px 0 8px; }
 .kicker { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
 h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; max-width: 26ch; }
 .deck { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 70ch; }
+.deck-line { display: block; margin-top: 6px; } .deck-line b { color: var(--ink); }
 h2 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
 h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 .sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 12px; max-width: 75ch; }
@@ -70,7 +71,7 @@ section.band { padding: 34px 0 8px; border-top: 1px solid var(--grid); margin-to
 .poolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 26px 0 6px; position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); padding: 8px 0; box-shadow: 0 1px 0 var(--grid); }
 .seg { display: inline-flex; align-items: center; gap: 2px; background: var(--panel); border-radius: 12px; padding: 4px; }
 .seg .lab { font-size: 13px; font-weight: 700; padding: 0 8px 0 8px; color: var(--ink-2); }
-.seg button { border: 0; background: transparent; border-radius: 9px; padding: 6px 12px; min-height: 38px; cursor: pointer; text-transform: capitalize; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+.seg button { border: 0; background: transparent; border-radius: 9px; padding: 6px 12px; min-height: 38px; cursor: pointer; color: var(--ink-2); font-weight: 600; font-size: 14px; }
 .seg button:hover { background: var(--panel-2); color: var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--border); }
 .seg button:focus-visible, .toggle button:focus-visible { outline: 2px solid var(--you); outline-offset: 1px; }
@@ -202,7 +203,7 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
     <p class="note" id="ladderNote"></p>
   </div>
 
-  <div class="poolbar" id="poolbar" aria-label="Choose platform and time control"></div>
+  <div class="poolbar" id="poolbar" aria-label="Choose time control and site"></div>
 
   <div id="statsBox">
     <div class="stats" id="stats"></div>
@@ -339,7 +340,8 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 {
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
-const ORDER = ["lichess_bullet", "lichess_blitz", "lichess_rapid", "chesscom_bullet", "chesscom_blitz", "chesscom_rapid"].filter(k => k in D.results);
+const SPEEDS = ["bullet", "blitz", "rapid"], SITES = ["lichess", "chesscom"];
+const ORDER = SPEEDS.flatMap(sp => SITES.map(p => `${p}_${sp}`)).filter(k => k in D.results);   // by type of game, site within it
 const PNAME = { lichess: "Lichess", chesscom: "Chess.com" };
 const NS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -359,9 +361,10 @@ const E = (side) => (side.a_all.n_moves ? side.a_all : side.b_all);
 const est = (e) => e.calibrated != null ? e.calibrated : e.estimate;
 const rng80 = (e) => e.calibrated_ci80 || e.ci80 || [null, null];
 const rng95 = (e) => e.calibrated_ci95 || e.ci95 || [null, null];
-let POOL = ORDER.reduce((b, k) => (E(D.results[k].me).n_moves > E(D.results[b].me).n_moves ? k : b), ORDER[0]);
+let POOL = ORDER.includes((D.meta.headline || {}).pool) ? D.meta.headline.pool : ORDER.reduce((b, k) => (E(D.results[k].me).n_moves > E(D.results[b].me).n_moves ? k : b), ORDER[0]);
 const cur = () => D.results[POOL];
 const calOf = (k, variant) => (D.results[k].me[variant || "a_all"] || {}).calibration;
+const realCal = (k, variant) => { const c = calOf(k, variant); return c && !(c.alpha === 0 && c.beta === 1) ? c : null; };   // null when Maia's scale is the pool's scale
 function toPool(raw, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); return c ? (raw - c.alpha) / c.beta : raw; }
 function toRaw(r, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); if (c) return c.alpha + c.beta * r; const cv = (D.meta.conversion || {})[speed(k)]; return (plat(k) === "chesscom" && cv) ? cv.intercept + cv.slope * r : r; }
 const RC = { W: ["Win", "--good"], D: ["Draw", "--neutral"], L: ["Loss", "--crit"] };
@@ -414,37 +417,43 @@ function pressGroup(host, attr, onPick) { host.addEventListener("click", (e) => 
 function renderHeader() {
   const m = D.meta;
   $("kicker").textContent = `Maia-3 strength report · ${m.usernames.join(" · ")} · ${m.generated}`;
-  $("title").textContent = m.headline.title; $("deck").textContent = m.headline.deck;
+  $("title").textContent = m.headline.title; const dk = $("deck"); dk.replaceChildren();
+  if (m.headline.deck_items) for (const t of m.headline.deck_items) { const i = t.indexOf(": "), line = h("span", { class: "deck-line" }, dk); h("b", null, line, t.slice(0, i + 1)); line.append(t.slice(i + 1)); }
+  else dk.textContent = m.headline.deck;
   $("foot").textContent = `Generated by estimate.py · ${m.model} (${m.precision}) · Maia-3 trained on ${m.training_window} · ${m.calibrated ? "corrected with validate.py" : "uncalibrated"}`;
 }
 
 /* ---------- the rating ladder ---------- */
 function ladder() {
   legend($("ladderLegend"), [{ label: "Estimated rating", kind: "k-dot", color: V("--you") }, { label: "80% range", kind: "k-band" },
-    { label: "Your average rating in these games", kind: "k-dia" }, { label: "Rating now", kind: "k-ring" }]);
+    { label: "Expected error (from validation)", color: V("--you") }, { label: "Your average rating in these games", kind: "k-dia" }, { label: "Rating now", kind: "k-ring" }]);
   const host = $("ladder"), narrow = (host.clientWidth || 800) < 640;
-  const groups = ["lichess", "chesscom"].map(p => ({ p, pools: ORDER.filter(k => plat(k) === p) })).filter(g => g.pools.length);
+  const cap = (t) => t.replace(/^./, c => c.toUpperCase());
+  const groups = SPEEDS.map(sp => ({ label: cap(sp), pools: ORDER.filter(k => speed(k) === sp) })).filter(g => g.pools.length);
   const rowH = narrow ? 62 : 52, headH = 32;
   const H = groups.reduce((a, g) => a + headH + g.pools.length * rowH, 0) + 28;
   const m = narrow ? { l: 12, r: 12, t: 0, b: 26 } : { l: 160, r: 150, t: 0, b: 26 };
   const f = frame(host, H, m);
   let lo = 1e9, hi = -1e9;
-  for (const k of ORDER) { const r = D.results[k], e = E(r.me), [a, b] = rng80(e); [a, b, r.actual.mean, r.actual.current, est(e)].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); }
+  for (const k of ORDER) { const r = D.results[k], e = E(r.me), [a, b] = rng80(e); [a, b, r.actual.mean, r.actual.current, est(e), r.trust.expected_error ? est(e) - r.trust.expected_error : null, r.trust.expected_error ? est(e) + r.trust.expected_error : null].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); }
   lo = Math.floor((lo - 80) / 100) * 100; hi = Math.ceil((hi + 80) / 100) * 100;
   if (hi - lo < 600) { const c = (hi + lo) / 2; lo = Math.floor((c - 300) / 100) * 100; hi = lo + 600; }
   const x = scale(lo, hi, f.m.l, f.m.l + f.iw);
   for (const v of ticks(lo, hi, Math.max(3, Math.floor(f.iw / 80)))) { s("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 24, stroke: V("--grid") }, f.svg); st(f.svg, x(v), H - 6, String(v), { "text-anchor": "middle" }); }
   let y0 = 0;
   for (const g of groups) {
-    st(f.svg, narrow ? 12 : 10, y0 + 22, PNAME[g.p], { class: "t-big" });
+    st(f.svg, narrow ? 12 : 10, y0 + 22, g.label, { class: "t-big" });
     y0 += headH;
     for (const k of g.pools) {
       const r = D.results[k], e = E(r.me), [a, b] = rng80(e), v = est(e), act = r.actual.mean, selected = k === POOL;
       const gRow = s("g", { class: "rowhit", role: "button", "aria-label": `${pname(k)}: estimate ${R(v)}, rated ${R(act)}. Show details.` }, f.svg);
       s("rect", { class: "bgrow", x: 0, y: y0 + 2, width: f.W, height: rowH - 4, rx: 10, fill: selected ? V("--you-soft") : "transparent" }, gRow);
       const cy = narrow ? y0 + rowH - 18 : y0 + rowH / 2;
-      if (narrow) st(gRow, 12, y0 + 20, `${speed(k).replace(/^./, c => c.toUpperCase())} · ${e.n_games} games`, { class: "t-ink" });
-      else { st(gRow, 10, cy - 2, speed(k).replace(/^./, c => c.toUpperCase()), { class: "t-ink", "font-size": 14 }); st(gRow, 10, cy + 14, `${e.n_games} games · ${e.n_moves} moves`, { "font-size": 11.5 }); }
+      if (narrow) st(gRow, 12, y0 + 20, `${PNAME[plat(k)]} · ${e.n_games} games`, { class: "t-ink" });
+      else { st(gRow, 10, cy - 2, PNAME[plat(k)], { class: "t-ink", "font-size": 14 }); st(gRow, 10, cy + 14, `${e.n_games} games · ${e.n_moves} moves`, { "font-size": 11.5 }); }
+      const xe = r.trust.expected_error;
+      if (xe && v != null) { s("line", { x1: x(v - xe), x2: x(v + xe), y1: cy, y2: cy, stroke: V("--you"), "stroke-width": 1.5, opacity: 0.55 }, gRow);
+        for (const t of [v - xe, v + xe]) s("line", { x1: x(t), x2: x(t), y1: cy - 6, y2: cy + 6, stroke: V("--you"), "stroke-width": 1.5, opacity: 0.55 }, gRow); }
       if (a != null) s("rect", { x: x(a), y: cy - 8, width: Math.max(4, x(b) - x(a)), height: 16, rx: 8, fill: V("--you-wash") }, gRow);
       if (act != null && v != null) s("line", { x1: x(act), x2: x(v), y1: cy, y2: cy, stroke: V("--ink-3"), "stroke-width": 1.5 }, gRow);
       if (r.actual.current) s("circle", { cx: x(r.actual.current), cy, r: 4.5, fill: V("--bg"), stroke: V("--ink-2"), "stroke-width": 2 }, gRow);
@@ -463,16 +472,17 @@ function ladder() {
       y0 += rowH;
     }
   }
-  $("ladderNote").textContent = "Each row is on that site's own rating scale: a Chess.com 1500 and a Lichess 1500 are not the same strength, and bullet, blitz and rapid pools differ too. Click a row to explore it below.";
+  $("ladderNote").textContent = "Grouped by type of game. Each row is on that site's own rating scale: a Chess.com 1500 and a Lichess 1500 are not the same strength, and bullet, blitz and rapid pools differ too. The shaded range is only the noise in your own games; the thin whiskers add the method's own error measured in validation, so a rating inside the whiskers is consistent with the estimate. Click a row to explore it below.";
 }
 
 /* ---------- pool bar + headline stats ---------- */
 function poolbar() {
   const host = $("poolbar"); host.replaceChildren();
-  for (const p of ["lichess", "chesscom"]) {
-    const ks = ORDER.filter(k => plat(k) === p); if (!ks.length) continue;
-    const seg = h("div", { class: "seg", role: "group", "aria-label": PNAME[p] }, host); h("span", { class: "lab" }, seg, PNAME[p]);
-    for (const k of ks) { const b = h("button", { "aria-pressed": String(k === POOL) }, seg, speed(k)); b.onclick = () => selectPool(k, false); }
+  for (const sp of SPEEDS) {
+    const ks = ORDER.filter(k => speed(k) === sp); if (!ks.length) continue;
+    const name = sp.replace(/^./, c => c.toUpperCase());
+    const seg = h("div", { class: "seg", role: "group", "aria-label": name }, host); h("span", { class: "lab" }, seg, name);
+    for (const k of ks) { const b = h("button", { "aria-pressed": String(k === POOL), "aria-label": pname(k) }, seg, PNAME[plat(k)]); b.onclick = () => selectPool(k, false); }
   }
 }
 function selectPool(k, scroll) { POOL = k; renderPool(); if (scroll) $("poolbar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
@@ -497,7 +507,7 @@ function renderStats() {
 function lkChart() {
   const r = cur(), Rs = r.ratings, A = r.me.a_all, B = r.me.b_all, hasA = A.n_moves > 0;
   const ga = hasA ? A.curve_mean.map(v => Math.exp(v) * 100) : [], gb = B.curve_mean.map(v => Math.exp(v) * 100);
-  const cal = calOf(POOL, hasA ? "a_all" : "b_all");
+  const cal = realCal(POOL, hasA ? "a_all" : "b_all");
   legend($("lkLegend"), [hasA ? { label: "Told your opponent's real rating (mode a)", color: V("--you") } : null, { label: "Blind: no ratings used (mode b)", color: V("--blind") },
     { label: `Your average rating, ${R(r.actual.mean)}`, color: V("--ink") }].filter(Boolean));
   const f = frame($("lkChart"), 310, { l: 58, r: 16, t: 28, b: cal ? 64 : 44 });
@@ -506,10 +516,8 @@ function lkChart() {
   const xt = (f.iw < 420 ? [600, 1100, 1600, 2100, 2600] : [600, 1000, 1400, 1800, 2200, 2600]);
   axes(f, x, y, xt, ticks(ymin - pad, ymax + pad, 4), String, v => (+v.toFixed(2)) + "%", null, "Avg. chance of your move");
   if (cal) {
-    st(f.svg, f.m.l - 7, f.m.t + f.ih + 17, "Maia", { "text-anchor": "end", "font-size": 11 });
-    st(f.svg, f.m.l - 7, f.m.t + f.ih + 36, "you", { "text-anchor": "end", "font-size": 11, class: "t-ink" });
-    for (const v of xt) st(f.svg, x(v), f.m.t + f.ih + 36, R(toPool(v, POOL)), { "text-anchor": "middle", class: "t-ink", "font-size": 11.5 });
-    st(f.svg, f.m.l + f.iw / 2, f.H - 4, `Rating: Maia's scale (top row) and your ${pname(POOL)} equivalent (bottom row)`, { "text-anchor": "middle", class: "t-title" });
+    for (const v of xt) { const pv = toPool(v, POOL); st(f.svg, x(v), f.m.t + f.ih + 36, pv < 100 ? "<100" : R(pv), { "text-anchor": "middle", class: "t-ink", "font-size": 11.5 }); }
+    st(f.svg, f.m.l + f.iw / 2, f.H - 4, f.iw < 420 ? `Maia's scale (top), ${pname(POOL)} (bottom)` : `Rating: Maia's scale (top row) and your ${pname(POOL)} equivalent (bottom row)`, { "text-anchor": "middle", class: "t-title" });
   } else st(f.svg, f.m.l + f.iw / 2, f.H - 4, "Rating (Maia's scale, uncorrected)", { "text-anchor": "middle", class: "t-title" });
   const ref = hasA ? A : B, [lo, hi] = ref.ci80 || [];
   if (lo != null) s("rect", { x: x(lo), y: f.m.t, width: Math.max(2, x(hi) - x(lo)), height: f.ih, fill: hasA ? V("--you-wash") : V("--blind-wash") }, f.svg);
@@ -541,7 +549,7 @@ function bootChart() {
   const bw = x(650) - x(600);
   hist.forEach((c, i) => { if (!c) return; const x0 = x(550 + i * 50) + 1, top = y(c), hh = f.m.t + f.ih - top, rr = Math.min(3, hh / 2, (bw - 2) / 2);
     const bar = s("path", { d: `M${x0},${f.m.t + f.ih}V${top + rr}q0,-${rr} ${rr},-${rr}h${Math.max(0, bw - 2 - 2 * rr)}q${rr},0 ${rr},${rr}V${f.m.t + f.ih}Z`, fill: col }, f.svg);
-    const lab = `Maia ${550 + i * 50}–${600 + i * 50}` + (calOf(POOL) ? ` (≈ ${R(toPool(550 + i * 50, POOL))}–${R(toPool(600 + i * 50, POOL))} on your scale)` : "");
+    const lab = `Maia ${550 + i * 50}–${600 + i * 50}` + (realCal(POOL) ? ` (≈ ${R(toPool(550 + i * 50, POOL))}–${R(toPool(600 + i * 50, POOL))} on your scale)` : "");
     hit(bar, (evt) => showTip(evt, lab, [{ value: (c / tot * 100).toFixed(1) + "%", label: "of resamples peak here" }])); });
   const [lo, hi] = rng80(e), [l95, h95] = rng95(e);
   $("bootNote").textContent = `80% of resamples give ${R(lo)}–${R(hi)}, 95% give ${R(l95)}–${R(h95)}` + (e.calibrated != null ? ` (your ${pname(POOL)} scale)` : "") + ". This is only game-to-game noise in your own sample; the validation section below adds the method's own error.";
@@ -555,7 +563,12 @@ function tiles() {
   }
   const o = E(r.opp), c = $("oppCheck"); c.replaceChildren();
   h("b", null, c, "Sanity check on your opponents. ");
-  c.append(`The same method on their ${o.n_moves} moves gives ${R(est(o))} (80% ${R(rng80(o)[0])}–${R(rng80(o)[1])}); their actual average was ${R(r.opp_actual_mean)}. They are many different players with known ratings, so a large gap here would point to a problem with the method rather than with you.`);
+  c.append(`The same method on their ${o.n_moves} moves gives ${R(est(o))} (80% ${R(rng80(o)[0])}–${R(rng80(o)[1])}); their actual average was ${R(r.opp_actual_mean)}. They are many different players with known ratings, so a large gap here points to a bias at your level, in these games, rather than to anything about you.`);
+  const vo = r.vs_opp;
+  if (vo) { const p = h("p", { style: "margin:8px 0 0" }, c); h("b", null, p, "You compared with them. ");
+    const dd = vo.diff, lo = vo.diff_ci80[0], hi = vo.diff_ci80[1], rd = vo.my_rating - vo.opp_rating;
+    p.append(`In the same ${vo.n_games} games Maia rates you ${sgn(dd)} against them (80% ${sgn(lo)} to ${sgn(hi)}), while your rating was ${sgn(rd)} against theirs. Added to their real average, that puts you at about `);
+    h("b", null, p, R(vo.adjusted)); p.append(` (80% ${R(vo.adjusted_ci80[0])}–${R(vo.adjusted_ci80[1])}). This leans on your opponents' known ratings rather than on the correction, so a bias that affects both sides of a game cancels out. It has not been tested on the validation players.`); }
 }
 
 /* ---------- game by game ---------- */
@@ -611,11 +624,13 @@ function trendChart() {
   const showSel = (a, b) => { if (a == null) { selRect.setAttribute("visibility", "hidden"); return; } const x0 = x(Math.min(a, b)) - (f.iw / Math.max(1, T - 1)) / 2, x1 = x(Math.max(a, b)) + (f.iw / Math.max(1, T - 1)) / 2;
     selRect.setAttribute("x", Math.max(f.m.l, x0)); selRect.setAttribute("width", Math.min(f.m.l + f.iw, x1) - Math.max(f.m.l, x0)); selRect.setAttribute("visibility", "visible"); };
   if (SEL) showSel(SEL[0], SEL[1]);
-  let lastLab = -1e9, row = 0;
+  const rowEnd = [-1e9, -1e9];
   for (let i = 1; i < T; i++) { const days = (G[i].ts - G[i - 1].ts) / 864e5; if (days < 14) continue;
     const bx = (x(i) + x(i - 1)) / 2; s("line", { x1: bx, x2: bx, y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--ink-3"), "stroke-dasharray": "2 3" }, f.svg);
-    row = bx - lastLab < 90 ? (row + 1) % 2 : 0; lastLab = bx;
-    st(f.svg, bx + 4, f.m.t + 10 + row * 13, days >= 60 ? `${Math.round(days / 30)}-month break` : `${Math.round(days / 7)}-week break`, { "font-size": 11 }); }
+    const lab = days >= 60 ? `${Math.round(days / 30)}-month break` : `${Math.round(days / 7)}-week break`, w = lab.length * 6 + 6;
+    const flip = bx + 4 + w > f.m.l + f.iw, x0 = flip ? bx - 4 - w : bx + 4, row = [0, 1].find(r => x0 > rowEnd[r] + 6);
+    if (row == null) continue; rowEnd[row] = x0 + w;
+    st(f.svg, flip ? bx - 4 : bx + 4, f.m.t + 10 + row * 13, lab, { "font-size": 11, "text-anchor": flip ? "end" : "start" }); }
   const up = sm.map((v, i) => [x(i), y(cl(v[2]))]), dn = sm.map((v, i) => [x(i), y(cl(v[0]))]).reverse();
   s("path", { d: path(up) + "L" + path(dn).slice(1) + "Z", fill: V("--you-wash") }, f.svg);
   one.forEach((v, i) => { if (v != null) s("circle", { cx: x(i), cy: y(cl(v)), r: 3, fill: V("--you"), opacity: 0.25 }, f.svg); });
@@ -781,7 +796,7 @@ let INF = "up";
 function cards() {
   const r = cur(), inf = r.influential, byId = Object.fromEntries(r.games.map(g => [g.id, g]));
   const loL = R(toPool(inf.lo, POOL)), hiL = R(toPool(inf.hi, POOL));
-  const maiaNote = calOf(POOL) ? ` (${R(inf.lo)} and ${R(inf.hi)} on Maia's scale)` : "";
+  const maiaNote = realCal(POOL) ? ` (${R(inf.lo)} and ${R(inf.hi)} on Maia's scale)` : "";
   $("inflSub").textContent = `Every move is more typical of some ratings than others. These are the moves whose probability changed most between a ${loL} and a ${hiL} player${maiaNote}, about 300 points either side of your estimate. The bars show Maia's chance of the move at each level: moves Maia expects more from stronger players pushed your estimate up; moves more typical of weaker players pushed it down. Anecdotes, not the evidence: the estimate uses all ${E(r.me).n_moves} moves.`;
   const host = $("cards"); host.replaceChildren();
   const list = inf[INF] || [];
@@ -806,7 +821,7 @@ pressGroup($("inflToggle"), "d", (d) => { INF = d; cards(); });
 /* ---------- table ---------- */
 const COLS = [["date", "Date", 0, ""], ["color", "Colour", 0, ""], ["opp", "Opponent", 0, ""], ["tc", "Clock", 0, "hide-lg"], ["opening", "Opening", 0, "hide-sm"],
   ["result", "Result", 0, ""], ["my_rating", "Rating", 1, ""], ["est", "Est.", 1, ""], ["est_b", "Blind est.", 1, "hide-lg"], ["opp_rating", "Opp. rating", 1, "hide-sm"],
-  ["opp_est", "Opp. est.", 1, "hide-sm"], ["n_moves", "Moves", 1, "hide-md"], ["my_wpl", "Win% lost", 1, "hide-sm"], ["url", "", 0, ""]];
+  ["opp_est", "Opp. est.", 1, "hide-lg"], ["n_moves", "Moves", 1, "hide-md"], ["my_wpl", "Win% lost", 1, "hide-sm"], ["url", "", 0, ""]];
 let sortKey = "date", sortDir = -1;
 const cellVal = (g, k) => k === "date" ? g.ts : k === "est" ? (g.est_a ?? g.est_b) : k === "opp_est" ? (g.opp_est_a ?? g.opp_est_b) : g[k];
 function table() {
@@ -983,7 +998,7 @@ function moveInfo() {
   const col = isMe ? V("--you") : V("--opp"), line = path(Rs.map((rr, j) => [x(rr), y(probs[j])]));
   s("path", { d: line + `L${x(2600)},${y(0)}L${x(600)},${y(0)}Z`, fill: col, opacity: 0.1 }, f.svg);
   s("path", { d: line, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, f.svg);
-  crosshair(f, x, Rs, (j) => ({ title: `Maia rating ${Rs[j]}` + (calOf(POOL) ? ` ≈ ${R(toPool(Rs[j], POOL))} ${pname(POOL)}` : ""), rows: [{ color: col, value: probs[j].toFixed(1) + "%", label: `chance of ${san}` }] }));
+  crosshair(f, x, Rs, (j) => ({ title: `Maia rating ${Rs[j]}` + (realCal(POOL) ? ` ≈ ${R(toPool(Rs[j], POOL))} ${pname(POOL)}` : ""), rows: [{ color: col, value: probs[j].toFixed(1) + "%", label: `chance of ${san}` }] }));
   const top = VD.top && VD.top[i];
   if (top) { h("h3", null, host, "What Maia expected here");
     const sc = h("div", { class: "scroll" }, host), t = h("table", { class: "toptbl" }, sc), tr0 = h("tr", null, h("thead", null, t));

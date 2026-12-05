@@ -78,57 +78,129 @@ def trust_note(r: dict, validation: dict | None) -> dict:
             parts.append(f"With your {n} games, expect it to be within about ±{expected:.0f} of your true playing "
                          f"strength two times out of three.")
         if near:
+            nb = f"(off by {near['mae_cal']:.0f}, against {near['mae_baseline']:.0f} for guessing)"
             if near["beats_baseline"]:
                 parts.append(f"Among the {near['n']} test players within 300 of your rating it was still clearly better "
-                             f"than guessing (off by {near['mae_cal']:.0f} vs {near['mae_baseline']:.0f}).")
-            else:
-                parts.append(f"Among the {near['n']} test players within 300 of your rating it was not clearly better "
-                             f"than guessing (off by {near['mae_cal']:.0f} vs {near['mae_baseline']:.0f}): it separates "
-                             f"beginners from experts far better than it separates players a few hundred points apart.")
+                             f"than guessing {nb}.")
+            elif near["mae_cal"] > near["mae_baseline"]:
+                parts.append(f"Among the {near['n']} test players within 300 of your rating it did no better than guessing "
+                             f"{nb}: it separates beginners from experts far better than it separates players a few "
+                             f"hundred points apart.")
                 level = "low" if level != "good" else "moderate"
+            else:
+                parts.append(f"Only {near['n']} test players are within 300 of your rating {nb}, too few to show that "
+                             f"it beats guessing at your level.")
+                level = "low" if level == "low" else "moderate"
+    vo, oe = r.get("vs_opp"), headline_est({"me": r["opp"]})
+    o_ci, o_act = oe.get("calibrated_ci80") or oe.get("ci80"), r.get("opp_actual_mean")
+    if vo and calibrated and o_ci and o_act is not None and not (o_ci[0] <= o_act <= o_ci[1]):
+        o_est = oe["calibrated"]
+        parts.append(f"Maia also puts your opponents in these games {abs(o_est - o_act):.0f} points "
+                     f"{'above' if o_est > o_act else 'below'} their real average ({o_est:.0f} vs {o_act:.0f}), so part of "
+                     f"your gap is shared by players at your level in these games. Measured against your opponents "
+                     f"instead, you play like about {vo['adjusted']:.0f} (80% range {vo['adjusted_ci80'][0]:.0f}–"
+                     f"{vo['adjusted_ci80'][1]:.0f}), against your {vo['my_rating']:.0f}.")
+        if level == "good":
+            level = "moderate"
     if n < 30:
         level = "low"
     return {"level": level, "text": " ".join(parts), "expected_error": round(expected) if expected else None,
             "range_width": round(width)}
 
 
-def headline(results: dict, calibrated: bool) -> dict:
-    """Title sentence (the finding) and a one-line deck."""
-    rows = []
-    for k, r in results.items():
-        e = headline_est(r)
-        est = e["calibrated"] if e.get("calibrated") is not None else e["estimate"]
-        ci = e.get("calibrated_ci80") or e["ci80"]
-        rows.append((k, est, r["actual"]["mean"], ci, e["n_moves"]))
-    if not rows:
-        return {"title": "Chess strength report", "deck": ""}
-    main = max(rows, key=lambda x: x[4])
-    k, est, act, ci, _ = main
-    if not calibrated:
-        title = f"First look: your {pool_label(k)} moves fit a ~{est:.0f} player on Maia's raw scale"
-    elif ci[0] <= act <= ci[1]:
-        title = f"Your {pool_label(k)} moves fit a {est:.0f} player — right in line with your {act:.0f} rating"
-    else:
-        word = "above" if est > act else "below"
-        title = f"Your {pool_label(k)} moves fit a {est:.0f} player — {abs(est - act):.0f} {word} your {act:.0f} rating"
-    tl = results[k].get("timeline")
-    trend_bit = None
+SPEEDS = ("bullet", "blitz", "rapid")
+LEVEL = {"match": "match your rating", "above": "look stronger than your rating", "below": "look weaker than your rating"}
+
+
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _clear_trend(r: dict):
+    """The straight-line trend when the drift model finds evidence of change and the trend's range is clear of 0."""
+    tl = r.get("timeline")
     if tl and tl.get("trend") and tl["track"]["evidence"] != "none":
         t = tl["trend"]
         if t["p10"] > 0 or t["p90"] < 0:
-            trend_bit = (f"your {pool_label(k)} play has {'improved' if t['change'] > 0 else 'slipped'} by about "
-                         f"{abs(t['change']):.0f} points over your last {t['games']} games")
-    above = [x for x in rows if x[3][0] > x[2]]
-    below = [x for x in rows if x[3][1] < x[2]]
-    inline = len(rows) - len(above) - len(below)
-    bits = [f"Across {len(rows)} platform/time-control pools, {inline} match your rating within the 80% range"]
-    if above:
-        bits.append("you play above your rating in " + ", ".join(pool_label(x[0]) for x in above))
-    if below:
-        bits.append("below it in " + ", ".join(pool_label(x[0]) for x in below))
-    if trend_bit:
-        bits.append(trend_bit)
-    return {"title": title, "deck": "; ".join(bits) + "."}
+            return t, tl["track"]["log10_bf"]
+    return None, 0.0
+
+
+def headline(results: dict, calibrated: bool) -> dict:
+    """Title (the main finding) and a deck with one sentence per time control. Written by type of game,
+    not by site: each site's pool is detail inside its time control. A pool matches your rating when
+    the gap is within the error expected for it (the method's systematic error plus your sampling noise)."""
+    if not results:
+        return {"title": "Chess strength report", "deck": ""}
+    newest = max(g["ts"] for r in results.values() for g in r["games"])
+    by_speed: dict[str, list] = {}
+    for k, r in results.items():
+        e = headline_est(r)
+        est = e["calibrated"] if e.get("calibrated") is not None else e["estimate"]
+        act, exp = r["actual"]["mean"], (r.get("trust") or {}).get("expected_error")
+        verdict = None if exp is None else "match" if abs(est - act) <= exp else "above" if est > act else "below"
+        t, bf = _clear_trend(r)
+        oe = headline_est({"me": r["opp"]})
+        o_ci, o_act = oe.get("calibrated_ci80") or oe.get("ci80"), r.get("opp_actual_mean")
+        opp_bias = 0 if not o_ci or o_act is None else 1 if o_ci[0] > o_act else -1 if o_ci[1] < o_act else 0
+        recent = sum(g["ts"] > newest - 60 * 864e5 for g in r["games"])
+        by_speed.setdefault(r["speed"], []).append(dict(
+            k=k, site=POOL_NAMES[r["platform"]], est=est, act=act, v=verdict, t=t, bf=bf, opp_bias=opp_bias,
+            moves=e["n_moves"], recent=recent))
+    speeds = [sp for sp in SPEEDS if sp in by_speed]
+
+    def trend_score(sp):
+        ts = [x for x in by_speed[sp] if x["t"]]
+        return (len(ts), sum(x["bf"] for x in ts))
+
+    lead = max(speeds, key=trend_score)
+    if trend_score(lead)[0] == 0:
+        lead = max(speeds, key=lambda sp: sum(x["moves"] for x in by_speed[sp]))
+    rows = by_speed[lead]
+    pool = max(rows, key=lambda x: (x["recent"], x["moves"]))["k"]
+
+    trending = [x for x in rows if x["t"]]
+    signs = {x["t"]["change"] > 0 for x in trending}
+    if not calibrated:
+        title = f"First look: how your {lead} moves compare with Maia's raw scale"
+    elif trending and len(signs) == 1:
+        ch = sorted(round(abs(x["t"]["change"]), -1) for x in trending)
+        amount = f"{ch[0]:.0f}" if ch[0] == ch[-1] else f"{ch[0]:.0f}–{ch[-1]:.0f}"
+        games = {x["t"]["games"] for x in trending}
+        span = f"your last {games.pop()} games" if len(games) == 1 else "your recent games"
+        where = " on both sites" if len(trending) == len(rows) == 2 else ""
+        title = f"Your {lead} play has {'climbed' if signs.pop() else 'slipped'} about {amount} rating points over {span}{where}"
+    else:
+        vs = {x["v"] for x in rows}
+        title = (f"Your {lead} moves {LEVEL[vs.pop()]}{'s' if len(rows) > 1 else ''}" if len(vs) == 1 and None not in vs
+                 else f"Your {lead} moves tell a mixed story across sites")
+
+    def sentence(sp):
+        xs = by_speed[sp]
+        nums = ", ".join(f"{x['site']} {x['est']:.0f} vs your {x['act']:.0f}" for x in xs)
+        vs = [x["v"] for x in xs]
+        if not calibrated or None in vs:
+            level = f"your moves fit {nums} (uncorrected)"
+        elif len(set(vs)) == 1:
+            level = f"your moves {LEVEL[vs[0]]}{'s on both sites' if len(xs) == 2 else ''} ({nums})"
+        else:
+            level = "your moves " + _join([f"{LEVEL[x['v']].replace('your rating', 'it') if n else LEVEL[x['v']]} on {x['site']} "
+                                          f"({x['est']:.0f} vs {x['act']:.0f})" for n, x in enumerate(xs)])
+        out = f"{sp.capitalize()}: {level}"
+        shared = [x for x in xs if x["v"] in ("above", "below") and x["opp_bias"] == (1 if x["v"] == "above" else -1)]
+        if calibrated and shared:
+            out += (f", though Maia rates your opponents {'high' if shared[0]['v'] == 'above' else 'low'} "
+                    f"{'there' if len(shared) == len(xs) else 'on ' + _join([x['site'] for x in shared])} too")
+        ts = [x for x in xs if x["t"]]
+        if ts:
+            games = {x["t"]["games"] for x in ts}
+            span = f"over your last {games.pop()} games" if len(games) == 1 else "over your recent games"
+            moves = _join([f"{x['t']['change']:+.0f} on {x['site']}" for x in ts])
+            out += f"; {span}: {moves}" if len(ts) > 1 else f"; {moves} {span}"
+        return out + "."
+
+    items = [sentence(sp) for sp in [lead] + [sp for sp in speeds if sp != lead]]
+    return {"title": title, "deck": " ".join(items), "deck_items": items, "pool": pool}
 
 
 def write_report(out: Path, meta: dict, results: dict, validation: dict | None, checks: dict | None):

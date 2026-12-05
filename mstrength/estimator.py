@@ -139,6 +139,30 @@ def result_for(g: dict, color: str) -> str:
     return "W" if (w == "white") == (color == "w") else "L"
 
 
+def vs_opponents(pairs, me: set, line: dict | None, n_boot: int = 2000, seed: int = 5) -> dict | None:
+    """You minus your opponents, from the same games. Each resample of whole games gives both
+    estimates, so anything that shifts both sides alike (the time control, the rating level,
+    Maia having no clock) cancels. Adding the difference to your opponents' real average rating
+    gives an estimate that leans on their known ratings instead of on the correction."""
+    P = [(m[0], t[0], g) for m, t, g in pairs if m[1] and t[1]]
+    if len(P) < 8:
+        return None
+    Mi, Th = np.array([p[0] for p in P]), np.array([p[1] for p in P])
+    ok = line and line.get("beta", 0) > 0.05
+    cv = (lambda v: (np.asarray(v) - line["alpha"]) / line["beta"]) if ok else (lambda v: np.asarray(v))
+    counts = np.random.default_rng(seed).multinomial(len(P), np.full(len(P), 1 / len(P)), size=n_boot)
+    d = cv(peaks(counts @ Mi)) - cv(peaks(counts @ Th))
+    d0 = float(cv(peak(Mi.sum(0))[0]) - cv(peak(Th.sum(0))[0]))
+    side = lambda g, mine: g["players"]["white" if (my_color(g, me) == "w") == mine else "black"]["rating"]  # noqa: E731
+    my_mean = float(np.mean([side(p[2], True) for p in P]))
+    opp_mean = float(np.mean([side(p[2], False) for p in P]))
+    lo, hi = float(np.percentile(d, 10)), float(np.percentile(d, 90))
+    return {"n_games": len(P), "diff": round(d0, 1), "diff_ci80": [round(lo, 1), round(hi, 1)],
+            "my_rating": round(my_mean, 1), "opp_rating": round(opp_mean, 1),
+            "adjusted": round(opp_mean + d0, 1), "adjusted_ci80": [round(opp_mean + lo, 1), round(opp_mean + hi, 1)],
+            "scale": "pool" if ok else "raw"}
+
+
 def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
             calibration: dict | None = None, current_rating: int | None = None, tau: float | None = None) -> dict:
     """tau: likelihood tempering for the time model, from validation players (else from your games)."""
@@ -182,7 +206,7 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
     res["calibrated"] = bool(cal_all.get("a_all"))
     hm = "a" if res["me"]["a_all"]["n_moves"] else "b"   # headline mode (b only if a is unavailable)
     rows, details = [], {}
-    rolling_src = []
+    rolling_src, pair_src = [], []
     for g in games:
         c = my_color(g, me)
         oc = "b" if c == "w" else "w"
@@ -190,6 +214,7 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
         mine = {m: game_curve(sc, c, m, False) for m in ("a", "b")}
         theirs = {m: game_curve(sc, oc, m, False) for m in ("a", "b")}
         rolling_src.append(mine[hm][0])
+        pair_src.append((mine[hm], theirs[hm], g))
         ev = evals.get(g["id"])
         wpl = win_prob_losses(ev["cp"]) if ev else None
         my_w = [wpl[i] for i in range(len(wpl)) if (i % 2 == 0) == (c == "w")] if wpl else []
@@ -221,6 +246,7 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
         details[g["id"]] = game_detail(g, sc, ev, wpl)
     res["games"] = rows
     res["details"] = details
+    res["vs_opp"] = vs_opponents(pair_src, me, cal_all.get(f"{hm}_all"))
 
     # ---- strength over time (see temporal.py) -------------------------------
     from . import temporal
