@@ -1,0 +1,27 @@
+{
+  "unique_move_indices": "pass",
+  "prob_sum_max_error": 2.384185791015625e-07,
+  "castling": {
+    "white_O-O": 0.534,
+    "black_O-O": 0.462
+  },
+  "promotion": {
+    "white_e8=Q": 0.9614,
+    "black_e1=Q": 0.9614,
+    "white_e8=N": 0.0018,
+    "fork_f8=N_at_800": 0.1046,
+    "fork_f8=N_at_2400": 0.3712,
+    "fork_f1=N_black_2400": 0.3712
+  },
+  "colour_symmetry_max_logp_diff": 0.0,
+  "real_games": {
+    "mean_logp_uci_history": -1.2759126553137932,
+    "top_match_proxy_uci": 0.42575315350270104,
+    "mean_logp_none_history": -1.322886715500279,
+    "top_match_proxy_none": 0.40329604846040074,
+    "n_moves": 476,
+    "mean_illegal_mass_unmasked": 0.948353871640538,
+    "bf16_mean_abs_logp_diff": 0.021886606527012558,
+    "bf16_mean_logp_bias": -0.0003661921457803276
+  }
+}

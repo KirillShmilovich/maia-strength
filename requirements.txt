@@ -1,0 +1,7 @@
+# Maia-3 inference code (pulls torch, numpy, python-chess, huggingface-hub)
+maia3 @ git+https://github.com/CSSLab/maia3.git
+torch
+numpy
+python-chess
+requests
+huggingface-hub

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   a newspaper graphics desk on a chess story: the finding as the title, numbers first, calm prose.
+IDEA    a rating ladder - every platform and time control is a rung on one rating ruler.
+PICTURE the ladder: estimate, 80% range and your real rating on each rung; click a rung to drill in.
+COLOUR  white ground, ink text; blue = you, orange = blind mode, slate = opponents; classic wood board.
+TYPE    Libre Franklin 800 titles, Libre Franklin text. LAYOUT 1240px column, cards in a 12-col grid.
+*/
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --panel: #f6f6f4; --panel-2: #ececE8;
+  --ink: #15171a; --ink-2: #5f6670; --ink-3: #8b9199; --grid: #e7e7e4; --axis: #c8c8c4;
+  --border: rgba(21,23,26,0.10);
+  --you: #2563eb; --you-wash: rgba(37,99,235,0.13); --you-soft: #e3ebfd;
+  --blind: #e8590c; --blind-wash: rgba(232,89,12,0.12); --opp: #7b8794;
+  --good: #1a9e3f; --neutral: #9a9a9a; --crit: #d63838; --warn: #f2a600;
+  --sq-l: #f0d9b5; --sq-d: #b58863; --sq-hl: rgba(255, 214, 10, 0.5); --arrow: rgba(37,99,235,0.85);
+  --font: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); overflow-x: clip; }
+a { color: var(--you); }
+button, select, input { font: inherit; color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+header.top { padding: 36px 0 8px; }
+.kicker { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; max-width: 26ch; }
+.deck { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 70ch; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
+h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+.sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 12px; max-width: 75ch; }
+.note { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
+section.band { padding: 34px 0 8px; border-top: 1px solid var(--grid); margin-top: 28px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .c8 { grid-column: span 8; } .c4 { grid-column: span 4; }
+@media (max-width: 920px) { .c7, .c5, .c8, .c4 { grid-column: span 12; } }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.ladder-card { margin-top: 22px; padding: 16px 18px 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+.legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.k-line { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.k-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.k-band { width: 22px; height: 10px; border-radius: 5px; display: inline-block; background: var(--you-wash); }
+.k-dia { width: 9px; height: 9px; transform: rotate(45deg); background: var(--ink); display: inline-block; margin: 0 2px; }
+.k-ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink-2); display: inline-block; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text, svg.board text { font-family: var(--font); }
+.chart text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .t-ink { fill: var(--ink); font-weight: 700; }
+.chart .t-title { fill: var(--ink-2); font-size: 12.5px; }
+.chart .t-big { fill: var(--ink); font-size: 15px; font-weight: 800; }
+.chart .t-huge { fill: var(--ink); font-size: 20px; font-weight: 800; }
+.rowhit { cursor: pointer; }
+.rowhit:focus { outline: none; }
+.rowhit:hover rect.bgrow { fill: var(--panel); }
+.rowhit:focus-visible rect.bgrow { stroke: var(--you); stroke-width: 2; }
+[tabindex]:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+/* pool selector */
+.poolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 26px 0 6px; position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); padding: 8px 0; box-shadow: 0 1px 0 var(--grid); }
+.seg { display: inline-flex; align-items: center; gap: 2px; background: var(--panel); border-radius: 12px; padding: 4px; }
+.seg .lab { font-size: 13px; font-weight: 700; padding: 0 8px 0 8px; color: var(--ink-2); }
+.seg button { border: 0; background: transparent; border-radius: 9px; padding: 6px 12px; min-height: 38px; cursor: pointer; text-transform: capitalize; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+.seg button:hover { background: var(--panel-2); color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--border); }
+.seg button:focus-visible, .toggle button:focus-visible { outline: 2px solid var(--you); outline-offset: 1px; }
+/* stat strip */
+.stats { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 14px; margin-top: 12px; }
+@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } .stats .hero { grid-column: span 2; } .stats .opt { display: none; } }
+.stat { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
+.stat .k { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.stat .v { font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.stat.hero { background: var(--you-soft); }
+.stat.hero .v { font-size: clamp(40px, 6vw, 56px); color: var(--you); }
+.stat .r { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.trust { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: start; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); }
+.badge { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; font-weight: 700; padding: 4px 10px 4px 7px; border-radius: 999px; background: var(--panel); white-space: nowrap; }
+.trust p { margin: 0; font-size: 14.5px; }
+@media (max-width: 600px) { .trust { grid-template-columns: 1fr; } }
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--grid); border-radius: 10px; padding: 10px 12px; }
+.tile .k { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.tile .v { font-size: 24px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.tile .r { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.callout { background: var(--panel); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+.toggle { display: inline-flex; gap: 2px; background: var(--panel); border-radius: 9px; padding: 3px; margin: 0 0 10px; flex-wrap: wrap; }
+.toggle button { border: 0; background: transparent; border-radius: 7px; padding: 5px 10px; font-size: 13px; cursor: pointer; color: var(--ink-2); font-weight: 600; min-height: 32px; }
+.toggle button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+/* tooltip */
+.tip { position: fixed; z-index: 60; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 11px; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.12); max-width: 320px; display: none; }
+.tip .t { color: var(--ink-2); margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tip .row b { font-variant-numeric: tabular-nums; }
+.tip .row .n { color: var(--ink-2); }
+/* move cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.mcard { border: 1px solid var(--grid); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 108px 1fr; gap: 12px; cursor: pointer; background: var(--bg); text-align: left; align-items: start; }
+.mcard:hover, .mcard:focus-visible { border-color: var(--you); outline: none; box-shadow: 0 2px 12px rgba(37,99,235,.10); }
+.mcard svg { width: 108px; height: 108px; border-radius: 6px; display: block; }
+.mcard .san { font-weight: 800; font-size: 17px; }
+.mcard .meta { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.meter { display: grid; grid-template-columns: 40px 1fr 40px; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.meter .trk { height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; display: block; }
+.meter .fil { height: 100%; border-radius: 4px; display: block; }
+/* table */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; align-items: center; }
+.filters select, .filters input { font-size: 16px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); min-height: 42px; }
+.filters input { flex: 1 1 220px; max-width: 340px; }
+.scroll { overflow-x: auto; border: 1px solid var(--grid); border-radius: 12px; }
+.scroll.tall { max-height: 620px; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { background: var(--panel); font-weight: 600; color: var(--ink-2); font-size: 12.5px; position: sticky; top: 0; z-index: 1; }
+#gtable th { cursor: pointer; user-select: none; }
+th[aria-sort="ascending"]::after { content: " ▲"; font-size: 9px; }
+th[aria-sort="descending"]::after { content: " ▼"; font-size: 9px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+#gtable tbody tr { cursor: pointer; }
+#gtable tbody tr:hover, #gtable tbody tr:focus-visible { background: #f3f6fe; outline: none; }
+td.op { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+th[title] { text-decoration: underline dotted; text-underline-offset: 3px; }
+@media (max-width: 1440px) { .hide-lg { display: none; } }
+@media (max-width: 1180px) { .hide-md { display: none; } }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.cdot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--axis); vertical-align: -1px; margin-right: 6px; }
+.pill { font-size: 11.5px; color: var(--ink-2); background: var(--panel); border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.bar-cell { display: inline-block; width: 46px; height: 6px; border-radius: 3px; background: var(--panel-2); margin-left: 6px; vertical-align: 1px; position: relative; overflow: hidden; }
+.bar-cell i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+@media (max-width: 700px) { .hide-sm { display: none; } }
+/* modal viewer */
+.modal { position: fixed; inset: 0; background: rgba(15,17,20,.45); display: none; z-index: 50; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 28px 14px; }
+.modal.open { display: flex; }
+.dialog { background: var(--bg); border-radius: 16px; width: min(1120px, 100%); padding: 18px 20px 22px; }
+.dlg-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.dlg-head h2 { font-size: 20px; }
+.xbtn { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; font-size: 18px; flex: none; }
+.viewer { display: grid; grid-template-columns: minmax(260px, 440px) minmax(0, 1fr); gap: 24px; margin-top: 12px; }
+@media (max-width: 840px) { .viewer { grid-template-columns: 1fr; } .modal { padding: 0; } .dialog { border-radius: 0; min-height: 100%; } }
+svg.board { width: 100%; aspect-ratio: 1; display: block; border-radius: 8px; overflow: hidden; }
+.player { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 2px; color: var(--ink-2); }
+.player b { color: var(--ink); }
+.player .clk { font-variant-numeric: tabular-nums; background: var(--panel); border-radius: 6px; padding: 0 7px; }
+.ctrls { display: flex; gap: 8px; margin-top: 10px; justify-content: center; }
+.ctrls button { min-width: 52px; min-height: 44px; border: 1px solid var(--border); background: var(--panel); border-radius: 10px; cursor: pointer; font-size: 16px; }
+.ctrls button:hover { background: var(--panel-2); }
+.moves { max-height: 190px; overflow-y: auto; font-size: 14px; border: 1px solid var(--grid); border-radius: 10px; padding: 8px; line-height: 2; }
+.moves .mv { padding: 2px 5px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+.moves .mv:hover { background: var(--panel); }
+.moves .mv.cur { background: var(--you); color: #fff; }
+.moves .mv.skip { color: var(--ink-3); }
+.moves .no { color: var(--ink-3); margin-left: 6px; }
+.kv { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); font-size: 14px; }
+.kv b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.toptbl { font-size: 13px; }
+.toptbl td, .toptbl th { padding: 5px 8px; }
+.played { font-weight: 800; color: var(--you); }
+ul.checks { padding-left: 18px; margin: 6px 0; font-size: 14px; color: var(--ink-2); }
+ul.checks li { margin: 4px 0; }
+.ok { color: var(--good); font-weight: 700; }
+.bad { color: var(--crit); font-weight: 700; }
+details.method { border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
+@media (prefers-reduced-motion: no-preference) { .fade { animation: fade .35s ease both; } @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+    <p class="deck" id="deck"></p>
+  </header>
+
+  <div class="card ladder-card">
+    <div class="legend" id="ladderLegend"></div>
+    <div class="chart" id="ladder"></div>
+    <p class="note" id="ladderNote"></p>
+  </div>
+
+  <div class="poolbar" id="poolbar" aria-label="Choose platform and time control"></div>
+
+  <div id="statsBox">
+    <div class="stats" id="stats"></div>
+    <div class="trust" id="trust"></div>
+  </div>
+
+  <section class="band">
+    <h2>Which rating best explains your moves?</h2>
+    <p class="sub">For every move, Maia-3 gives the probability that a player of a given rating would choose it. The curve is the average over all your scored moves; the higher it sits at a rating, the more your moves look like that rating's moves. Its peak is the raw estimate.</p>
+    <div class="grid">
+      <div class="c8">
+        <div class="legend" id="lkLegend"></div>
+        <div class="chart" id="lkChart"></div>
+        <h3>How sure is the peak?</h3>
+        <p class="note" style="margin:0 0 6px">Where the peak lands when your games are resampled 2,000 times (whole games, with replacement).</p>
+        <div class="chart" id="bootChart"></div>
+        <p class="note" id="bootNote"></p>
+      </div>
+      <div class="c4">
+        <h3 style="margin-top:0">Under different assumptions</h3>
+        <div class="tiles" id="tiles"></div>
+        <div class="callout" id="oppCheck"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Game by game</h2>
+    <p class="sub">A single game gives 20–40 scored moves, so single-game estimates swing by hundreds of points. Read the rolling line and the overall cloud, not any one dot. Click a dot to open that game.</p>
+    <div class="grid">
+      <div class="c7"><h3 style="margin-top:0">Estimate over time</h3><div class="legend" id="timeLegend"></div><div class="chart" id="timeChart"></div></div>
+      <div class="c5"><h3 style="margin-top:0">You vs your opponent, each game</h3><div class="legend" id="vsLegend"></div><div class="chart" id="vsChart"></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Where your games slip</h2>
+    <p class="sub">Win probability lost per move (Lichess's win% formula on engine evaluations), you vs your opponents in the same games. Faded rows have fewer than 30 of your moves.</p>
+    <div class="toggle" id="wpToggle" role="group" aria-label="Metric">
+      <button aria-pressed="true" data-m="mean">Average win % lost</button><button aria-pressed="false" data-m="blunder_rate">Moves losing ≥ 20 points</button>
+    </div>
+    <div class="legend" id="wpLegend"></div>
+    <div class="grid">
+      <div class="c5"><h3 style="margin-top:4px">By game phase</h3><div class="chart" id="wpPhase"></div></div>
+      <div class="c7"><h3 style="margin-top:4px">By time left on the mover's clock</h3><div class="chart" id="wpClock"></div></div>
+    </div>
+    <p class="note" id="wpNote"></p>
+  </section>
+
+  <section class="band">
+    <h2>Moves that moved the needle</h2>
+    <p class="sub" id="inflSub"></p>
+    <div class="toggle" id="inflToggle" role="group" aria-label="Direction">
+      <button aria-pressed="true" data-d="up">Pushed it up</button><button aria-pressed="false" data-d="down">Pushed it down</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="band">
+    <h2>Game explorer</h2>
+    <p class="sub">Every game in this pool. Click a row to replay it with Maia's view of each move. "Est." columns are single-game estimates and are noisy.</p>
+    <div class="filters">
+      <select id="fColor" aria-label="Colour"><option value="">Both colours</option><option value="w">White</option><option value="b">Black</option></select>
+      <select id="fResult" aria-label="Result"><option value="">All results</option><option value="W">Wins</option><option value="D">Draws</option><option value="L">Losses</option></select>
+      <input id="fText" type="search" placeholder="Search opening or opponent" aria-label="Search opening or opponent">
+      <span class="note" id="fCount" style="margin:0"></span>
+    </div>
+    <div class="scroll tall"><table id="gtable"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="band">
+    <h2>Does this actually work?</h2>
+    <div id="valid"></div>
+  </section>
+
+  <section class="band">
+    <details class="method">
+      <summary>Method, rating scales and correctness checks</summary>
+      <div id="method"></div>
+    </details>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="dialog">
+    <div class="dlg-head">
+      <div><h2 id="dlgTitle"></h2><p class="sub" id="dlgSub" style="margin:0"></p></div>
+      <button class="xbtn" id="dlgClose" aria-label="Close">✕</button>
+    </div>
+    <div class="viewer">
+      <div>
+        <div class="player" id="pTop"></div>
+        <svg class="board" id="board" viewBox="0 0 8 8" role="img" aria-label="Chess board"></svg>
+        <div class="player" id="pBot"></div>
+        <div class="ctrls">
+          <button id="bFirst" aria-label="First move">⏮</button><button id="bPrev" aria-label="Previous move">◀</button>
+          <button id="bNext" aria-label="Next move">▶</button><button id="bLast" aria-label="Last move">⏭</button>
+          <button id="bFlip" aria-label="Flip board">⇅</button>
+        </div>
+        <h3>Moves</h3>
+        <div class="moves" id="moveList"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">White's winning chances</h3>
+        <div class="chart" id="evalChart"></div>
+        <div id="moveInfo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+{
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const ORDER = ["lichess_bullet", "lichess_blitz", "lichess_rapid", "chesscom_bullet", "chesscom_blitz", "chesscom_rapid"].filter(k => k in D.results);
+const PNAME = { lichess: "Lichess", chesscom: "Chess.com" };
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const V = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const R = (x) => (x == null || isNaN(x)) ? "–" : String(Math.round(x));
+const sgn = (x) => (x == null || isNaN(x)) ? "–" : (Math.round(x) > 0 ? "+" : Math.round(x) < 0 ? "−" : "±") + Math.abs(Math.round(x));
+function h(tag, attrs, parent, text) { const e = document.createElement(tag); if (attrs) for (const k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function s(tag, attrs, parent) { const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function st(parent, x, y, str, attrs) { const t = s("text", Object.assign({ x, y }, attrs || {}), parent); t.textContent = str; return t; }
+function scale(d0, d1, r0, r1) { return (v) => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0); }
+function ticks(min, max, n) { const span = max - min || 1, mag = Math.pow(10, Math.floor(Math.log10(span / n))); const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(q => span / q <= n) || mag * 10; const out = []; for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(8)); return out; }
+function path(pts) { return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(""); }
+function interp(xs, ys, x) { if (x <= xs[0]) return ys[0]; if (x >= xs[xs.length - 1]) return ys[ys.length - 1]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) { const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + t * (ys[i] - ys[i - 1]); } }
+const plat = (k) => k.split("_")[0], speed = (k) => k.split("_")[1];
+const pname = (k) => `${PNAME[plat(k)]} ${speed(k)}`;
+const E = (side) => (side.a_all.n_moves ? side.a_all : side.b_all);
+const est = (e) => e.calibrated != null ? e.calibrated : e.estimate;
+const rng80 = (e) => e.calibrated_ci80 || e.ci80 || [null, null];
+const rng95 = (e) => e.calibrated_ci95 || e.ci95 || [null, null];
+let POOL = ORDER.reduce((b, k) => (E(D.results[k].me).n_moves > E(D.results[b].me).n_moves ? k : b), ORDER[0]);
+const cur = () => D.results[POOL];
+const calOf = (k, variant) => (D.results[k].me[variant || "a_all"] || {}).calibration;
+function toPool(raw, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); return c ? (raw - c.alpha) / c.beta : raw; }
+function toRaw(r, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); if (c) return c.alpha + c.beta * r; const cv = (D.meta.conversion || {})[speed(k)]; return (plat(k) === "chesscom" && cv) ? cv.intercept + cv.slope * r : r; }
+const RC = { W: ["Win", "--good"], D: ["Draw", "--neutral"], L: ["Loss", "--crit"] };
+
+/* ---------- tooltip + small helpers ---------- */
+const tip = $("tip");
+function showTip(evt, title, rows) {
+  tip.replaceChildren(); if (title) h("div", { class: "t" }, tip, title);
+  for (const r of rows) { const row = h("div", { class: "row" }, tip);
+    if (r.color) { const k = h("span", { class: r.dot ? "k-dot" : "k-line" }, row); k.style.background = r.color; }
+    h("b", null, row, r.value); if (r.label) h("span", { class: "n" }, row, r.label); }
+  tip.style.display = "block";
+  const pad = 14, w = tip.offsetWidth, hh = tip.offsetHeight; let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + w > innerWidth - 8) x = evt.clientX - w - pad; if (y + hh > innerHeight - 8) y = evt.clientY - hh - pad;
+  tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function legend(host, items) { host.replaceChildren(); for (const it of items) { const sp = h("span", null, host); const k = h("span", { class: it.kind || "k-line" }, sp); if (it.color) k.style.background = it.color; if (it.opacity) k.style.opacity = it.opacity; h("span", null, sp, it.label); } }
+function frame(host, height, m) { host.replaceChildren(); const W = Math.max(280, Math.round(host.clientWidth || 600)); const svg = s("svg", { viewBox: `0 0 ${W} ${height}`, height, role: "img" }, host); return { svg, W, H: height, m, iw: W - m.l - m.r, ih: height - m.t - m.b }; }
+function axes(f, x, y, xt, yt, xfmt, yfmt, xtitle, ytitle) {
+  const g = s("g", null, f.svg);
+  for (const v of yt) { const yy = y(v); s("line", { x1: f.m.l, x2: f.m.l + f.iw, y1: yy, y2: yy, stroke: V("--grid") }, g); st(g, f.m.l - 7, yy + 4, yfmt(v), { "text-anchor": "end" }); }
+  s("line", { x1: f.m.l, x2: f.m.l + f.iw, y1: f.m.t + f.ih, y2: f.m.t + f.ih, stroke: V("--axis") }, g);
+  for (const v of xt) { const l = xfmt(v); if (l !== "") st(g, x(v), f.m.t + f.ih + 17, l, { "text-anchor": "middle" }); }
+  if (xtitle) st(g, f.m.l + f.iw / 2, f.H - 4, xtitle, { "text-anchor": "middle", class: "t-title" });
+  if (ytitle) st(g, 12, f.m.t + f.ih / 2, ytitle, { "text-anchor": "middle", class: "t-title", transform: `rotate(-90 12 ${f.m.t + f.ih / 2})` });
+}
+function crosshair(f, x, xs, rowsAt, onClick) {
+  const line = s("line", { y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--axis"), visibility: "hidden", "pointer-events": "none" }, f.svg);
+  const ov = s("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent", tabindex: 0, style: onClick ? "cursor:pointer" : "" }, f.svg);
+  let idx = 0; const near = (px) => { let b = 0, bd = 1e9; xs.forEach((v, i) => { const d = Math.abs(x(v) - px); if (d < bd) { bd = d; b = i; } }); return b; };
+  const pxOf = (evt) => { const bb = f.svg.getBoundingClientRect(); return (evt.clientX - bb.left) * (f.W / bb.width); };
+  const show = (evt, i) => { idx = i; line.setAttribute("x1", x(xs[i])); line.setAttribute("x2", x(xs[i])); line.setAttribute("visibility", "visible"); const r = rowsAt(i); showTip(evt, r.title, r.rows); };
+  const off = () => { line.setAttribute("visibility", "hidden"); hideTip(); };
+  ov.addEventListener("pointermove", (evt) => show(evt, near(pxOf(evt))));
+  ov.addEventListener("pointerleave", off); ov.addEventListener("blur", off);
+  ov.addEventListener("keydown", (evt) => { if (evt.key === "ArrowRight" || evt.key === "ArrowLeft") { idx = Math.max(0, Math.min(xs.length - 1, idx + (evt.key === "ArrowRight" ? 1 : -1))); const bb = f.svg.getBoundingClientRect(); show({ clientX: bb.left + x(xs[idx]) * bb.width / f.W, clientY: bb.top + 30 }, idx); evt.preventDefault(); evt.stopPropagation(); } if (evt.key === "Enter" && onClick) onClick(idx); });
+  if (onClick) ov.addEventListener("click", (evt) => onClick(near(pxOf(evt))));
+  return ov;
+}
+function hit(el, tipFn, onClick) {
+  el.setAttribute("tabindex", 0); if (onClick) el.style.cursor = "pointer";
+  el.addEventListener("pointermove", tipFn); el.addEventListener("pointerleave", hideTip);
+  el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); tipFn({ clientX: b.right, clientY: b.bottom }); }); el.addEventListener("blur", hideTip);
+  if (onClick) { el.addEventListener("click", () => { hideTip(); onClick(); }); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); onClick(); } }); }
+}
+function pressGroup(host, attr, onPick) { host.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; [...host.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); onPick(b.dataset[attr]); }); }
+
+/* ---------- header ---------- */
+function renderHeader() {
+  const m = D.meta;
+  $("kicker").textContent = `Maia-3 strength report · ${m.usernames.join(" · ")} · ${m.generated}`;
+  $("title").textContent = m.headline.title; $("deck").textContent = m.headline.deck;
+  $("foot").textContent = `Generated by estimate.py · ${m.model} (${m.precision}) · Maia-3 trained on ${m.training_window} · ${m.calibrated ? "corrected with validate.py" : "uncalibrated"}`;
+}
+
+/* ---------- the rating ladder ---------- */
+function ladder() {
+  legend($("ladderLegend"), [{ label: "Estimated rating", kind: "k-dot", color: V("--you") }, { label: "80% range", kind: "k-band" },
+    { label: "Your average rating in these games", kind: "k-dia" }, { label: "Rating now", kind: "k-ring" }]);
+  const host = $("ladder"), narrow = (host.clientWidth || 800) < 640;
+  const groups = ["lichess", "chesscom"].map(p => ({ p, pools: ORDER.filter(k => plat(k) === p) })).filter(g => g.pools.length);
+  const rowH = narrow ? 62 : 52, headH = 32;
+  const H = groups.reduce((a, g) => a + headH + g.pools.length * rowH, 0) + 28;
+  const m = narrow ? { l: 12, r: 12, t: 0, b: 26 } : { l: 160, r: 150, t: 0, b: 26 };
+  const f = frame(host, H, m);
+  let lo = 1e9, hi = -1e9;
+  for (const k of ORDER) { const r = D.results[k], e = E(r.me), [a, b] = rng80(e); [a, b, r.actual.mean, r.actual.current, est(e)].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); }
+  lo = Math.floor((lo - 80) / 100) * 100; hi = Math.ceil((hi + 80) / 100) * 100;
+  if (hi - lo < 600) { const c = (hi + lo) / 2; lo = Math.floor((c - 300) / 100) * 100; hi = lo + 600; }
+  const x = scale(lo, hi, f.m.l, f.m.l + f.iw);
+  for (const v of ticks(lo, hi, Math.max(3, Math.floor(f.iw / 80)))) { s("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 24, stroke: V("--grid") }, f.svg); st(f.svg, x(v), H - 6, String(v), { "text-anchor": "middle" }); }
+  let y0 = 0;
+  for (const g of groups) {
+    st(f.svg, narrow ? 12 : 10, y0 + 22, PNAME[g.p], { class: "t-big" });
+    y0 += headH;
+    for (const k of g.pools) {
+      const r = D.results[k], e = E(r.me), [a, b] = rng80(e), v = est(e), act = r.actual.mean, selected = k === POOL;
+      const gRow = s("g", { class: "rowhit", role: "button", "aria-label": `${pname(k)}: estimate ${R(v)}, rated ${R(act)}. Show details.` }, f.svg);
+      s("rect", { class: "bgrow", x: 0, y: y0 + 2, width: f.W, height: rowH - 4, rx: 10, fill: selected ? V("--you-soft") : "transparent" }, gRow);
+      const cy = narrow ? y0 + rowH - 18 : y0 + rowH / 2;
+      if (narrow) st(gRow, 12, y0 + 20, `${speed(k).replace(/^./, c => c.toUpperCase())} · ${e.n_games} games`, { class: "t-ink" });
+      else { st(gRow, 10, cy - 2, speed(k).replace(/^./, c => c.toUpperCase()), { class: "t-ink", "font-size": 14 }); st(gRow, 10, cy + 14, `${e.n_games} games · ${e.n_moves} moves`, { "font-size": 11.5 }); }
+      if (a != null) s("rect", { x: x(a), y: cy - 8, width: Math.max(4, x(b) - x(a)), height: 16, rx: 8, fill: V("--you-wash") }, gRow);
+      if (act != null && v != null) s("line", { x1: x(act), x2: x(v), y1: cy, y2: cy, stroke: V("--ink-3"), "stroke-width": 1.5 }, gRow);
+      if (r.actual.current) s("circle", { cx: x(r.actual.current), cy, r: 4.5, fill: V("--bg"), stroke: V("--ink-2"), "stroke-width": 2 }, gRow);
+      if (act != null) s("rect", { x: x(act) - 5, y: cy - 5, width: 10, height: 10, fill: V("--ink"), transform: `rotate(45 ${x(act)} ${cy})` }, gRow);
+      s("circle", { cx: x(v), cy, r: 8, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2.5 }, gRow);
+      const d = v - act, uncal = e.calibrated == null ? " raw" : "";
+      if (narrow) st(gRow, f.W - 12, y0 + 20, `${R(v)}${uncal} vs ${R(act)} (${sgn(d)})`, { "text-anchor": "end", class: "t-ink" });
+      else { st(gRow, f.W - 10, cy - 1, `${R(v)}`, { "text-anchor": "end", class: "t-huge" }); st(gRow, f.W - 10, cy + 15, `rated ${R(act)} · ${sgn(d)}${uncal}`, { "text-anchor": "end", "font-size": 11.5 }); }
+      hit(gRow, (evt) => showTip(evt, pname(k), [
+        { color: V("--you"), dot: true, value: R(v), label: `estimate${uncal}` },
+        { value: `${R(a)}–${R(b)}`, label: "80% range (your games resampled)" }, { value: R(act), label: "your average rating in these games" },
+        r.actual.current ? { value: String(r.actual.current), label: "rating now" } : null,
+        r.trust.expected_error ? { value: "±" + r.trust.expected_error, label: "expected error, from validation" } : null,
+        { value: "", label: "click to explore below" }].filter(Boolean)), () => selectPool(k, true));
+      y0 += rowH;
+    }
+  }
+  $("ladderNote").textContent = "Each row is on that site's own rating scale: a Chess.com 1500 and a Lichess 1500 are not the same strength, and bullet, blitz and rapid pools differ too. Click a row to explore it below.";
+}
+
+/* ---------- pool bar + headline stats ---------- */
+function poolbar() {
+  const host = $("poolbar"); host.replaceChildren();
+  for (const p of ["lichess", "chesscom"]) {
+    const ks = ORDER.filter(k => plat(k) === p); if (!ks.length) continue;
+    const seg = h("div", { class: "seg", role: "group", "aria-label": PNAME[p] }, host); h("span", { class: "lab" }, seg, PNAME[p]);
+    for (const k of ks) { const b = h("button", { "aria-pressed": String(k === POOL) }, seg, speed(k)); b.onclick = () => selectPool(k, false); }
+  }
+}
+function selectPool(k, scroll) { POOL = k; renderPool(); if (scroll) $("poolbar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function badge(level) {
+  const map = { low: ["Low trust", "--crit", "!"], moderate: ["Moderate trust", "--warn", "~"], good: ["Good trust", "--good", "✓"] };
+  const [txt, col, sym] = map[level] || map.low; const b = h("span", { class: "badge" });
+  const sv = s("svg", { width: 16, height: 16, viewBox: "0 0 16 16" }, b); s("circle", { cx: 8, cy: 8, r: 7, fill: V(col) }, sv);
+  st(sv, 8, 12, sym, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: level === "moderate" ? "#15171a" : "#fff" }); h("span", null, b, txt); return b;
+}
+function renderStats() {
+  const r = cur(), e = E(r.me), host = $("stats"); host.replaceChildren();
+  const [a, b] = rng80(e);
+  const tile = (cls, k, v, sub) => { const t = h("div", { class: "stat " + cls }, host); h("div", { class: "k" }, t, k); h("div", { class: "v" }, t, v); h("div", { class: "r" }, t, sub); };
+  tile("hero", `${pname(POOL)}: estimated rating${e.calibrated == null ? " (raw, uncorrected)" : ""}`, R(est(e)), `80% range ${R(a)}–${R(b)} · ${e.n_games} games, ${e.n_moves} moves`);
+  tile("", "Your average rating in these games", R(r.actual.mean), `${r.actual.min}–${r.actual.max}` + (r.actual.current ? ` · now ${r.actual.current}` : ""));
+  const bl = r.me.b_all; tile("", "Blind estimate (no ratings used)", R(est(bl)), `80% range ${R(rng80(bl)[0])}–${R(rng80(bl)[1])}`);
+  const nt = r.me[e === r.me.a_all ? "a_no_tt" : "b_no_tt"]; tile("opt", "Without moves made with < 30 s left", R(est(nt)), `${nt.n_moves} moves · 80% ${R(rng80(nt)[0])}–${R(rng80(nt)[1])}`);
+  const tr = $("trust"); tr.replaceChildren(); tr.appendChild(badge(r.trust.level)); h("p", null, tr, r.trust.text);
+}
+
+/* ---------- likelihood curve ---------- */
+function lkChart() {
+  const r = cur(), Rs = r.ratings, A = r.me.a_all, B = r.me.b_all, hasA = A.n_moves > 0;
+  const ga = hasA ? A.curve_mean.map(v => Math.exp(v) * 100) : [], gb = B.curve_mean.map(v => Math.exp(v) * 100);
+  const cal = calOf(POOL, hasA ? "a_all" : "b_all");
+  legend($("lkLegend"), [hasA ? { label: "Told your opponent's real rating (mode a)", color: V("--you") } : null, { label: "Blind: no ratings used (mode b)", color: V("--blind") },
+    { label: `Your average rating, ${R(r.actual.mean)}`, color: V("--ink") }].filter(Boolean));
+  const f = frame($("lkChart"), 310, { l: 58, r: 16, t: 28, b: cal ? 64 : 44 });
+  const all = ga.concat(gb), ymin = Math.min(...all), ymax = Math.max(...all), pad = (ymax - ymin) * 0.12 || 1;
+  const x = scale(600, 2600, f.m.l, f.m.l + f.iw), y = scale(ymin - pad, ymax + pad, f.m.t + f.ih, f.m.t);
+  const xt = (f.iw < 420 ? [600, 1100, 1600, 2100, 2600] : [600, 1000, 1400, 1800, 2200, 2600]);
+  axes(f, x, y, xt, ticks(ymin - pad, ymax + pad, 4), String, v => (+v.toFixed(2)) + "%", null, "Avg. chance of your move");
+  if (cal) {
+    st(f.svg, f.m.l - 7, f.m.t + f.ih + 17, "Maia", { "text-anchor": "end", "font-size": 11 });
+    st(f.svg, f.m.l - 7, f.m.t + f.ih + 36, "you", { "text-anchor": "end", "font-size": 11, class: "t-ink" });
+    for (const v of xt) st(f.svg, x(v), f.m.t + f.ih + 36, R(toPool(v, POOL)), { "text-anchor": "middle", class: "t-ink", "font-size": 11.5 });
+    st(f.svg, f.m.l + f.iw / 2, f.H - 4, `Rating: Maia's scale (top row) and your ${pname(POOL)} equivalent (bottom row)`, { "text-anchor": "middle", class: "t-title" });
+  } else st(f.svg, f.m.l + f.iw / 2, f.H - 4, "Rating (Maia's scale, uncorrected)", { "text-anchor": "middle", class: "t-title" });
+  const ref = hasA ? A : B, [lo, hi] = ref.ci80 || [];
+  if (lo != null) s("rect", { x: x(lo), y: f.m.t, width: Math.max(2, x(hi) - x(lo)), height: f.ih, fill: hasA ? V("--you-wash") : V("--blind-wash") }, f.svg);
+  const actRaw = toRaw(r.actual.mean, POOL);
+  if (actRaw >= 600 && actRaw <= 2600) {
+    s("line", { x1: x(actRaw), x2: x(actRaw), y1: f.m.t - 6, y2: f.m.t + f.ih, stroke: V("--ink"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, f.svg);
+    const left = actRaw < ref.estimate; st(f.svg, x(actRaw) + (left ? -6 : 6), f.m.t + f.ih - 8, `you're rated ${R(r.actual.mean)}`, { "text-anchor": left ? "end" : "start", class: "t-ink" });
+  }
+  const series = [[gb, V("--blind"), B]].concat(hasA ? [[ga, V("--you"), A]] : []);
+  for (const [vals, col, Ee] of series) {
+    const line = path(Rs.map((rr, i) => [x(rr), y(vals[i])]));
+    if (Ee === ref) s("path", { d: line + `L${x(2600)},${f.m.t + f.ih}L${x(600)},${f.m.t + f.ih}Z`, fill: col, opacity: 0.07 }, f.svg);
+    s("path", { d: line, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, f.svg);
+  }
+  for (const [, col, Ee] of series) { const ye = Math.exp(interp(Rs, Ee.curve_mean, Ee.estimate)) * 100; s("circle", { cx: x(Ee.estimate), cy: y(ye), r: 5.5, fill: col, stroke: V("--bg"), "stroke-width": 2 }, f.svg); }
+  const ye = Math.exp(interp(Rs, ref.curve_mean, ref.estimate)) * 100;
+  const lab = `peak ${R(ref.estimate)}` + (cal ? ` = ${R(est(ref))} on your scale` : "");
+  const lx = Math.max(f.m.l + 60, Math.min(f.m.l + f.iw - 60, x(ref.estimate)));
+  st(f.svg, lx, Math.max(14, y(ye) - 12), lab, { "text-anchor": "middle", class: "t-ink" });
+  crosshair(f, x, Rs, (i) => ({ title: `Maia rating ${Rs[i]}` + (cal ? ` ≈ ${R(toPool(Rs[i], POOL))} ${pname(POOL)}` : ""), rows: [
+    hasA ? { color: V("--you"), value: ga[i].toFixed(2) + "%", label: "avg. chance, mode a" } : null,
+    { color: V("--blind"), value: gb[i].toFixed(2) + "%", label: "avg. chance, blind" }].filter(Boolean) }));
+}
+function bootChart() {
+  const r = cur(), e = E(r.me), hist = e.boot_hist || [], col = e === r.me.a_all ? V("--you") : V("--blind");
+  const f = frame($("bootChart"), 100, { l: 58, r: 16, t: 6, b: 24 });
+  const x = scale(600, 2600, f.m.l, f.m.l + f.iw), tot = hist.reduce((a, b) => a + b, 0) || 1, mx = Math.max(1, ...hist), y = scale(0, mx, f.m.t + f.ih, f.m.t);
+  axes(f, x, y, f.iw < 420 ? [600, 1100, 1600, 2100, 2600] : [600, 1000, 1400, 1800, 2200, 2600], [], String, String);
+  const bw = x(650) - x(600);
+  hist.forEach((c, i) => { if (!c) return; const x0 = x(550 + i * 50) + 1, top = y(c), hh = f.m.t + f.ih - top, rr = Math.min(3, hh / 2, (bw - 2) / 2);
+    const bar = s("path", { d: `M${x0},${f.m.t + f.ih}V${top + rr}q0,-${rr} ${rr},-${rr}h${Math.max(0, bw - 2 - 2 * rr)}q${rr},0 ${rr},${rr}V${f.m.t + f.ih}Z`, fill: col }, f.svg);
+    const lab = `Maia ${550 + i * 50}–${600 + i * 50}` + (calOf(POOL) ? ` (≈ ${R(toPool(550 + i * 50, POOL))}–${R(toPool(600 + i * 50, POOL))} on your scale)` : "");
+    hit(bar, (evt) => showTip(evt, lab, [{ value: (c / tot * 100).toFixed(1) + "%", label: "of resamples peak here" }])); });
+  const [lo, hi] = rng80(e), [l95, h95] = rng95(e);
+  $("bootNote").textContent = `80% of resamples give ${R(lo)}–${R(hi)}, 95% give ${R(l95)}–${R(h95)}` + (e.calibrated != null ? ` (your ${pname(POOL)} scale)` : "") + ". This is only game-to-game noise in your own sample; the validation section below adds the method's own error.";
+}
+function tiles() {
+  const r = cur(), host = $("tiles"); host.replaceChildren();
+  for (const [k, t1, t2] of [["a_all", "Told opponent's rating", "all moves"], ["b_all", "Blind", "all moves"], ["a_no_tt", "Told opponent's rating", "no time trouble"], ["b_no_tt", "Blind", "no time trouble"]]) {
+    const e = r.me[k], t = h("div", { class: "tile" }, host);
+    h("div", { class: "k" }, t, `${t1}, ${t2}`); h("div", { class: "v" }, t, e.n_moves ? R(est(e)) : "–");
+    h("div", { class: "r" }, t, e.n_moves ? `80% ${R(rng80(e)[0])}–${R(rng80(e)[1])} · ${e.n_moves} moves` : "not available");
+  }
+  const o = E(r.opp), c = $("oppCheck"); c.replaceChildren();
+  h("b", null, c, "Sanity check on your opponents. ");
+  c.append(`The same method on their ${o.n_moves} moves gives ${R(est(o))} (80% ${R(rng80(o)[0])}–${R(rng80(o)[1])}); their actual average was ${R(r.opp_actual_mean)}. They are many different players with known ratings, so a large gap here would point to a problem with the method rather than with you.`);
+}
+
+/* ---------- game by game ---------- */
+function timeChart() {
+  const r = cur(), G = r.games.slice().sort((a, b) => a.ts - b.ts), roll = r.rolling.points;
+  legend($("timeLegend"), [{ label: `Rolling estimate (${r.rolling.window} games)`, color: V("--you") }, { label: "Single game (noisy)", kind: "k-dot", color: V("--you"), opacity: 0.3 }, { label: "Your rating", color: V("--ink") }]);
+  const f = frame($("timeChart"), 290, { l: 50, r: 46, t: 14, b: 42 }); if (!G.length) return;
+  const xs = G.map((_, i) => i), x = scale(0, Math.max(1, G.length - 1), f.m.l, f.m.l + f.iw);
+  const one = (g) => g.est_a ?? g.est_b;
+  const vals = G.map(one).filter(v => v != null).sort((a, b) => a - b), q = (p) => vals[Math.floor(p * (vals.length - 1))];
+  const ratings = G.map(g => g.my_rating), rollv = roll.map(p => p.est);
+  const ymin = Math.min(q(0.04), ...ratings, ...rollv) - 60, ymax = Math.max(q(0.96), ...ratings, ...rollv) + 60;
+  const y = scale(ymin, ymax, f.m.t + f.ih, f.m.t), clamp = (v) => Math.max(ymin, Math.min(ymax, v));
+  const nT = Math.max(2, Math.min(6, Math.floor(f.iw / 110))); let prev = null;
+  const xt = [...new Set(Array.from({ length: nT }, (_, k) => Math.round(k * (G.length - 1) / (nT - 1))))];
+  const dl = (i) => { const l = new Date(G[i].ts).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "2-digit" }); if (l === prev) return ""; prev = l; return l; };
+  axes(f, x, y, xt, ticks(ymin, ymax, 5), dl, String, "Games, oldest → newest", "Rating");
+  G.forEach((g, i) => { const v = one(g); if (v != null) s("circle", { cx: x(i), cy: y(clamp(v)), r: 3.5, fill: V("--you"), opacity: 0.25 }, f.svg); });
+  s("path", { d: path(G.map((g, i) => [x(i), y(g.my_rating)])), fill: "none", stroke: V("--ink"), "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
+  const pos = new Map(G.map((g, i) => [g.ts, i]));
+  const rp = roll.filter(p => pos.has(p.ts));
+  if (rp.length) {
+    s("path", { d: path(rp.map(p => [x(pos.get(p.ts)), y(clamp(p.est))])), fill: "none", stroke: V("--you"), "stroke-width": 3, "stroke-linejoin": "round" }, f.svg);
+    const lp = rp[rp.length - 1], lx = x(pos.get(lp.ts)), ly = y(clamp(lp.est));
+    s("circle", { cx: lx, cy: ly, r: 5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2 }, f.svg);
+    st(f.svg, lx + 9, ly + 4, R(lp.est), { class: "t-ink" });
+  }
+  crosshair(f, x, xs, (i) => { const g = G[i], p = rp.find(q2 => q2.ts === g.ts);
+    return { title: `${g.date.slice(0, 10)} · vs ${g.opp} · ${RC[g.result][0].toLowerCase()} · click to open`, rows: [
+      { color: V("--you"), dot: true, value: R(one(g)), label: "this game alone (noisy)" }, p ? { color: V("--you"), value: R(p.est), label: "rolling estimate" } : null,
+      { color: V("--ink"), value: String(g.my_rating), label: "your rating" }].filter(Boolean) }; }, (i) => openGame(G[i].id));
+}
+function vsChart() {
+  const G = cur().games.filter(g => (g.est_a ?? g.est_b) != null && (g.opp_est_a ?? g.opp_est_b) != null);
+  legend($("vsLegend"), Object.values(RC).map(([l, c]) => ({ label: l, kind: "k-dot", color: V(c) })));
+  const f = frame($("vsChart"), 300, { l: 54, r: 14, t: 14, b: 44 });
+  const dx = G.map(g => (g.est_a ?? g.est_b) - g.my_rating), dy = G.map(g => (g.opp_est_a ?? g.opp_est_b) - g.opp_rating);
+  const all = dx.concat(dy).map(Math.abs).sort((a, b) => a - b), lim = Math.ceil((Math.max(400, all[Math.floor(0.95 * (all.length - 1))] || 400) + 60) / 100) * 100;
+  const x = scale(-lim, lim, f.m.l, f.m.l + f.iw), y = scale(-lim, lim, f.m.t + f.ih, f.m.t), tk = ticks(-lim, lim, 4), cl = (v) => Math.max(-lim, Math.min(lim, v));
+  s("rect", { x: x(0), y: f.m.t, width: f.iw / 2, height: f.ih / 2, fill: V("--panel") }, f.svg);
+  s("rect", { x: f.m.l, y: y(0), width: f.iw / 2, height: f.ih / 2, fill: V("--panel") }, f.svg);
+  axes(f, x, y, tk, tk, sgn, sgn, "You: game estimate − your rating", "Opponent: estimate − rating");
+  s("line", { x1: x(0), x2: x(0), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--axis") }, f.svg);
+  st(f.svg, f.m.l + f.iw - 6, f.m.t + 14, "both above rating", { "text-anchor": "end" });
+  st(f.svg, f.m.l + 6, f.m.t + f.ih - 8, "both below", {});
+  st(f.svg, f.m.l + f.iw - 6, f.m.t + f.ih - 8, "you above, they below", { "text-anchor": "end" });
+  G.forEach((g, i) => { const gx = x(cl(dx[i])), gy = y(cl(dy[i]));
+    s("circle", { cx: gx, cy: gy, r: 4.5, fill: V(RC[g.result][1]), stroke: V("--bg"), "stroke-width": 1.5, opacity: 0.9 }, f.svg); });
+  G.forEach((g, i) => { const gx = x(cl(dx[i])), gy = y(cl(dy[i]));
+    const ht = s("circle", { cx: gx, cy: gy, r: 10, fill: "transparent" }, f.svg);
+    hit(ht, (evt) => showTip(evt, `${g.date.slice(0, 10)} vs ${g.opp} · ${RC[g.result][0]}`, [
+      { color: V("--you"), dot: true, value: `${R(g.est_a ?? g.est_b)} (${sgn(dx[i])})`, label: `you, rated ${g.my_rating}` },
+      { color: V("--opp"), dot: true, value: `${R(g.opp_est_a ?? g.opp_est_b)} (${sgn(dy[i])})`, label: `opponent, rated ${g.opp_rating}` },
+      { value: "", label: "click to open the game" }]), () => openGame(g.id)); });
+}
+
+/* ---------- win probability dumbbells ---------- */
+let WPM = "mean";
+function dumbbell(hostId, cats, get, labels) {
+  const wp = cur().wp, rows = cats.map(c => ({ c, me: get(wp.me, c) || { n: 0 }, op: get(wp.opp, c) || { n: 0 } }));
+  const narrow = ($(hostId).clientWidth || 500) < 420;
+  const f = frame($(hostId), 34 + rows.length * 42, { l: narrow ? 76 : 96, r: 56, t: 6, b: 28 });
+  const vals = rows.flatMap(r => [r.me[WPM], r.op[WPM]]).filter(v => v != null), mx = Math.max(1, ...vals) * 1.12;
+  const x = scale(0, mx, f.m.l, f.m.l + f.iw), band = f.ih / rows.length;
+  for (const v of ticks(0, mx, Math.max(3, Math.floor(f.iw / 90)))) { s("line", { x1: x(v), x2: x(v), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--grid") }, f.svg); st(f.svg, x(v), f.m.t + f.ih + 18, v + "%", { "text-anchor": "middle" }); }
+  rows.forEach((r, i) => {
+    const cy = f.m.t + band * (i + 0.5), low = (r.me.n || 0) < 30, g = s("g", { opacity: low ? 0.35 : 1 }, f.svg);
+    st(g, f.m.l - 10, cy + 4, labels ? labels[i] : r.c, { "text-anchor": "end", class: "t-ink", "font-weight": 600 });
+    const a = r.me[WPM], b = r.op[WPM];
+    if (a != null && b != null) s("line", { x1: x(a), x2: x(b), y1: cy, y2: cy, stroke: V("--axis"), "stroke-width": 3, "stroke-linecap": "round" }, g);
+    if (b != null) s("circle", { cx: x(b), cy, r: 6.5, fill: V("--opp"), stroke: V("--bg"), "stroke-width": 2 }, g);
+    if (a != null) { s("circle", { cx: x(a), cy, r: 7.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2 }, g); st(g, f.m.l + f.iw + 8, cy + 4, a.toFixed(1) + "%", { class: "t-ink" }); }
+    const ht = s("rect", { x: 0, y: cy - band / 2, width: f.W, height: band, fill: "transparent" }, f.svg);
+    hit(ht, (evt) => showTip(evt, (labels ? labels[i] : r.c) + (low ? " · few moves, unreliable" : ""), [
+      { color: V("--you"), dot: true, value: a == null ? "–" : a.toFixed(1) + "%", label: `you · ${r.me.n || 0} moves` },
+      { color: V("--opp"), dot: true, value: b == null ? "–" : b.toFixed(1) + "%", label: `opponents · ${r.op.n || 0} moves` }]));
+  });
+}
+function wpCharts() {
+  const wp = cur().wp;
+  legend($("wpLegend"), [{ label: "You", kind: "k-dot", color: V("--you") }, { label: "Your opponents", kind: "k-dot", color: V("--opp") }]);
+  dumbbell("wpPhase", ["opening", "middlegame", "endgame"], (o, c) => o.phase[c], ["Opening", "Middlegame", "Endgame"]);
+  const cats = Object.keys(wp.me.clock);
+  dumbbell("wpClock", cats, (o, c) => o.clock[c]);
+  const src = cur().eval_sources || {};
+  $("wpNote").textContent = `${WPM === "mean" ? "Average win-probability points lost per move." : "Share of moves that lost 20 or more win-probability points (a blunder by Lichess's standard)."} Engine evaluations: ${Object.entries(src).map(([k, v]) => k === "none" ? `none for ${v} games` : `${v} games from ${k === "lichess" ? "Lichess's server analysis" : k === "stockfish" ? "Stockfish" : k}`).join(", ") || "none"}.`;
+}
+pressGroup($("wpToggle"), "m", (m) => { WPM = m; wpCharts(); });
+
+/* ---------- board (positions rebuilt from the UCI moves) ---------- */
+function startBoard() { const b = Array(64).fill(null), back = "RNBQKBNR"; for (let f = 0; f < 8; f++) { b[f] = back[f]; b[8 + f] = "P"; b[48 + f] = "p"; b[56 + f] = back[f].toLowerCase(); } return b; }
+const sqi = (sq) => (sq.charCodeAt(0) - 97) + 8 * (+sq[1] - 1);
+function applyUci(b0, u) {
+  const b = b0.slice(), fr = sqi(u.slice(0, 2)), to = sqi(u.slice(2, 4)), p = b[fr]; if (!p) return b;
+  const white = p === p.toUpperCase(), lower = p.toLowerCase();
+  if (lower === "k" && Math.abs((fr % 8) - (to % 8)) === 2) { const kingside = to % 8 === 6, rk = kingside ? fr + 3 : fr - 4, rt = kingside ? fr + 1 : fr - 1; b[rt] = b[rk]; b[rk] = null; }
+  if (lower === "p" && fr % 8 !== to % 8 && !b[to]) b[to + (white ? -8 : 8)] = null;
+  b[to] = u.length > 4 ? (white ? u[4].toUpperCase() : u[4].toLowerCase()) : p; b[fr] = null; return b;
+}
+const posCache = new Map();
+function positions(id) { if (posCache.has(id)) return posCache.get(id); const d = cur().details[id], ps = [startBoard()]; for (const u of d.uci.split(" ")) ps.push(applyUci(ps[ps.length - 1], u)); posCache.set(id, ps); return ps; }
+function drawBoard(svg, b, opt) {
+  svg.replaceChildren(); const flip = opt.flip, xy = (i) => { const f = i % 8, r = Math.floor(i / 8); return flip ? [7 - f, r] : [f, 7 - r]; };
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) s("rect", { x: f, y: r, width: 1, height: 1, fill: (r + f) % 2 ? V("--sq-d") : V("--sq-l") }, svg);
+  if (opt.last) for (const sq of [opt.last.slice(0, 2), opt.last.slice(2, 4)]) { const [x, y] = xy(sqi(sq)); s("rect", { x, y, width: 1, height: 1, fill: V("--sq-hl") }, svg); }
+  b.forEach((p, i) => { if (!p) return; const [x, y] = xy(i); s("use", { href: "#pc-" + (p === p.toUpperCase() ? "w" : "b") + p.toLowerCase(), x, y, width: 1, height: 1 }, svg); });
+  if (opt.arrow) { const [x1, y1] = xy(sqi(opt.arrow.slice(0, 2))), [x2, y2] = xy(sqi(opt.arrow.slice(2, 4))); const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    s("line", { x1: x1 + 0.5, y1: y1 + 0.5, x2: x2 + 0.5 - ux * 0.36, y2: y2 + 0.5 - uy * 0.36, stroke: V("--arrow"), "stroke-width": 0.17, "stroke-linecap": "round" }, svg);
+    const ax = x2 + 0.5, ay = y2 + 0.5; s("polygon", { points: `${ax},${ay} ${ax - ux * 0.44 - uy * 0.27},${ay - uy * 0.44 + ux * 0.27} ${ax - ux * 0.44 + uy * 0.27},${ay - uy * 0.44 - ux * 0.27}`, fill: V("--arrow") }, svg); }
+  if (opt.coords) for (let i = 0; i < 8; i++) { const file = String.fromCharCode(97 + (flip ? 7 - i : i)), rank = flip ? i + 1 : 8 - i;
+    st(svg, i + 0.95, 7.95, file, { "font-size": 0.2, "text-anchor": "end", fill: (i % 2) ? V("--sq-d") : V("--sq-l"), "font-weight": 700 });
+    st(svg, 0.05, i + 0.22, String(rank), { "font-size": 0.2, fill: (i % 2) ? V("--sq-l") : V("--sq-d"), "font-weight": 700 }); }
+}
+
+/* ---------- moves that moved the needle ---------- */
+let INF = "up";
+function cards() {
+  const r = cur(), inf = r.influential, byId = Object.fromEntries(r.games.map(g => [g.id, g]));
+  const loL = R(toPool(inf.lo, POOL)), hiL = R(toPool(inf.hi, POOL));
+  const maiaNote = calOf(POOL) ? ` (${R(inf.lo)} and ${R(inf.hi)} on Maia's scale)` : "";
+  $("inflSub").textContent = `Every move is more typical of some ratings than others. These are the moves whose probability changed most between a ${loL} and a ${hiL} player${maiaNote}, about 300 points either side of your estimate. The bars show Maia's chance of the move at each level: moves Maia expects more from stronger players pushed your estimate up; moves more typical of weaker players pushed it down. Anecdotes, not the evidence: the estimate uses all ${E(r.me).n_moves} moves.`;
+  const host = $("cards"); host.replaceChildren();
+  const list = inf[INF] || [];
+  if (!list.length) { h("p", { class: "note" }, host, "No scored moves in this pool."); return; }
+  for (const m of list.slice(0, 8)) {
+    const g = byId[m.id]; if (!g || !r.details[m.id]) continue;
+    const c = h("button", { class: "mcard", type: "button", "aria-label": `Open move ${m.san} against ${g.opp}` }, host);
+    const sv = s("svg", { viewBox: "0 0 8 8", role: "img", "aria-label": "Position before the move" }, c);
+    drawBoard(sv, positions(m.id)[m.ply], { flip: g.color === "b", arrow: r.details[m.id].uci.split(" ")[m.ply] });
+    const t = h("div", null, c), no = Math.floor(m.ply / 2) + 1;
+    h("div", { class: "san" }, t, `${no}${m.ply % 2 ? "…" : "."} ${m.san}`);
+    h("div", { class: "meta" }, t, `vs ${g.opp} · ${g.date.slice(0, 10)}` + (m.clock != null ? ` · ${Math.floor(m.clock / 60)}:${String(Math.floor(m.clock % 60)).padStart(2, "0")} on clock` : ""));
+    const mx = Math.max(m.p_hi, m.p_lo, 0.01);
+    for (const [lab, p, col] of [[hiL, m.p_hi, V("--you")], [loL, m.p_lo, V("--opp")]]) {
+      const row = h("div", { class: "meter" }, t); h("span", null, row, lab); const trk = h("span", { class: "trk" }, row); const fil = h("span", { class: "fil" }, trk);
+      fil.style.width = (p / mx * 100).toFixed(1) + "%"; fil.style.background = col; h("span", null, row, (p * 100).toFixed(p < 0.1 ? 1 : 0) + "%"); }
+    c.onclick = () => openGame(m.id, m.ply + 1);
+  }
+}
+pressGroup($("inflToggle"), "d", (d) => { INF = d; cards(); });
+
+/* ---------- table ---------- */
+const COLS = [["date", "Date", 0, ""], ["color", "Colour", 0, ""], ["opp", "Opponent", 0, ""], ["tc", "Clock", 0, "hide-lg"], ["opening", "Opening", 0, "hide-sm"],
+  ["result", "Result", 0, ""], ["my_rating", "Rating", 1, ""], ["est", "Est.", 1, ""], ["est_b", "Blind est.", 1, "hide-lg"], ["opp_rating", "Opp. rating", 1, "hide-sm"],
+  ["opp_est", "Opp. est.", 1, "hide-sm"], ["n_moves", "Moves", 1, "hide-md"], ["my_wpl", "Win% lost", 1, "hide-sm"], ["url", "", 0, ""]];
+let sortKey = "date", sortDir = -1;
+const cellVal = (g, k) => k === "date" ? g.ts : k === "est" ? (g.est_a ?? g.est_b) : k === "opp_est" ? (g.opp_est_a ?? g.opp_est_b) : g[k];
+function table() {
+  const thead = $("gtable").tHead, tbody = $("gtable").tBodies[0]; thead.replaceChildren(); const tr = h("tr", null, thead);
+  for (const [k, label, num, cls] of COLS) { const th = h("th", { class: (num ? "num " : "") + cls, scope: "col", tabindex: k === "url" ? -1 : 0 }, tr, label);
+    if (k === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
+    const go = () => { if (k === "url") return; sortDir = sortKey === k ? -sortDir : (num || k === "date" ? -1 : 1); sortKey = k; table(); }; th.onclick = go; th.onkeydown = (e) => { if (e.key === "Enter") go(); }; }
+  const fc = $("fColor").value, fr = $("fResult").value, ft = $("fText").value.trim().toLowerCase();
+  const rows = cur().games.filter(g => (!fc || g.color === fc) && (!fr || g.result === fr) && (!ft || `${g.opening} ${g.opp} ${g.eco}`.toLowerCase().includes(ft)));
+  rows.sort((a, b) => { const va = cellVal(a, sortKey), vb = cellVal(b, sortKey); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir; });
+  $("fCount").textContent = `${rows.length} of ${cur().games.length} games`;
+  tbody.replaceChildren();
+  for (const g of rows) { const r = h("tr", { tabindex: 0 }, tbody);
+    for (const [k, , num, cls] of COLS) { const td = h("td", { class: (num ? "num " : "") + cls + (k === "opening" ? " op" : "") }, r);
+      if (k === "color") { const d = h("span", { class: "cdot" }, td); d.style.background = g.color === "w" ? "#fff" : "#2b2b2b"; td.append(g.color === "w" ? "White" : "Black"); }
+      else if (k === "result") { const d = h("span", { class: "dot" }, td); d.style.background = V(RC[g.result][1]); td.append(RC[g.result][0]); }
+      else if (k === "url") { const a = h("a", { href: g.url, target: "_blank", rel: "noopener", "aria-label": `Open on ${PNAME[plat(POOL)]}` }, td, "↗"); a.onclick = (e) => e.stopPropagation(); }
+      else if (k === "opening") { td.textContent = (g.eco ? g.eco + " " : "") + (g.opening || ""); td.title = g.opening || ""; }
+      else if (k === "my_wpl") td.textContent = g.my_wpl == null ? "–" : g.my_wpl.toFixed(1);
+      else if (k === "est" || k === "opp_est") { const v = cellVal(g, k), base = k === "est" ? g.my_rating : g.opp_rating; td.textContent = R(v);
+        if (v != null && k === "est") { const bc = h("span", { class: "bar-cell", title: `${sgn(v - base)} vs rating` }, td), i = h("i", null, bc), d = Math.max(-500, Math.min(500, v - base)) / 500 * 23;
+          i.style.left = (23 + Math.min(0, d)) + "px"; i.style.width = Math.max(1.5, Math.abs(d)) + "px"; i.style.background = d >= 0 ? V("--you") : V("--opp"); }
+        if (k === "est" && g.est_a_edge) h("span", { class: "pill" }, td, "edge"); }
+      else if (k === "est_b") td.textContent = R(g.est_b);
+      else if (k === "date") td.textContent = g.date.slice(0, 10);
+      else td.textContent = g[k] ?? "–"; }
+    r.onclick = () => openGame(g.id); r.onkeydown = (e) => { if (e.key === "Enter") openGame(g.id); }; }
+}
+["fColor", "fResult"].forEach(id => $(id).addEventListener("change", table)); $("fText").addEventListener("input", table);
+
+/* ---------- validation ---------- */
+function validation() {
+  const host = $("valid"); host.replaceChildren(); const Vd = D.validation;
+  if (!Vd) { h("p", { class: "sub" }, host, "Validation has not been run, so the numbers above are raw Maia-3 estimates with no correction and no measured error. Run: python validate.py all"); return; }
+  h("p", { class: "sub" }, host, `${Vd.n_players} other players with known ratings, ${Vd.games_per_player} recent games each, all played ${Vd.window}, after Maia-3's training data ends. The players were split in two halves: every correction (and the Chess.com→Lichess rating conversion) was fitted on one half, and every error below was measured on the other half.`);
+  const grid = h("div", { class: "grid" }, host);
+  const left = h("div", { class: "c7" }, grid), right = h("div", { class: "c5" }, grid);
+  const vpool = (Vd.by_pool || {})[POOL] || {}, vk = cur().me.a_all.n_moves && vpool.a_all ? "a_all" : "b_all", vp = vpool[vk];
+  h("h3", { style: "margin-top:0" }, left, `${pname(POOL)}: held-out players, real rating vs estimate`);
+  if (!vp || !vp.usable) h("p", { class: "note" }, left, vp ? vp.note : "No validation players for this pool.");
+  else {
+    const ch = h("div", { class: "chart" }, left);
+    const f = frame(ch, 320, { l: 54, r: 14, t: 10, b: 42 });
+    const pts = vp.test_points, ua = cur().actual.mean, ue = est(E(cur().me));
+    const vals = pts.map(p => p.actual).concat(pts.map(p => p.cal)).concat(ua && ue ? [ua, ue] : []);
+    const lo = Math.floor((Math.min(...vals) - 100) / 200) * 200, hi = Math.ceil((Math.max(...vals) + 100) / 200) * 200;
+    const x = scale(lo, hi, f.m.l, f.m.l + f.iw), y = scale(lo, hi, f.m.t + f.ih, f.m.t), tk = ticks(lo, hi, 5);
+    const band = vp.mae_cal;
+    s("path", { d: `M${x(lo)},${y(lo + band)}L${x(hi - band)},${y(hi)}L${x(hi)},${y(hi)}L${x(hi)},${y(hi - band)}L${x(lo + band)},${y(lo)}L${x(lo)},${y(lo)}Z`, fill: V("--you-wash") }, f.svg);
+    axes(f, x, y, tk, tk, String, String, "Real rating", "Estimate");
+    s("line", { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: V("--axis"), "stroke-width": 1.5 }, f.svg);
+    if (vp.mae_baseline != null && vp.baseline != null) s("line", { x1: x(lo), x2: x(hi), y1: y(vp.baseline), y2: y(vp.baseline), stroke: V("--blind"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, f.svg);
+    for (const p of pts) { const cx = x(p.actual), cy = y(Math.max(lo, Math.min(hi, p.cal)));
+      s("circle", { cx, cy, r: 4.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 1.5, opacity: 0.85 }, f.svg);
+      const ht = s("circle", { cx, cy, r: 10, fill: "transparent" }, f.svg);
+      hit(ht, (evt) => showTip(evt, "Held-out player", [{ value: String(p.actual), label: "real rating" }, { value: R(p.cal), label: "estimate" }, { value: sgn(p.cal - p.actual), label: "error" }])); }
+    if (ua && ue) { s("rect", { x: x(ua) - 7, y: y(ue) - 7, width: 14, height: 14, fill: V("--ink"), transform: `rotate(45 ${x(ua)} ${y(ue)})`, stroke: V("--bg"), "stroke-width": 2 }, f.svg); st(f.svg, x(ua) + 12, y(ue) + 4, "you", { class: "t-ink" }); }
+    legend(h("div", { class: "legend", style: "margin-top:8px" }, left), [{ label: "Held-out player", kind: "k-dot", color: V("--you") }, { label: "Perfect estimate", color: V("--axis") },
+      { label: `Within ±${R(band)} (the typical error)`, kind: "k-band" }, vp.baseline != null ? { label: `Guessing everyone is ${R(vp.baseline)}`, color: V("--blind") } : null,
+      ua && ue ? { label: "You (diamond)", kind: "k-dia" } : null].filter(Boolean));
+    if (vk === "b_all") h("p", { class: "note" }, left, "Blind mode shown: mode (a) was not available for this pool.");
+  }
+  const tl = h("div", { class: "tiles" }, right);
+  const add = (k, v, r, good) => { const t = h("div", { class: "tile" }, tl); h("div", { class: "k" }, t, k); const vv = h("div", { class: "v" }, t, v); if (good != null) vv.style.color = good ? V("--good") : V("--crit"); h("div", { class: "r" }, t, r); };
+  if (vp && vp.usable) {
+    add("Typical error, this method", "±" + R(vp.mae_cal), `median ±${R(vp.medae_cal)} · ${vp.n_test} held-out players`, vp.beats_baseline);
+    add("Guessing the average rating", "±" + R(vp.mae_baseline), vp.beats_baseline ? "the method is clearly better (95% CI)" : "the method is NOT clearly better");
+    if (vp.near_user) add(`Players rated ${R(vp.near_user.band[0])}–${R(vp.near_user.band[1])}`, "±" + R(vp.near_user.mae_cal), `vs ±${R(vp.near_user.mae_baseline)} guessing · ${vp.near_user.n} players`, vp.near_user.beats_baseline);
+    add("Correlation with real rating", "r = " + (vp.r_cal ?? 0).toFixed(2), `uncorrected Maia number: ±${R(vp.mae_raw)} error`);
+  }
+  h("h3", null, right, "Every pool, held-out players");
+  const sc = h("div", { class: "scroll" }, right), t = h("table", null, sc), hr = h("tr", null, h("thead", null, t));
+  ["Pool", "Players", "Error", "Guessing", "Better?"].forEach((c, i) => h("th", { class: i ? "num" : "" }, hr, c));
+  const tb = h("tbody", null, t);
+  for (const k of ORDER) { const pv = (Vd.by_pool || {})[k] || {}, o = pv.a_all && pv.a_all.usable ? pv.a_all : pv.b_all; if (!o) continue; const r = h("tr", null, tb);
+    if (k === POOL) r.style.background = V("--you-soft");
+    h("td", null, r, pname(k)); h("td", { class: "num" }, r, o.usable ? String(o.n_test) : "–"); h("td", { class: "num" }, r, o.usable ? "±" + R(o.mae_cal) : "–");
+    h("td", { class: "num" }, r, o.usable ? "±" + R(o.mae_baseline) : "–"); const td = h("td", { class: "num" }, r); h("span", { class: o.usable && o.beats_baseline ? "ok" : "bad" }, td, o.usable && o.beats_baseline ? "✓ yes" : "✗ no"); }
+  h("p", { class: "note" }, right, "Error = mean absolute difference between the estimate and the real rating. \"Better?\" needs the 95% interval of the difference to exclude zero.");
+  const cv = Vd.conversion || {};
+  if (Object.keys(cv).length) { h("h3", null, right, "Chess.com → Lichess, as fitted");
+    h("p", { class: "note" }, right, Object.entries(cv).map(([sp, c]) => `${sp}: ` + [800, 1200, 1600, 2000].map(r => `${r}→${R(c.intercept + c.slope * r)}`).join(", ")).join(" · ") + ". Used only to tell Maia how strong your Chess.com opponents are in mode (a)."); }
+}
+
+/* ---------- method ---------- */
+function method() {
+  const host = $("method"), m = D.meta, c = D.checks; host.replaceChildren();
+  const p = (t) => h("p", { class: "sub", style: "margin-top:12px" }, host, t);
+  p(`Model: ${m.model} (Maia-3, CPU, ${m.precision}), trained on Lichess games from ${m.training_window}. For each of your moves after the first 10 plies (forced moves skipped), Maia's full probability distribution over the legal moves is computed at ratings 600–2600 in steps of 100, given the position and the previous 7 positions. The log-probabilities of the moves you actually played are summed per rating; the best-fitting rating is the raw estimate (refined between grid points).`);
+  p("Rating scales: Maia-3 is conditioned on Lichess ratings and has no clock or time-control input, so its raw number is on one blended Lichess-like scale for every speed. Lichess and Chess.com ratings, and bullet, blitz and rapid pools, are different scales. The correction fitted in validation (raw = α + β × rating, one α per pool, one β per site) maps the raw number onto each pool's own rating points. For Chess.com games in mode (a), opponents' ratings are first converted to the Lichess scale with a conversion fitted on validation players.");
+  p("Modes: (a) Maia is told the opponent's real rating; (b) blind: the opponent is assumed to be as strong as the candidate rating, so no real ratings are used. Ranges come from resampling whole games (2,000 bootstrap samples), because moves within a game are correlated. Win probability lost uses Lichess's win% formula on Lichess server evaluations where they exist and Stockfish elsewhere.");
+  if (c) { h("h3", null, host, "Correctness checks"); const ul = h("ul", { class: "checks" }, host); const li = (t) => h("li", null, ul, t);
+    try {
+      li(`Probabilities over legal moves sum to 1 (largest error ${c.prob_sum_max_error.toExponential(1)}).`);
+      li(`Every legal move (castling, en passant, under-promotions, both colours) maps to its own vocabulary entry: ${c.unique_move_indices}.`);
+      li(`Castling: Maia's top move in the Ruy Lopez is O-O for White (${Math.round(c.castling["white_O-O"] * 100)}%) and for Black (${Math.round(c.castling["black_O-O"] * 100)}%).`);
+      li(`Promotion: e8=Q gets ${(c.promotion["white_e8=Q"] * 100).toFixed(1)}% for White and e1=Q ${(c.promotion["black_e1=Q"] * 100).toFixed(1)}% for Black in the mirrored position; a forking knight promotion rises from ${Math.round(c.promotion["fork_f8=N_at_800"] * 100)}% at 800 to ${Math.round(c.promotion["fork_f8=N_at_2400"] * 100)}% at 2400.`);
+      li(`Colour symmetry: a position and its colour-mirror get the same probabilities (largest log-prob difference ${c.colour_symmetry_max_logp_diff}).`);
+      if (c.real_games) li(`History: giving Maia the previous positions fits real moves better than none (mean log-prob ${c.real_games.mean_logp_uci_history.toFixed(3)} vs ${c.real_games.mean_logp_none_history.toFixed(3)}).`);
+    } catch (err) { li("Checks file present but in an unexpected format."); } }
+}
+
+/* ---------- game viewer ---------- */
+let VG = null, VD = null, VP = null, K = 0, FLIP = false, lastFocus = null;
+function openGame(id, ply) {
+  const r = cur(); VG = r.games.find(g => g.id === id); VD = r.details[id]; if (!VG || !VD) return;
+  lastFocus = document.activeElement;
+  VD._san = VD._san || VD.san.split(" "); VD._uci = VD._uci || VD.uci.split(" "); VP = positions(id);
+  FLIP = VG.color === "b"; K = ply != null ? ply : Math.min(VD._san.length, 11);
+  $("dlgTitle").textContent = `${VG.color === "w" ? "White" : "Black"} vs ${VG.opp}: you ${({ W: "won", D: "drew", L: "lost" })[VG.result]}`;
+  const sub = $("dlgSub"); sub.replaceChildren();
+  sub.append(`${pname(POOL)} · ${VG.date.slice(0, 10)} · ${VG.tc} · ${VG.eco || ""} ${VG.opening || ""} · this game alone suggests you played like ${R(VG.est_a ?? VG.est_b)} (rated ${VG.my_rating}) and your opponent like ${R(VG.opp_est_a ?? VG.opp_est_b)} (rated ${VG.opp_rating}). One game is noisy. `);
+  h("a", { href: VG.url, target: "_blank", rel: "noopener" }, sub, `Open on ${PNAME[plat(POOL)]} ↗`);
+  $("modal").classList.add("open"); document.body.style.overflow = "hidden"; moveList(); draw(); $("dlgClose").focus();
+}
+function closeGame() { $("modal").classList.remove("open"); document.body.style.overflow = ""; hideTip(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("dlgClose").onclick = closeGame; $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeGame(); });
+document.addEventListener("keydown", (e) => { if (!$("modal").classList.contains("open")) return; if (e.key === "Escape") closeGame();
+  if (e.target.closest && e.target.closest("#evalChart, .chart")) return;
+  if (e.key === "ArrowRight") { go(K + 1); e.preventDefault(); } if (e.key === "ArrowLeft") { go(K - 1); e.preventDefault(); }
+  if (e.key === "Home") { go(0); e.preventDefault(); } if (e.key === "End") { go(VD._san.length); e.preventDefault(); } });
+function go(k) { K = Math.max(0, Math.min(VD._san.length, k)); draw(); }
+$("bFirst").onclick = () => go(0); $("bPrev").onclick = () => go(K - 1); $("bNext").onclick = () => go(K + 1); $("bLast").onclick = () => go(VD._san.length); $("bFlip").onclick = () => { FLIP = !FLIP; draw(); };
+const fmtC = (sec) => sec == null ? "" : `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+function clockAt(k, c) { const want = c === "w" ? 0 : 1; for (let i = k; i < VD.clock.length; i++) if (i % 2 === want && VD.clock[i] != null) return VD.clock[i]; for (let i = Math.min(k, VD.clock.length) - 1; i >= 0; i--) if (i % 2 === want && VD.clock[i] != null) return VD.clock[i]; return null; }
+function draw() {
+  drawBoard($("board"), VP[K], { flip: FLIP, last: K ? VD._uci[K - 1] : null, coords: true });
+  const meC = VG.color, lab = (c) => (c === meC ? "You" : VG.opp) + " (" + (c === meC ? VG.my_rating : VG.opp_rating) + ")";
+  for (const [id, c] of [["pTop", FLIP ? "w" : "b"], ["pBot", FLIP ? "b" : "w"]]) { const e = $(id); e.replaceChildren(); h("b", null, e, (c === "w" ? "♔ " : "♚ ") + lab(c)); const ck = clockAt(K, c); if (ck != null) h("span", { class: "clk" }, e, fmtC(ck)); }
+  document.querySelectorAll("#moveList .mv").forEach(e => e.classList.toggle("cur", +e.dataset.k === K));
+  const ce = document.querySelector(`#moveList .mv[data-k="${K}"]`); if (ce) { const box = $("moveList"); const top = ce.offsetTop - box.offsetTop; if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - 30) box.scrollTop = top - 60; }
+  evalChart(); moveInfo();
+}
+function moveList() { const host = $("moveList"); host.replaceChildren();
+  VD._san.forEach((san, i) => { if (i % 2 === 0) h("span", { class: "no" }, host, (i / 2 + 1) + "."); const e = h("span", { class: "mv" + (VD.skip[i] !== "-" ? " skip" : ""), "data-k": i + 1, tabindex: 0, role: "button" }, host, san);
+    e.onclick = () => go(i + 1); e.onkeydown = (ev) => { if (ev.key === "Enter") go(i + 1); }; host.append(" "); }); }
+const winPct = (cp) => { cp = Math.max(-1000, Math.min(1000, cp)); return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1); };
+function evalChart() {
+  const f = frame($("evalChart"), 130, { l: 40, r: 8, t: 6, b: 18 });
+  if (!VD.cp) { st(f.svg, f.W / 2, 64, "No engine evaluation for this game", { "text-anchor": "middle" }); return; }
+  const wp = [winPct(20)].concat(VD.cp.map(c => c == null ? null : winPct(c))), n = wp.length - 1;
+  for (let i = 1; i <= n; i++) if (wp[i] == null) wp[i] = wp[i - 1];
+  const x = scale(0, Math.max(1, n), f.m.l, f.m.l + f.iw), y = scale(0, 100, f.m.t + f.ih, f.m.t);
+  axes(f, x, y, [], [0, 50, 100], String, v => v + "%");
+  const pts = wp.map((v, i) => [x(i), y(v)]);
+  s("path", { d: path(pts) + `L${x(n)},${y(50)}L${x(0)},${y(50)}Z`, fill: V("--you-wash") }, f.svg);
+  s("path", { d: path(pts), fill: "none", stroke: V("--you"), "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
+  if (VD.wpl) VD.wpl.forEach((l, i) => { if (l != null && l >= 20 && ((i % 2 === 0) === (VG.color === "w"))) s("circle", { cx: x(i + 1), cy: y(wp[i + 1]), r: 3.5, fill: V("--crit"), stroke: V("--bg"), "stroke-width": 1 }, f.svg); });
+  const kk = Math.min(K, n);
+  s("line", { x1: x(kk), x2: x(kk), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--ink"), "stroke-width": 1.5, "pointer-events": "none" }, f.svg);
+  s("circle", { cx: x(kk), cy: y(wp[kk]), r: 4.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2, "pointer-events": "none" }, f.svg);
+  crosshair(f, x, wp.map((_, i) => i), (i) => ({ title: i ? `After ${Math.ceil(i / 2)}${i % 2 ? "." : "…"} ${VD._san[i - 1]} · click to jump` : "Start", rows: [{ color: V("--you"), value: wp[i].toFixed(0) + "%", label: "White's win chance" }] }), (i) => go(i));
+}
+function moveInfo() {
+  const host = $("moveInfo"); host.replaceChildren();
+  if (K === 0) { h("p", { class: "note" }, host, "Start position. Use ▶, the arrow keys or the move list to step through the game. Red dots on the graph mark your moves that lost 20+ win-probability points."); return; }
+  const i = K - 1, mover = i % 2 === 0 ? "w" : "b", isMe = mover === VG.color, san = VD._san[i];
+  const hd = h("h3", null, host); h("span", { class: isMe ? "played" : "" }, hd, `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`); hd.append(`  played by ${isMe ? "you" : VG.opp}`);
+  const kv = h("div", { class: "kv" }, host), add = (k, v) => { const sp = h("span", null, kv, k + " "); h("b", null, sp, v); };
+  if (VD.clock[i] != null) add("Clock before the move", fmtC(VD.clock[i])); if (VD.wpl && VD.wpl[i] != null) add("Win % lost", VD.wpl[i].toFixed(1));
+  if (VD.skip[i] !== "-") { h("p", { class: "note" }, host, VD.skip[i] === "o" ? "Not scored: the first 10 plies are skipped (mostly opening theory)." : "Not scored: it was the only legal move."); return; }
+  const la = VD.la[i]; if (!la) return;
+  const Rs = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600], probs = la.map(v => Math.exp(v / 100) * 100);
+  const ownRaw = toRaw(isMe ? VG.my_rating : VG.opp_rating, POOL);
+  h("h3", null, host, `How likely Maia thought ${san} was, by rating`);
+  const ch = h("div", { class: "chart" }, host), f = frame(ch, 150, { l: 44, r: 12, t: 14, b: 34 });
+  const mx = Math.max(...probs) * 1.15 || 1, x = scale(600, 2600, f.m.l, f.m.l + f.iw), y = scale(0, mx, f.m.t + f.ih, f.m.t);
+  axes(f, x, y, [600, 1100, 1600, 2100, 2600], ticks(0, mx, 3), String, v => v + "%", "Maia's rating scale");
+  if (ownRaw >= 600 && ownRaw <= 2600) { s("line", { x1: x(ownRaw), x2: x(ownRaw), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--ink"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, f.svg);
+    const r2 = x(ownRaw) > f.W - 130; st(f.svg, x(ownRaw) + (r2 ? -5 : 5), f.m.t + 6, `${isMe ? "you" : "they"} (rated ${isMe ? VG.my_rating : VG.opp_rating})`, { "text-anchor": r2 ? "end" : "start" }); }
+  const col = isMe ? V("--you") : V("--opp"), line = path(Rs.map((rr, j) => [x(rr), y(probs[j])]));
+  s("path", { d: line + `L${x(2600)},${y(0)}L${x(600)},${y(0)}Z`, fill: col, opacity: 0.1 }, f.svg);
+  s("path", { d: line, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, f.svg);
+  crosshair(f, x, Rs, (j) => ({ title: `Maia rating ${Rs[j]}` + (calOf(POOL) ? ` ≈ ${R(toPool(Rs[j], POOL))} ${pname(POOL)}` : ""), rows: [{ color: col, value: probs[j].toFixed(1) + "%", label: `chance of ${san}` }] }));
+  const top = VD.top && VD.top[i];
+  if (top) { h("h3", null, host, "What Maia expected here");
+    const sc = h("div", { class: "scroll" }, host), t = h("table", { class: "toptbl" }, sc), tr0 = h("tr", null, h("thead", null, t));
+    ["Maia rating", "1st", "2nd", "3rd"].forEach(c => h("th", null, tr0, c)); const tb = h("tbody", null, t);
+    top.split("|").forEach((grp, gi) => { const tr = h("tr", null, tb); h("td", null, tr, ["800", "1600", "2400"][gi]);
+      grp.split(";").filter(Boolean).forEach(item => { const j = item.lastIndexOf(":"), mv = item.slice(0, j), pct = item.slice(j + 1); h("td", { class: mv === san ? "played" : "" }, tr, `${mv} ${pct}%`); }); });
+    h("p", { class: "note" }, host, `Bold blue = the move actually played. ${VD.la_mode === "b" ? "Blind mode (b)." : "Maia was told the opponent's rating (mode a)."}`); }
+}
+
+/* ---------- pieces + render ---------- */
+function pieces() { const defs = $("defs"); for (const [k, svg] of Object.entries(D.pieces)) { const sym = document.createElementNS(NS, "symbol"); sym.setAttribute("id", "pc-" + (k === k.toUpperCase() ? "w" : "b") + k.toLowerCase()); sym.setAttribute("viewBox", "0 0 45 45"); sym.innerHTML = svg; defs.appendChild(sym); } }
+const charts = [ladder, lkChart, bootChart, timeChart, vsChart, wpCharts, validation];
+function renderPool() {
+  posCache.clear(); poolbar(); renderStats(); tiles(); cards(); table(); method();
+  for (const c of charts) c();
+  const sb = $("statsBox"); sb.classList.remove("fade"); void sb.offsetWidth; sb.classList.add("fade");
+}
+let lastW = 0, rt = null;
+new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => { for (const c of charts) c(); if ($("modal").classList.contains("open")) draw(); }, 120); }).observe(document.querySelector(".wrap"));
+pieces(); renderHeader(); renderPool();
+}
+</script>
+</body>
+</html>

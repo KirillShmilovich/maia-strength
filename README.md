@@ -1,0 +1,192 @@
+# maia-strength: estimate your chess rating from your moves
+
+`estimate.py` downloads your rated games from Lichess and/or Chess.com. It asks **Maia-3**
+(a model of how humans at a given rating actually play) how likely each of your moves is at
+ratings 600–2600, and reports the rating that best explains your play. Each platform and
+time control is reported separately. The result is an interactive, self-contained HTML
+report (light theme).
+
+```bash
+python estimate.py --lichess kunakunakuna --chesscom kunakunakunakuna --speed all --games 100
+python estimate.py YOUR_LICHESS_NAME --speed blitz --games 100      # Lichess only (positional = Lichess)
+python estimate.py --chesscom YOUR_CHESSCOM_NAME --speed rapid
+```
+
+The report goes to `reports/<names>.html`, with a JSON summary next to it. Every run
+rebuilds the report. Downloads, Maia scores and engine evaluations are cached, so a re-run
+only processes new games.
+
+## Install
+
+Python 3.10+.
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt        # Maia-3 inference code + torch + python-chess
+sudo apt-get install stockfish          # win-probability stats for games Lichess never analysed (all Chess.com games)
+python tests/test_maia.py               # correctness checks; writes data/checks.json (shown in the report)
+python validate.py all                  # ~3 h on 4 cores: correction + error measurement (see Validation)
+```
+
+The first run downloads the Maia-3 5M checkpoint (20 MB) from Hugging Face.
+
+The tool connects to:
+- `lichess.org`
+- `api.chess.com`
+- `huggingface.co` and its download CDN
+
+Lichess rejects requests that have no User-Agent, so the tool sends a generic one. If you
+set `LICHESS_TOKEN`, it is sent too, which raises Lichess's rate limits. No token is needed.
+
+## Options
+
+| flag | meaning |
+|---|---|
+| `--lichess NAME…` / `--chesscom NAME…` | accounts; several on one site are pooled |
+| `--speed` | `bullet`, `blitz`, `rapid`, a comma list, or `all` (default) |
+| `--games N` | most recent N rated standard games per site and speed (default 100) |
+| `--model` | Maia-3 model alias (default `maia3-5m`). The correction from `validate.py` is model-specific and is ignored if the model differs. |
+| `--bf16` | bfloat16 inference, about 2× faster on CPUs with AMX/AVX512-BF16. Each move's log-probability changes by about 0.02, so fp32 is the default and the validation was run in fp32. |
+| `--no-stockfish` | only use Lichess's own server evals for the win-probability charts |
+| `--sf-nodes` | Stockfish nodes per position (default 100k) |
+| `--no-refresh` | don't download new games; use the cache only |
+
+Runtime on 4 CPU cores (fp32) is about 4 s per game, scoring both players at 21 ratings in
+both modes. Stockfish takes about 2 s per game.
+
+## Method
+
+1. **Games.**
+   - Lichess: `/api/games/user` with clocks, evals, openings and phase division.
+   - Chess.com: the public monthly archives, with clock times read from the PGN `%clk` tags.
+   - Both are converted to one internal format.
+   - Only rated games from the standard starting position with clock times are kept.
+2. **Move probabilities.**
+   - Maia-3 sees the current position plus the 7 previous ones, exactly as the authors' UCI
+     engine does in `--use-uci-history` mode.
+   - A softmax over the **legal** moves gives the probability of every legal move. The
+     model's raw logits put about 95% of their mass on illegal moves, so the mask matters.
+   - All 21 candidate ratings (600–2600, step 100) go through one batched forward pass per
+     position.
+   - The first 10 plies and forced moves are skipped. Both players' moves are scored.
+3. **Likelihood.**
+   - `LL(R) = Σ log P(move played | position, history, rating R)`.
+   - The estimate is the argmax, refined with a parabola through the peak.
+   - The whole curve is kept and plotted.
+4. **Two modes.**
+   - (a) Maia is told the opponent's real rating. For Chess.com games that rating is first
+     converted to the Lichess scale with a conversion fitted during validation (see below).
+   - (b) Blind: the opponent's rating is set equal to the candidate rating, so no real
+     ratings are used.
+5. **Time trouble.** Every estimate is also computed without the moves made with under 30 s
+   on your clock.
+6. **Opponents.** The same estimate is run on your opponents' moves. They are many players
+   with known ratings, so their pooled estimate against their real average is a built-in
+   check on the method.
+7. **Uncertainty.** 2,000 bootstrap resamples of whole games, not single moves, because
+   moves within a game are correlated. Single-game estimates are labelled as noisy.
+8. **Correction.** `raw = α + β × rating` is fitted in validation (see below), and the
+   report shows `(raw − α) / β`, on the pool's own rating scale.
+9. **Win probability lost per move.**
+   - Formula (Lichess's): `50 + 50·(2/(1+e^(−0.00368208·cp)) − 1)`, cp clamped to ±1000.
+   - Evals come from Lichess's server analysis where it exists, and from local Stockfish
+     otherwise.
+   - Results are split by game phase (Lichess's phase rules, ported for games without them)
+     and by time left on the mover's clock.
+
+### Rating scales
+
+**What Maia knows.**
+- The Maia-3 model card says training used Lichess games from **January 2023 to July 2025**.
+- The model is conditioned on players' Lichess ratings.
+- The released checkpoints have **no time-control or clock input** (`include_time_info=False`).
+
+**What that means for the raw estimate.** It sits on a single blended Lichess-like scale,
+whatever the platform or speed.
+
+**Your ratings use six different scales.**
+- Lichess and Chess.com ratings are separate systems. At club level, Chess.com numbers run
+  several hundred points lower.
+- Bullet, blitz and rapid pools differ within each site.
+
+**How the report bridges them.** Validation fits the correction per platform × speed pool:
+- one intercept per pool;
+- one slope per site.
+
+So every corrected number is in that pool's own rating points.
+
+### Correctness checks (`tests/test_maia.py`)
+
+- Every legal move maps to a unique vocabulary entry. This covers castling, en passant and
+  under-promotion, for both colours.
+- Probabilities over legal moves sum to 1 (max error 2e-7).
+- Castling is Maia's top move in the Ruy Lopez: 53% for White and 46% for Black.
+- Queen promotion gets 96% for both colours.
+- A forking knight under-promotion rises from 10% at 800 to 37% at 2400.
+- A position and its colour-mirror give identical probabilities.
+- On real games, the authors' history encoding fits played moves better than no history.
+
+## Validation (`validate.py`)
+
+```bash
+python validate.py sample   # ~200 players across the range, 6 pools (~5 min, network only)
+python validate.py score    # Maia on 20 games per player, both modes (~3 h on 4 cores)
+python validate.py fit      # correction, conversion, held-out errors -> data/calibration.json, data/validation.json
+```
+
+**Players.**
+- Sampled by snowball from your opponents and each site's leaderboards.
+- Rating-binned so every part of the range is covered:
+  - Lichess 600–2600;
+  - Chess.com 400–2400.
+- Lichess accounts closed for terms-of-service violations are dropped.
+
+**Games.**
+- Only games played from 1 August 2025 onward, after Maia-3's training window.
+- The 20 most recent per player, scoring that player's moves only.
+
+**Held-out design.**
+- Within each pool, players are sorted by rating and alternately assigned to groups A
+  and B.
+- The correction and the Chess.com → Lichess conversion are fitted on **group A only**.
+- Every error in the report is measured on **group B**.
+
+**Chess.com → Lichess conversion.**
+- From group A's blind-mode estimates: two players whose moves look the same to Maia are
+  treated as equally strong.
+- Used only as Maia's opponent-rating input for Chess.com games in mode (a).
+
+**Reported per pool and mode.**
+- Mean and median absolute error, RMSE and bias.
+- Correlation with the real rating.
+- The error from **guessing group A's average rating** for everyone, with a paired
+  bootstrap 95% interval. The report says plainly when the method is *not* clearly better
+  than this guess.
+- The same comparison restricted to players within ±300 of your rating, which is the
+  harder question of telling nearby players apart.
+
+**Expected error for you.** The test-set error is split into:
+- a systematic part (how wrong the method is for a player even with infinite games);
+- sampling noise.
+
+The trust note combines the systematic part with your own bootstrap noise to give the
+expected error for your number of games.
+
+`estimate.py` picks up `data/calibration.json` and `data/validation.json` automatically.
+Without them every number is labelled **uncalibrated**.
+
+## Files
+
+```
+estimate.py                 command-line entry point
+validate.py                 sampling, scoring, correction fit and held-out error measurement
+mstrength/lichess.py        Lichess download + cache
+mstrength/chesscom.py       Chess.com download (monthly archives) + cache, converted to the same format
+mstrength/maia.py           Maia-3 wrapper: full legal-move distribution, batched over ratings
+mstrength/score.py          per-move log-probabilities at each rating, both modes, cached per game
+mstrength/engine.py         Lichess evals / Stockfish -> win probability lost, game phase
+mstrength/estimator.py      likelihood curves, game-level bootstrap, per-game and rolling estimates
+mstrength/report.py         builds the single-file HTML report from report_template.html
+tests/test_maia.py          correctness checks
+tools/                      helper scripts used for the long background runs
+```

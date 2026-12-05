@@ -1,0 +1,9 @@
+# regenerable caches (downloaded games, Maia scores, engine evals)
+data/cache/
+# logs from long background runs
+data/*.log
+# generated reports (rebuilt by estimate.py on every run)
+reports/
+__pycache__/
+*.pyc
+.venv/
