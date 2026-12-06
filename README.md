@@ -34,12 +34,33 @@ a rebuild is all an update needs.
 - **Strength over time** always uses every game in the pool; the chosen window is shaded
   on it, and you can drag to compare any other stretch.
 
+### Daily updates on GitHub Pages
+
+`.github/workflows/update.yml` rebuilds the dashboard and publishes it with GitHub Pages
+(Settings → Pages → Source: GitHub Actions). It runs:
+- every day at 05:41 UTC;
+- whenever the analysis code or the stored validation results change on `main`;
+- on demand: the page's "Check for new games" link opens the workflow on GitHub, where
+  "Run workflow" starts it (you need to be signed in as the repository's owner).
+
+Each run downloads your newest games, then scores **only the games it hasn't seen**:
+Maia takes about 5 s a game on the runner's 4 cores and Stockfish about 1.5 s more for
+games Lichess never analysed. Earlier results are kept between runs with the Actions
+cache, so a daily run with a few dozen new games takes about 5–10 minutes including
+setup. The first run, or any run after the cache has gone (GitHub drops entries unused for
+7 days), scores everything again: about an hour for 600 games.
+
+To change the accounts, the number of games kept per site and time control, or the
+schedule, edit the `env:` block and the `cron:` line at the top of the workflow. The
+workflow never runs `validate.py` (see below).
+
 ## Install
 
 Python 3.10+.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # optional: CPU-only torch, a much smaller download
 pip install -r requirements.txt        # Maia-3 inference code + torch + python-chess
 sudo apt-get install stockfish          # win-probability stats for games Lichess never analysed (all Chess.com games)
 python tests/test_maia.py               # optional: correctness checks (estimate.py also runs them once per model)
@@ -68,6 +89,9 @@ set `LICHESS_TOKEN`, it is sent too, which raises Lichess's rate limits. No toke
 | `--no-stockfish` | only use Lichess's own server evals for the win-probability charts |
 | `--sf-nodes` | Stockfish nodes per position (default 100k) |
 | `--no-refresh` | don't download new games; use the cache only |
+| `--threads N` | CPU threads for Maia and Stockfish (default 4) |
+| `--out PATH` | where to write the page (default `reports/<names>.html`); a JSON summary goes next to it |
+| `--update-url URL` / `--schedule TEXT` | add a "Check for new games" link and an "About updates" note to the page (the workflow sets these) |
 
 Runtime on 4 CPU cores (fp32) is about 4 s per game, scoring both players at 21 ratings in
 both modes. Stockfish takes about 2 s per game.
@@ -189,6 +213,25 @@ Lichess ratings.
 
 ## Validation (`validate.py`)
 
+Validation is a one-off, on-demand job. It produces the correction and the measured errors
+the dashboard uses (`data/calibration.json`, `data/validation.json`) and is **not** part of
+the daily update. Re-run it when:
+- you change the Maia model or the way moves are scored;
+- you change the correction or the error measurement in `validate.py`;
+- the sites' rating pools may have drifted, say once a year.
+
+Run it on any machine with the install above (your own computer or a cloud session); it
+needs about 3 hours of CPU on 4 cores and a network connection. Then commit the results;
+the push triggers a rebuild of the dashboard with them:
+
+```bash
+python validate.py all --lichess LICHESS_NAME --chesscom CHESSCOM_NAME
+git add data/calibration.json data/validation.json data/validation/
+git commit -m "Refresh validation" && git push
+```
+
+The three steps can also be run separately:
+
 ```bash
 python validate.py sample --lichess LICHESS_NAME --chesscom CHESSCOM_NAME   # ~200 players, 6 pools (~5 min, network only)
 python validate.py score    # Maia on 20 games per player, both modes (~3 h on 4 cores)
@@ -263,6 +306,7 @@ needed, and cached under `data/cache/` (not committed):
 
 ```
 estimate.py                 command-line entry point
+.github/workflows/update.yml  daily rebuild of the dashboard, published on GitHub Pages
 validate.py                 sampling, scoring, correction fit and held-out error measurement
 mstrength/lichess.py        Lichess download + cache
 mstrength/chesscom.py       Chess.com download (monthly archives) + cache, converted to the same format

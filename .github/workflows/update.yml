@@ -1,0 +1,95 @@
+# Rebuilds the dashboard with your newest games and publishes it on GitHub Pages.
+# Runs every day, whenever the analysis code changes, and on demand ("Run workflow").
+# Validation (validate.py) is never run here: it is a one-off job, see the README.
+name: Update dashboard
+
+on:
+  schedule:
+    - cron: "41 5 * * *"      # every day at 05:41 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "estimate.py"
+      - "mstrength/**"
+      - "data/*.json"
+      - "requirements.txt"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+env:
+  LICHESS_USER: kunakunakuna         # space-separated; leave empty for none
+  CHESSCOM_USER: kunakunakunakuna    # space-separated; leave empty for none
+  GAMES: "100"                       # most recent games kept per site and time control
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Stockfish and Python packages
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q stockfish
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt
+
+      # Games, Maia scores and engine evaluations from earlier runs, so only new games are scored.
+      - name: Restore earlier results
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            data/cache
+            ~/.cache/huggingface
+          key: dashboard-${{ github.run_id }}
+          restore-keys: dashboard-
+
+      - name: Fetch new games, score them and rebuild the page
+        run: >
+          python estimate.py
+          --lichess $LICHESS_USER --chesscom $CHESSCOM_USER
+          --speed all --games "$GAMES" --threads 4
+          --out site/index.html
+          --update-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/update.yml"
+          --schedule daily
+
+      # Saved even if the run fails part-way, so a long first run is not lost.
+      - name: Save results for the next run
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            data/cache
+            ~/.cache/huggingface
+          key: dashboard-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

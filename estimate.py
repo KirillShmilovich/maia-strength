@@ -44,6 +44,8 @@ def parse_args(argv=None):
     p.add_argument("--calibration", default=str(ROOT / "data" / "calibration.json"))
     p.add_argument("--validation", default=str(ROOT / "data" / "validation.json"))
     p.add_argument("--out", default=None, help="output HTML path (default reports/<names>.html)")
+    p.add_argument("--update-url", default=None, help="link shown in the page for fetching new games (set by the GitHub workflow)")
+    p.add_argument("--schedule", default=None, help="how often the page is rebuilt, shown next to that link, e.g. 'daily'")
     return p.parse_args(argv)
 
 
@@ -150,7 +152,8 @@ def main(argv=None):
     checks = correctness_checks(scorer, [g for gl in pools.values() for g in gl], cache)
     meta = {"usernames": names, "model": scorer.model_name, "precision": "bf16" if a.bf16 else "fp32",
             "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "games_requested": a.games,
-            "calibrated": bool(cal), "training_window": "Jan 2023 – Jul 2025 (Lichess)", "conversion": conv}
+            "calibrated": bool(cal), "training_window": "Jan 2023 – Jul 2025 (Lichess)", "conversion": conv,
+            "update_url": a.update_url, "schedule": a.schedule}
     from mstrength.report import write_report
     slug = "_".join(n.split(" ")[0].lower() for n in names)
     out = Path(a.out) if a.out else ROOT / "reports" / f"{slug}.html"
