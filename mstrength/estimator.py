@@ -23,6 +23,10 @@ TIME_TROUBLE = 30.0
 CLOCK_BUCKETS = [(0, 10, "<10s"), (10, 30, "10–30s"), (30, 60, "30–60s"), (60, 120, "1–2 min"),
                  (120, 300, "2–5 min"), (300, 1e9, "5+ min")]
 PHASES = ["opening", "middlegame", "endgame"]
+# Lichess's analysis cut-offs: a move that drops the mover's win chance by at least 5 / 10 / 15
+# percentage points is an inaccuracy / mistake / blunder (0.1 / 0.2 / 0.3 on Lichess's -1..+1 scale).
+SLIPS = (5.0, 10.0, 15.0)
+VARIANTS = ("a_all", "b_all", "a_no_tt", "b_no_tt")
 
 
 # ---------------------------------------------------------------------------
@@ -207,12 +211,23 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
     hm = "a" if res["me"]["a_all"]["n_moves"] else "b"   # headline mode (b only if a is unavailable)
     rows, details = [], {}
     rolling_src, pair_src = [], []
+    pg = {"me": {v: [] for v in VARIANTS}, "n_me": {v: [] for v in VARIANTS},
+          "opp": {v: [] for v in VARIANTS[:2]}, "n_opp": {v: [] for v in VARIANTS[:2]}}
     for g in games:
         c = my_color(g, me)
         oc = "b" if c == "w" else "w"
         sc = scores[g["id"]]
         mine = {m: game_curve(sc, c, m, False) for m in ("a", "b")}
         theirs = {m: game_curve(sc, oc, m, False) for m in ("a", "b")}
+        for v in VARIANTS:
+            m, tt = v[0], v.endswith("no_tt")
+            cm = mine[m] if not tt else game_curve(sc, c, m, True)
+            pg["me"][v].append([round(float(x), 2) for x in cm[0]] if cm[1] else None)
+            pg["n_me"][v].append(int(cm[1]))
+            if not tt:
+                ct = theirs[m]
+                pg["opp"][v].append([round(float(x), 2) for x in ct[0]] if ct[1] else None)
+                pg["n_opp"][v].append(int(ct[1]))
         rolling_src.append(mine[hm][0])
         pair_src.append((mine[hm], theirs[hm], g))
         ev = evals.get(g["id"])
@@ -238,6 +253,8 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
             "est_a_edge": bool(mine["a"][1]) and peak(mine["a"][0])[1],
             "n_moves": mine[hm][1], "opp_n_moves": theirs[hm][1],
             "my_wpl": round(float(np.mean(my_w)), 2) if my_w else None,
+            "my_blunders": sum(x >= SLIPS[2] for x in my_w) if wpl else None,
+            "my_mistakes": sum(SLIPS[1] <= x < SLIPS[2] for x in my_w) if wpl else None,
             "opp_wpl": round(float(np.mean(op_w)), 2) if op_w else None,
             "eval_source": ev["source"] if ev else None,
             "plies": len(sc["plies"]),
@@ -246,6 +263,7 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
         details[g["id"]] = game_detail(g, sc, ev, wpl)
     res["games"] = rows
     res["details"] = details
+    res["pergame"] = pg            # aligned with res["games"] (oldest first), for any window of games
     res["vs_opp"] = vs_opponents(pair_src, me, cal_all.get(f"{hm}_all"))
 
     # ---- strength over time (see temporal.py) -------------------------------
@@ -280,46 +298,43 @@ def analyze(games: list[dict], scores: dict, evals: dict, me: set, pool: str,
                          "p_lo": round(float(np.exp(p_lo)), 4), "p_hi": round(float(np.exp(p_hi)), 4),
                          "clock": rec.get("clock"), "best_2000": top_hi[0][0] if top_hi else None})
     infl.sort(key=lambda x: x["delta"])
-    res["influential"] = {"lo": lo, "hi": hi, "down": infl[:12], "up": infl[::-1][:12]}
+    res["influential"] = {"lo": lo, "hi": hi, "down": infl[:60], "up": infl[::-1][:60]}   # the report filters to the games shown
 
     # ---- win probability lost by phase and clock ----------------------------
-    res["wp"] = wp_breakdown(games, scores, evals, me)
+    res["wp_games"] = [wp_game(g, scores[g["id"]]["plies"], win_prob_losses(evals[g["id"]]["cp"]), me)
+                       if evals.get(g["id"]) else None for g in games]
+    res["wp_cats"] = {"phase": PHASES, "clock": [b[2] for b in CLOCK_BUCKETS], "slips": SLIPS}
     src = [(evals.get(g["id"]) or {}).get("source", "none") for g in games]
     res["eval_sources"] = {k: src.count(k) for k in sorted(set(src))}
     return res
 
 
-def wp_breakdown(games, scores, evals, me) -> dict:
-    agg = {who: {"phase": {p: [] for p in PHASES}, "clock": {b[2]: [] for b in CLOCK_BUCKETS}}
-           for who in ("me", "opp")}
-    for g in games:
-        ev = evals.get(g["id"])
-        if not ev:
-            continue
-        wpl = win_prob_losses(ev["cp"])
-        c = my_color(g, me)
-        b = chess.Board()
-        plies = scores[g["id"]]["plies"]
-        for ply, rec in enumerate(plies):
-            who = "me" if rec["color"] == c else "opp"
-            if ply < len(wpl):
-                ph = phase_of(ply, g, b)
-                agg[who]["phase"][ph].append(wpl[ply])
-                clk = rec.get("clock")
-                if clk is not None:
-                    for lo, hi, name in CLOCK_BUCKETS:
-                        if lo <= clk < hi:
-                            agg[who]["clock"][name].append(wpl[ply])
-            b.push(chess.Move.from_uci(rec["uci"]))
+def wp_game(g: dict, plies: list, wpl: list, me: set) -> dict:
+    """Per game and side: [moves, total win% lost, inaccuracies, mistakes, blunders] by game phase and
+    by time left on the mover's clock. Summed over any set of games in the report."""
+    c = my_color(g, me)
+    out = {who: {"phase": {}, "clock": {}} for who in ("me", "opp")}
 
-    def stat(v):
-        if not v:
-            return {"mean": None, "n": 0, "blunder_rate": None}
-        a = np.array(v)
-        return {"mean": round(float(a.mean()), 2), "n": int(len(a)),
-                "blunder_rate": round(float((a >= 20).mean() * 100), 1),
-                "se": round(float(a.std(ddof=1) / np.sqrt(len(a))), 2) if len(a) > 1 else None}
-    return {who: {k: {kk: stat(vv) for kk, vv in d.items()} for k, d in agg[who].items()} for who in agg}
+    def add(d, key, loss):
+        a = d.setdefault(key, [0, 0.0, 0, 0, 0])
+        a[0] += 1
+        a[1] = round(a[1] + loss, 2)
+        if loss >= SLIPS[2]:
+            a[4] += 1
+        elif loss >= SLIPS[1]:
+            a[3] += 1
+        elif loss >= SLIPS[0]:
+            a[2] += 1
+    b = chess.Board()
+    for ply, rec in enumerate(plies):
+        if ply < len(wpl):
+            who = out["me" if rec["color"] == c else "opp"]
+            add(who["phase"], phase_of(ply, g, b), wpl[ply])
+            clk = rec.get("clock")
+            if clk is not None:
+                add(who["clock"], next(name for lo, hi, name in CLOCK_BUCKETS if lo <= clk < hi), wpl[ply])
+        b.push(chess.Move.from_uci(rec["uci"]))
+    return out
 
 
 DETAIL_RATINGS = list(range(600, 2700, 200))      # 11 ratings kept for the move viewer

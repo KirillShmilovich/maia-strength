@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE   a newspaper graphics desk on a chess story: the finding as the title, numbers first, calm prose.
-IDEA    a rating ladder - every platform and time control is a rung on one rating ruler.
-PICTURE the ladder: estimate, 80% range and your real rating on each rung; click a rung to drill in.
+VOICE   a live dashboard: numbers first, no dated prose; every figure is recomputed from the data shown.
+IDEA    a rating ladder - every time control and site is a rung on one rating ruler.
+PICTURE the ladder: estimate, ranges and your real rating on each rung for the chosen window of games.
 COLOUR  white ground, ink text; blue = you, orange = blind mode, slate = opponents; classic wood board.
 TYPE    Libre Franklin 800 titles, Libre Franklin text. LAYOUT 1240px column, cards in a 12-col grid.
 */
@@ -33,10 +33,31 @@ a { color: var(--you); }
 button, select, input { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px); }
 header.top { padding: 36px 0 8px; }
-.kicker { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
-h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; max-width: 26ch; }
-.deck { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 70ch; }
-.deck-line { display: block; margin-top: 6px; } .deck-line b { color: var(--ink); }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+.meta { font-size: 14px; color: var(--ink-2); margin: 0; font-variant-numeric: tabular-nums; }
+.winbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.winbar .toggle { margin: 0; }
+.winbar .wl { font-weight: 600; color: var(--ink); }
+.winbar input { width: 76px; font-size: 16px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; min-height: 36px; }
+details.info { margin: 2px 0 14px; max-width: 80ch; }
+details.info > summary { font-size: 14px; font-weight: 600; color: var(--you); list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary::before { content: "i"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 11px; font-weight: 800; font-style: italic; }
+details.info[open] > summary { margin-bottom: 4px; }
+details.info .body { background: var(--panel); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--ink); }
+details.info .body p { margin: 6px 0; } details.info .body ul { margin: 6px 0; padding-left: 18px; } details.info .body li { margin: 4px 0; }
+details.info .body b { font-weight: 700; }
+.rel { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 14px; }
+.rel li { display: flex; gap: 8px; align-items: baseline; }
+.rel .mk { flex: none; width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); }
+.tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 14px; }
+@media (max-width: 900px) { .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile .dv { font-size: 12.5px; color: var(--ink-3); font-weight: 600; margin-left: 6px; }
+.linkbtn { border: 0; background: none; color: var(--you); font: inherit; font-weight: 600; padding: 6px 0 0; cursor: pointer; min-height: 32px; }
+.tile.sel { border-color: var(--you); box-shadow: inset 0 0 0 1px var(--you); }
+#slipTiles .tile { cursor: pointer; }
+.ctlrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 14px; color: var(--ink-2); flex-wrap: wrap; }
+.ctlrow select { font-size: 16px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); min-height: 40px; }
 h2 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
 h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 .sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 12px; max-width: 75ch; }
@@ -77,7 +98,7 @@ section.band { padding: 34px 0 8px; border-top: 1px solid var(--grid); margin-to
 .seg button:focus-visible, .toggle button:focus-visible { outline: 2px solid var(--you); outline-offset: 1px; }
 /* stat strip */
 .stats { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 14px; margin-top: 12px; }
-@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } .stats .hero { grid-column: span 2; } .stats .opt { display: none; } }
+@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } .stats .hero { grid-column: span 2; } }
 .stat { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
 .stat .k { font-size: 13px; color: var(--ink-2); line-height: 1.3; }
 .stat .v { font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -0.015em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
@@ -86,7 +107,6 @@ section.band { padding: 34px 0 8px; border-top: 1px solid var(--grid); margin-to
 .stat .r { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .trust { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: start; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); }
 .badge { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; font-weight: 700; padding: 4px 10px 4px 7px; border-radius: 999px; background: var(--panel); white-space: nowrap; }
-.trust p { margin: 0; font-size: 14.5px; }
 @media (max-width: 600px) { .trust { grid-template-columns: 1fr; } }
 /* tiles */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -192,15 +212,24 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 <body>
 <div class="wrap">
   <header class="top">
-    <p class="kicker" id="kicker"></p>
-    <h1 id="title"></h1>
-    <p class="deck" id="deck"></p>
+    <h1>Chess strength</h1>
+    <p class="meta" id="metaLine"></p>
   </header>
 
   <div class="card ladder-card">
+    <div class="winbar" id="winbar"></div>
     <div class="legend" id="ladderLegend"></div>
     <div class="chart" id="ladder"></div>
-    <p class="note" id="ladderNote"></p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <p>Each row is one time control on one site, estimated from the games chosen above (the most recent ones in that row).</p>
+      <ul>
+        <li><b>Blue dot</b>: the rating whose moves look most like yours, according to Maia-3.</li>
+        <li><b>Shaded bar</b>: its 80% range from resampling your games. This is only the noise from having a limited number of games.</li>
+        <li><b>Thin whiskers</b>: the 80% range once the method's own error, measured on players with known ratings, is added to that noise. A rating inside the whiskers agrees with the estimate.</li>
+        <li><b>Diamond</b>: your average rating over the same games. <b>Ring</b>: your rating now.</li>
+      </ul>
+      <p>Every site and time control has its own rating scale (a Chess.com 1500 is not a Lichess 1500), so compare each dot with its own diamond rather than with other rows. Fewer games give wider ranges. Click a row to see its details below.</p>
+    </div></details>
   </div>
 
   <div class="poolbar" id="poolbar" aria-label="Choose time control and site"></div>
@@ -209,22 +238,49 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
     <div class="stats" id="stats"></div>
     <div class="trust" id="trust"></div>
   </div>
+  <details class="info" style="margin-top:8px"><summary>What these numbers mean</summary><div class="body">
+    <ul>
+      <li><b>Estimated rating</b>: the rating that best explains your moves in these games, on this site's scale for this time control.</li>
+      <li><b>With the method's error</b>: how far off the estimate could be. It combines the noise from your number of games (the 80% range under the estimate) with the error the method showed on players with known ratings, as an 80% range. Fewer games make both wider.</li>
+      <li><b>Current form</b>: your smoothed strength at your latest game, from the "Is your strength changing?" section. It uses all your games in this pool, whatever the window.</li>
+      <li><b>Reliability</b>: how this pool did in validation: the method's typical error against simply guessing everyone's average rating, the same comparison for players near your rating, and whether the method also misjudges your opponents.</li>
+    </ul>
+  </div></details>
 
   <section class="band">
     <h2>Which rating best explains your moves?</h2>
-    <p class="sub">For every move, Maia-3 gives the probability that a player of a given rating would choose it. The curve is the average over all your scored moves; the higher it sits at a rating, the more your moves look like that rating's moves. Its peak is the raw estimate.</p>
+    <p class="sub">How likely Maia-3 thinks your actual moves were, for a player of each rating. The peak is the estimate.</p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <p>Maia-3 is a neural network trained on millions of human games to predict the move a player of a given rating would make. For every one of your moves it gives the probability of that move at each rating from 600 to 2600.</p>
+      <ul>
+        <li><b>The curve</b>: the average probability of the moves you actually played, at each rating. Where it peaks is the rating your moves look most like.</li>
+        <li><b>The shaded column</b>: where 80% of resampled peaks land.</li>
+        <li><b>How sure is the peak?</b>: your games are resampled with replacement, keeping each game whole, and the peak is recomputed each time. A narrow spike means the number of games is enough to pin it down.</li>
+        <li><b>Two rating rows</b> appear on the axis when this site's scale differs from Maia's own (Lichess) scale. The top row is Maia's scale and the bottom row is the equivalent on yours.</li>
+      </ul>
+      <p>The first 10 half-moves (mostly opening theory) and forced moves are skipped.</p>
+    </div></details>
     <div class="grid">
       <div class="c8">
         <div class="legend" id="lkLegend"></div>
         <div class="chart" id="lkChart"></div>
         <h3>How sure is the peak?</h3>
-        <p class="note" style="margin:0 0 6px">Where the peak lands when your games are resampled 2,000 times (whole games, with replacement).</p>
+        <p class="note" style="margin:0 0 6px">Where the peak lands when your games are resampled 1,000 times (whole games, with replacement).</p>
         <div class="chart" id="bootChart"></div>
         <p class="note" id="bootNote"></p>
       </div>
       <div class="c4">
         <h3 style="margin-top:0">Under different assumptions</h3>
         <div class="tiles" id="tiles"></div>
+        <details class="info" style="margin-top:8px"><summary>What the assumptions mean</summary><div class="body">
+          <ul>
+            <li><b>Told opponent's rating</b> (the main estimate): Maia predicts each move knowing your opponent's real rating. People choose different moves against stronger or weaker opponents, so this is the best-informed version. For Chess.com games the opponent's rating is first converted to Maia's Lichess-based scale.</li>
+            <li><b>Blind</b>: Maia is not told who you played and assumes your opponent is as strong as the rating being tested. No real ratings are used, so it checks that the main estimate isn't just echoing your opponents' ratings. Close agreement is reassuring.</li>
+            <li><b>All moves</b>: every scored move.</li>
+            <li><b>No time trouble</b>: leaves out moves made with under 30 seconds on your clock. Maia never sees the clock, and everyone plays worse when short of time, so if this is much higher, time pressure is costing you.</li>
+          </ul>
+          <p>The small grey number on each tile is its difference from the main estimate.</p>
+        </div></details>
         <div class="callout" id="oppCheck"></div>
       </div>
     </div>
@@ -232,13 +288,21 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 
   <section class="band">
     <h2>Is your strength changing?</h2>
-    <p class="sub">Each game is weak evidence about how well you played that day. The blue line lets your strength drift from game to game, but only as far as the evidence supports, and the band shows how sure it is. Drag across the chart, or pick a range, to compare a stretch of games with the rest.</p>
+    <p class="sub">All your games in this pool, oldest to newest. The shaded stretch is the window chosen at the top; drag across the chart to compare any other stretch with the rest.</p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <ul>
+        <li><b>Faint dots</b>: the estimate from each game alone. One game has only 20–40 scored moves, so these swing by hundreds of points.</li>
+        <li><b>Blue line and band</b>: your smoothed strength and its 80% range. The model lets your strength drift from game to game, but only as far as the games support. A steady change shows up slowly at the ends, so the line can lag.</li>
+        <li><b>Dashed line</b>: the best straight line through your strength over these games. It is the better guide to how fast you are changing.</li>
+        <li><b>Black line</b>: your actual rating. Dotted lines mark breaks of two weeks or more.</li>
+        <li><b>Current form</b>: the smoothed strength at your latest game. <b>Evidence of change</b>: whether letting your strength drift explains your games better than a fixed strength.</li>
+      </ul>
+      <p id="trendNote"></p>
+    </div></details>
     <div class="grid">
       <div class="c8">
-        <div class="toggle" id="rangeBtns" role="group" aria-label="Choose a stretch of games"></div>
         <div class="legend" id="trendLegend"></div>
         <div class="chart" id="trendChart"></div>
-        <p class="note" id="trendNote"></p>
       </div>
       <div class="c4">
         <div class="tiles" id="trendTiles"></div>
@@ -250,7 +314,11 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 
   <section class="band">
     <h2>Game by game</h2>
-    <p class="sub">A single game gives 20–40 scored moves, so single-game estimates swing by hundreds of points: treat each one as a rough reading. Click a dot or a game to open it.</p>
+    <p class="sub">Single games in the chosen window. Click a dot or a game to open it.</p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <p>Each dot is one game. Its position across is how far above or below your rating your moves in that game looked; its height is the same for your opponent. Colour is the result.</p>
+      <p>A single game has only 20–40 scored moves, so treat each dot as a rough reading. A few sharp tactics or one early blunder can move a game by 500 points. Look for patterns across many dots rather than at any one.</p>
+    </div></details>
     <div class="grid">
       <div class="c7"><h3 style="margin-top:0">You vs your opponent, each game</h3><div class="legend" id="vsLegend"></div><div class="chart" id="vsChart"></div></div>
       <div class="c5"><h3 style="margin-top:0">Your standout games</h3><div id="standouts"></div></div>
@@ -258,11 +326,21 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
   </section>
 
   <section class="band">
-    <h2>Where your games slip</h2>
-    <p class="sub">Win probability lost per move (Lichess's win% formula on engine evaluations), you vs your opponents in the same games. Faded rows have fewer than 30 of your moves.</p>
-    <div class="toggle" id="wpToggle" role="group" aria-label="Metric">
-      <button aria-pressed="true" data-m="mean">Average win % lost</button><button aria-pressed="false" data-m="blunder_rate">Moves losing ≥ 20 points</button>
-    </div>
+    <h2>Mistakes by game phase and clock</h2>
+    <p class="sub">How often your moves give away winning chances, next to your opponents in the same games.</p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <ul>
+        <li><b>Win chance</b>: a chess engine's evaluation of the position, turned into the chance that a side goes on to win (Lichess's formula), from 0% to 100%.</li>
+        <li>Each move is scored by how much win chance it gave away. A drop of <b>5–10 points</b> is an <b>inaccuracy</b>, <b>10–15</b> a <b>mistake</b> and <b>15 or more</b> a <b>blunder</b>, the same cut-offs Lichess's game analysis uses. For example, a move that takes you from 60% to 40% is a blunder.</li>
+        <li><b>Per 100 moves</b> makes rows with different numbers of moves comparable.</li>
+        <li><b>Your opponents</b> played the same games at the same time control, so the gap between you and them matters more than either number alone.</li>
+        <li><b>Game phase</b> uses Lichess's rules for where the opening ends and the endgame starts. <b>Clock</b> is the time the mover had left before moving.</li>
+        <li>Faded rows have fewer than 30 of your moves, too few to trust.</li>
+      </ul>
+    </div></details>
+    <div class="tiles four" id="slipTiles"></div>
+    <div class="ctlrow"><label for="slipMeasure">Charts show</label>
+      <select id="slipMeasure"><option value="4">Blunders per 100 moves</option><option value="3">Mistakes per 100 moves</option><option value="2">Inaccuracies per 100 moves</option><option value="avg">Average win chance lost per move</option></select></div>
     <div class="legend" id="wpLegend"></div>
     <div class="grid">
       <div class="c5"><h3 style="margin-top:4px">By game phase</h3><div class="chart" id="wpPhase"></div></div>
@@ -274,6 +352,10 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
   <section class="band">
     <h2>Moves that moved the needle</h2>
     <p class="sub" id="inflSub"></p>
+    <details class="info"><summary>How to read this</summary><div class="body">
+      <p>Some moves are much more typical of stronger players than of weaker ones, or the other way round. These are the moves, from the games in the window, whose probability differed most between a player about 300 points below your estimate and one 300 points above it.</p>
+      <p>The two bars show Maia's chance of the move at each of those levels. Moves Maia expects more often from the stronger player pushed your estimate up; the others pulled it down. They are examples, not the evidence: the estimate uses every scored move. Click a card to open the game at that move.</p>
+    </div></details>
     <div class="toggle" id="inflToggle" role="group" aria-label="Direction">
       <button aria-pressed="true" data-d="up">Pushed it up</button><button aria-pressed="false" data-d="down">Pushed it down</button>
     </div>
@@ -282,7 +364,14 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 
   <section class="band">
     <h2>Game explorer</h2>
-    <p class="sub">Every game in this pool. Click a row to replay it with Maia's view of each move. "Est." columns are single-game estimates and are noisy.</p>
+    <p class="sub">The games in the chosen window. Click a row to replay it with Maia's view of each move.</p>
+    <details class="info"><summary>Columns</summary><div class="body">
+      <ul>
+        <li><b>Rating / Opp. rating</b>: both players' ratings at the time.</li>
+        <li><b>Est. / Opp. est.</b>: the rating that game's moves alone suggest, on this pool's scale. These are noisy, and the bar shows the gap from your rating. "edge" means the estimate hit the end of Maia's 600–2600 range.</li>
+        <li><b>Blunders</b>: your moves that gave away 15 or more points of win chance. <b>Avg. loss</b>: the average win chance you gave away per move.</li>
+      </ul>
+    </div></details>
     <div class="filters">
       <select id="fColor" aria-label="Colour"><option value="">Both colours</option><option value="w">White</option><option value="b">Black</option></select>
       <select id="fResult" aria-label="Result"><option value="">All results</option><option value="W">Wins</option><option value="D">Draws</option><option value="L">Losses</option></select>
@@ -294,6 +383,16 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
 
   <section class="band">
     <h2>Does this actually work?</h2>
+    <details class="info"><summary>How this was tested</summary><div class="body">
+      <ul>
+        <li>About 200 other players with known ratings were scored the same way, on games played after the period Maia-3 was trained on.</li>
+        <li>They were split into two groups: the correction for each site and time control was fitted on one group, and every error shown here was measured on the other, so the method never saw the players it is judged on.</li>
+        <li><b>Typical error</b>: the average gap between the estimate and the real rating.</li>
+        <li><b>Guessing the average rating</b>: the error you would get by guessing that everyone is the fit group's average. The method has to beat this clearly; "clearly" means the 95% interval of the difference excludes zero.</li>
+        <li><b>Players near your rating</b>: the same comparison restricted to test players within 300 points of your average rating in the chosen window. Telling apart players a few hundred points apart is much harder than telling beginners from experts.</li>
+        <li><b>Correction used</b>: the mapping from Maia's raw number to this pool's scale, chosen from four forms by which predicted best on the fit group alone.</li>
+      </ul>
+    </div></details>
     <div id="valid"></div>
   </section>
 
@@ -357,17 +456,104 @@ function path(pts) { return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) 
 function interp(xs, ys, x) { if (x <= xs[0]) return ys[0]; if (x >= xs[xs.length - 1]) return ys[ys.length - 1]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) { const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + t * (ys[i] - ys[i - 1]); } }
 const plat = (k) => k.split("_")[0], speed = (k) => k.split("_")[1];
 const pname = (k) => `${PNAME[plat(k)]} ${speed(k)}`;
-const E = (side) => (side.a_all.n_moves ? side.a_all : side.b_all);
-const est = (e) => e.calibrated != null ? e.calibrated : e.estimate;
-const rng80 = (e) => e.calibrated_ci80 || e.ci80 || [null, null];
-const rng95 = (e) => e.calibrated_ci95 || e.ci95 || [null, null];
-let POOL = ORDER.includes((D.meta.headline || {}).pool) ? D.meta.headline.pool : ORDER.reduce((b, k) => (E(D.results[k].me).n_moves > E(D.results[b].me).n_moves ? k : b), ORDER[0]);
+let POOL = ORDER.includes(D.meta.default_pool) ? D.meta.default_pool : ORDER[0];
 const cur = () => D.results[POOL];
 const calOf = (k, variant) => (D.results[k].me[variant || "a_all"] || {}).calibration;
 const realCal = (k, variant) => { const c = calOf(k, variant); return c && !(c.alpha === 0 && c.beta === 1) ? c : null; };   // null when Maia's scale is the pool's scale
 function toPool(raw, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); return c ? (raw - c.alpha) / c.beta : raw; }
 function toRaw(r, k) { const c = calOf(k, D.results[k].me.a_all.n_moves ? "a_all" : "b_all"); if (c) return c.alpha + c.beta * r; const cv = (D.meta.conversion || {})[speed(k)]; return (plat(k) === "chesscom" && cv) ? cv.intercept + cv.slope * r : r; }
 const RC = { W: ["Win", "--good"], D: ["Draw", "--neutral"], L: ["Loss", "--crit"] };
+
+/* ---------- the window of games, and every estimate recomputed from it ---------- */
+const VARS = ["a_all", "b_all", "a_no_tt", "b_no_tt"], RG = D.results[ORDER[0]].ratings, NB = 1000;
+const hv = (k) => (D.results[k].me.a_all.n_moves ? "a_all" : "b_all");             // the main variant for a pool
+const calV = (k, v) => D.results[k].me[v].calibration || null;
+const conv = (c, raw) => (c ? (raw - c.alpha) / c.beta : raw);
+const NG = Math.max(...ORDER.map(k => D.results[k].games.length));
+let WIN = Math.min(100, NG);
+try { const w = parseInt(localStorage.getItem("ms-window"), 10); if (w >= 5) WIN = Math.min(w, NG); } catch (err) { /* storage unavailable */ }
+const winIdx = (k) => { const n = D.results[k].games.length, w = Math.min(WIN, n); return Array.from({ length: w }, (_, i) => n - w + i); };
+const winGames = (k) => winIdx(k).map(i => D.results[k].games[i]);
+const winIds = (k) => new Set(winGames(k).map(g => g.id));
+function rng32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function peakRaw(sum, G) { let i = 0; for (let j = 1; j < sum.length; j++) if (sum[j] > sum[i]) i = j; if (i === 0 || i === sum.length - 1) return G[i];
+  const a = sum[i - 1], b = sum[i], c = sum[i + 1], den = a - 2 * b + c; const off = den < 0 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den)) : 0; return G[i] + (G[1] - G[0]) * off; }
+const pct = (arr, p) => { const a = Array.from(arr).sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1))))]; };
+const mean = (a) => a.length ? a.reduce((t, x) => t + x, 0) / a.length : null;
+const sdev = (a) => { const m = mean(a); return Math.sqrt(a.reduce((t, x) => t + (x - m) * (x - m), 0) / Math.max(1, a.length - 1)); };
+const MEMO = new Map();
+const memo = (key, fn) => { if (!MEMO.has(key)) MEMO.set(key, fn()); return MEMO.get(key); };
+/* Resample whole games (with replacement) and refit: the same method as the Python report. */
+function fitSide(k, side, v) {
+  return memo(`${k}|${side}|${v}|${WIN}`, () => {
+    const r = D.results[k], C = r.pergame[side][v], N = r.pergame["n_" + side][v], cal = calV(k, v), K = RG.length;
+    const use = winIdx(k).filter(i => C[i]); if (!use.length) return { n_games: 0, n_moves: 0 };
+    const sum = new Float64Array(K); for (const i of use) for (let j = 0; j < K; j++) sum[j] += C[i][j];
+    const raw = peakRaw(sum, RG), rnd = rng32(17), bootsRaw = new Float64Array(NB), s2 = new Float64Array(K), n = use.length;
+    for (let b = 0; b < NB; b++) { s2.fill(0); for (let m = 0; m < n; m++) { const c = C[use[Math.floor(rnd() * n)]]; for (let j = 0; j < K; j++) s2[j] += c[j]; } bootsRaw[b] = peakRaw(s2, RG); }
+    const boots = Array.from(bootsRaw, x => conv(cal, x)), nm = use.reduce((t, i) => t + N[i], 0);
+    return { n_games: n, n_moves: nm, sum, raw, est: conv(cal, raw), cal, bootsRaw, boots, sd: sdev(boots),
+      lo: pct(boots, 0.1), hi: pct(boots, 0.9), lo95: pct(boots, 0.025), hi95: pct(boots, 0.975),
+      rawLo: pct(bootsRaw, 0.1), rawHi: pct(bootsRaw, 0.9), edge: raw <= RG[0] || raw >= RG[K - 1] };
+  });
+}
+/* You minus your opponents in the same games, from the same resamples, so shared biases cancel. */
+function vsOpp(k) {
+  return memo(`vs|${k}|${WIN}`, () => {
+    const r = D.results[k], v = hv(k), A = r.pergame.me[v], B = r.pergame.opp[v], cal = calV(k, v), K = RG.length;
+    const use = winIdx(k).filter(i => A[i] && B[i]); if (use.length < 8) return null;
+    const pk = (C, idxs) => { const t = new Float64Array(K); for (const i of idxs) for (let j = 0; j < K; j++) t[j] += C[i][j]; return conv(cal, peakRaw(t, RG)); };
+    const d0 = pk(A, use) - pk(B, use), rnd = rng32(29), d = [], n = use.length;
+    for (let b = 0; b < 600; b++) { const idx = Array.from({ length: n }, () => use[Math.floor(rnd() * n)]); d.push(pk(A, idx) - pk(B, idx)); }
+    const G = use.map(i => r.games[i]), my = mean(G.map(g => g.my_rating)), op = mean(G.map(g => g.opp_rating));
+    return { n: n, diff: d0, lo: pct(d, 0.1), hi: pct(d, 0.9), my, op, adj: op + d0, adjLo: op + pct(d, 0.1), adjHi: op + pct(d, 0.9) };
+  });
+}
+const valOf = (k, v) => { const o = (((D.validation || {}).by_pool || {})[k] || {})[v || hv(k)]; return o && o.usable ? o : null; };
+/* Held-out error for validation players within 300 of a rating, against guessing the fit group's mean in that band. */
+function nearUser(vp, rating, half = 300) {
+  if (!vp || rating == null || !vp.test_points) return null;
+  const pts = vp.test_points.filter(p => Math.abs(p.actual - rating) <= half), fit = (vp.fit_actuals || []).filter(a => Math.abs(a - rating) <= half);
+  if (pts.length < 5 || !fit.length) return null;
+  const base = mean(fit), ae = pts.map(p => Math.abs(p.cal - p.actual)), be = pts.map(p => Math.abs(p.actual - base)), rnd = rng32(1), d = [];
+  for (let b = 0; b < 3000; b++) { let t = 0; for (let m = 0; m < pts.length; m++) { const i = Math.floor(rnd() * pts.length); t += ae[i] - be[i]; } d.push(t / pts.length); }
+  return { lo: Math.round(rating - half), hi: Math.round(rating + half), n: pts.length, mae: mean(ae), base: mean(be), ciHi: pct(d, 0.975), beats: pct(d, 0.975) < 0 };
+}
+/* Everything the ladder and the summary need for one pool, for the current window. */
+function poolStat(k) {
+  return memo(`pool|${k}|${WIN}`, () => {
+    const r = D.results[k], v = hv(k), me = fitSide(k, "me", v), G = winGames(k), vp = valOf(k, v);
+    const rating = mean(G.map(g => g.my_rating)), calibrated = !!me.cal || !!(vp && vp.cal && vp.cal.form === "none");
+    const expErr = vp && me.sd != null ? Math.sqrt(vp.systematic_sd ** 2 + me.sd ** 2) : null, err80 = expErr != null ? 1.2816 * expErr : null;   // one sd, and the 80% half-width
+    return { k, v, me, G, rating, rmin: Math.min(...G.map(g => g.my_rating)), rmax: Math.max(...G.map(g => g.my_rating)),
+      first: G[0].ts, last: G[G.length - 1].ts, vp, expErr, err80, calibrated };
+  });
+}
+function reliability(k) {
+  const p = poolStat(k), vp = p.vp, out = { level: "low", items: [] };
+  if (!vp) { out.items.push(["--crit", "No validation for this pool: the number is Maia's raw estimate and its error is unknown."]); return out; }
+  out.level = !vp.beats_baseline ? "low" : p.expErr < 150 ? "good" : p.expErr < 250 ? "moderate" : "low";
+  out.items.push([vp.beats_baseline ? "--good" : "--crit", `Validation: typical error ±${R(vp.mae_cal)}, against ±${R(vp.mae_baseline)} for guessing the average rating (${vp.n_test} held-out players)${vp.beats_baseline ? "" : ", not clearly better"}.`]);
+  out.items.push(["--you", `With the method's own error, these ${p.me.n_games} games give an 80% range of ±${R(p.err80)}.`]);
+  const nu = nearUser(vp, p.rating);
+  if (nu) { const worse = nu.mae > nu.base;
+    out.items.push([nu.beats ? "--good" : worse ? "--crit" : "--warn", `Players rated ${nu.lo}–${nu.hi}: ±${R(nu.mae)} against ±${R(nu.base)} for guessing (${nu.n} players): ${nu.beats ? "clearly better" : worse ? "no better than guessing" : "too few to tell"}.`]);
+    if (!nu.beats) out.level = out.level === "good" ? "moderate" : "low"; }
+  const o = fitSide(k, "opp", p.v), oa = mean(p.G.map(g => g.opp_rating));
+  if (o.n_games && (oa < o.lo || oa > o.hi)) { out.items.push(["--warn", `Maia also puts your opponents in these games ${sgn(o.est - oa)} from their real average, a bias shared by players at your level here.`]); if (out.level === "good") out.level = "moderate"; }
+  if (p.me.n_games < 30) out.level = "low";
+  return out;
+}
+function setWindow(n) { WIN = Math.max(5, Math.min(NG, Math.round(n) || NG)); try { localStorage.setItem("ms-window", String(WIN)); } catch (err) { /* ignore */ } SEL_POOL = null; renderWinbar(); renderPool(); }
+function renderWinbar() {
+  const host = $("winbar"); host.replaceChildren();
+  h("span", { class: "wl" }, host, "Recent games per row");
+  const tg = h("div", { class: "toggle", role: "group", "aria-label": "Number of recent games" }, host);
+  const opts = [10, 25, 50, 100, 200, 500].filter(n => n < NG).concat([NG]);
+  for (const n of opts) { const b = h("button", { "aria-pressed": String(WIN === n) }, tg, n === NG ? `All ${n}` : String(n)); b.onclick = () => setWindow(n); }
+  const inp = h("input", { type: "number", min: 5, max: NG, value: WIN, "aria-label": "Custom number of recent games", title: "Any number of recent games" }, host);
+  inp.addEventListener("change", () => setWindow(+inp.value));
+}
 
 /* ---------- tooltip + small helpers ---------- */
 const tip = $("tip");
@@ -415,27 +601,26 @@ function pressGroup(host, attr, onPick) { host.addEventListener("click", (e) => 
 
 /* ---------- header ---------- */
 function renderHeader() {
-  const m = D.meta;
-  $("kicker").textContent = `Maia-3 strength report · ${m.usernames.join(" · ")} · ${m.generated}`;
-  $("title").textContent = m.headline.title; const dk = $("deck"); dk.replaceChildren();
-  if (m.headline.deck_items) for (const t of m.headline.deck_items) { const i = t.indexOf(": "), line = h("span", { class: "deck-line" }, dk); h("b", null, line, t.slice(0, i + 1)); line.append(t.slice(i + 1)); }
-  else dk.textContent = m.headline.deck;
-  $("foot").textContent = `Generated by estimate.py · ${m.model} (${m.precision}) · Maia-3 trained on ${m.training_window} · ${m.calibrated ? "corrected with validate.py" : "uncalibrated"}`;
+  const m = D.meta, all = ORDER.flatMap(k => D.results[k].games), ts = all.map(g => g.ts);
+  const d = (t) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  $("metaLine").textContent = `${m.usernames.join(" · ")} · ${all.length} games from ${d(Math.min(...ts))} to ${d(Math.max(...ts))} · updated ${m.generated}`;
+  $("foot").textContent = `Generated by estimate.py · ${m.model} (${m.precision}) · Maia-3 trained on ${m.training_window} · ${m.calibrated ? "corrected with validate.py" : "uncalibrated"} · re-run estimate.py to refresh`;
 }
 
 /* ---------- the rating ladder ---------- */
 function ladder() {
   legend($("ladderLegend"), [{ label: "Estimated rating", kind: "k-dot", color: V("--you") }, { label: "80% range", kind: "k-band" },
-    { label: "Expected error (from validation)", color: V("--you") }, { label: "Your average rating in these games", kind: "k-dia" }, { label: "Rating now", kind: "k-ring" }]);
+    { label: "80% range with the method's error", color: V("--you") }, { label: "Your average rating in these games", kind: "k-dia" }, { label: "Rating now", kind: "k-ring" }]);
   const host = $("ladder"), narrow = (host.clientWidth || 800) < 640;
   const cap = (t) => t.replace(/^./, c => c.toUpperCase());
   const groups = SPEEDS.map(sp => ({ label: cap(sp), pools: ORDER.filter(k => speed(k) === sp) })).filter(g => g.pools.length);
   const rowH = narrow ? 62 : 52, headH = 32;
   const H = groups.reduce((a, g) => a + headH + g.pools.length * rowH, 0) + 28;
   const m = narrow ? { l: 12, r: 12, t: 0, b: 26 } : { l: 160, r: 150, t: 0, b: 26 };
-  const f = frame(host, H, m);
+  const f = frame(host, H, m), P = Object.fromEntries(ORDER.map(k => [k, poolStat(k)]));
   let lo = 1e9, hi = -1e9;
-  for (const k of ORDER) { const r = D.results[k], e = E(r.me), [a, b] = rng80(e); [a, b, r.actual.mean, r.actual.current, est(e), r.trust.expected_error ? est(e) - r.trust.expected_error : null, r.trust.expected_error ? est(e) + r.trust.expected_error : null].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); }
+  for (const k of ORDER) { const p = P[k], e = p.me, xe = p.err80;
+    [e.lo, e.hi, p.rating, D.results[k].actual.current, e.est, xe ? e.est - xe : null, xe ? e.est + xe : null].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); }
   lo = Math.floor((lo - 80) / 100) * 100; hi = Math.ceil((hi + 80) / 100) * 100;
   if (hi - lo < 600) { const c = (hi + lo) / 2; lo = Math.floor((c - 300) / 100) * 100; hi = lo + 600; }
   const x = scale(lo, hi, f.m.l, f.m.l + f.iw);
@@ -445,13 +630,12 @@ function ladder() {
     st(f.svg, narrow ? 12 : 10, y0 + 22, g.label, { class: "t-big" });
     y0 += headH;
     for (const k of g.pools) {
-      const r = D.results[k], e = E(r.me), [a, b] = rng80(e), v = est(e), act = r.actual.mean, selected = k === POOL;
+      const r = D.results[k], p = P[k], e = p.me, a = e.lo, b = e.hi, v = e.est, act = p.rating, xe = p.err80, selected = k === POOL;
       const gRow = s("g", { class: "rowhit", role: "button", "aria-label": `${pname(k)}: estimate ${R(v)}, rated ${R(act)}. Show details.` }, f.svg);
       s("rect", { class: "bgrow", x: 0, y: y0 + 2, width: f.W, height: rowH - 4, rx: 10, fill: selected ? V("--you-soft") : "transparent" }, gRow);
       const cy = narrow ? y0 + rowH - 18 : y0 + rowH / 2;
       if (narrow) st(gRow, 12, y0 + 20, `${PNAME[plat(k)]} · ${e.n_games} games`, { class: "t-ink" });
       else { st(gRow, 10, cy - 2, PNAME[plat(k)], { class: "t-ink", "font-size": 14 }); st(gRow, 10, cy + 14, `${e.n_games} games · ${e.n_moves} moves`, { "font-size": 11.5 }); }
-      const xe = r.trust.expected_error;
       if (xe && v != null) { s("line", { x1: x(v - xe), x2: x(v + xe), y1: cy, y2: cy, stroke: V("--you"), "stroke-width": 1.5, opacity: 0.55 }, gRow);
         for (const t of [v - xe, v + xe]) s("line", { x1: x(t), x2: x(t), y1: cy - 6, y2: cy + 6, stroke: V("--you"), "stroke-width": 1.5, opacity: 0.55 }, gRow); }
       if (a != null) s("rect", { x: x(a), y: cy - 8, width: Math.max(4, x(b) - x(a)), height: 16, rx: 8, fill: V("--you-wash") }, gRow);
@@ -459,20 +643,20 @@ function ladder() {
       if (r.actual.current) s("circle", { cx: x(r.actual.current), cy, r: 4.5, fill: V("--bg"), stroke: V("--ink-2"), "stroke-width": 2 }, gRow);
       if (act != null) s("rect", { x: x(act) - 5, y: cy - 5, width: 10, height: 10, fill: V("--ink"), transform: `rotate(45 ${x(act)} ${cy})` }, gRow);
       s("circle", { cx: x(v), cy, r: 8, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2.5 }, gRow);
-      const d = v - act, uncal = e.calibrated == null ? " raw" : "";
+      const d = v - act, uncal = e.cal ? "" : " raw";
       if (narrow) st(gRow, f.W - 12, y0 + 20, `${R(v)}${uncal} vs ${R(act)} (${sgn(d)})`, { "text-anchor": "end", class: "t-ink" });
       else { st(gRow, f.W - 10, cy - 1, `${R(v)}`, { "text-anchor": "end", class: "t-huge" }); st(gRow, f.W - 10, cy + 15, `rated ${R(act)} · ${sgn(d)}${uncal}`, { "text-anchor": "end", "font-size": 11.5 }); }
-      hit(gRow, (evt) => showTip(evt, pname(k), [
+      hit(gRow, (evt) => showTip(evt, `${pname(k)} · ${shortDate(p.first)} – ${shortDate(p.last)}`, [
         { color: V("--you"), dot: true, value: R(v), label: `estimate${uncal}` },
-        { value: `${R(a)}–${R(b)}`, label: "80% range (your games resampled)" }, { value: R(act), label: "your average rating in these games" },
+        { value: `${R(a)}–${R(b)}`, label: "80% range (your games resampled)" },
+        xe ? { value: "±" + R(xe), label: "80% range with the method's own error" } : null,
+        { value: R(act), label: "your average rating in these games" },
         r.actual.current ? { value: String(r.actual.current), label: "rating now" } : null,
         r.timeline ? { color: V("--you"), value: R(r.timeline.track.current.p50), label: "current form (latest game, smoothed)" } : null,
-        r.trust.expected_error ? { value: "±" + r.trust.expected_error, label: "expected error, from validation" } : null,
         { value: "", label: "click to explore below" }].filter(Boolean)), () => selectPool(k, true));
       y0 += rowH;
     }
   }
-  $("ladderNote").textContent = "Grouped by type of game. Each row is on that site's own rating scale: a Chess.com 1500 and a Lichess 1500 are not the same strength, and bullet, blitz and rapid pools differ too. The shaded range is only the noise in your own games; the thin whiskers add the method's own error measured in validation, so a rating inside the whiskers is consistent with the estimate. Click a row to explore it below.";
 }
 
 /* ---------- pool bar + headline stats ---------- */
@@ -487,30 +671,33 @@ function poolbar() {
 }
 function selectPool(k, scroll) { POOL = k; renderPool(); if (scroll) $("poolbar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 function badge(level) {
-  const map = { low: ["Low trust", "--crit", "!"], moderate: ["Moderate trust", "--warn", "~"], good: ["Good trust", "--good", "✓"] };
+  const map = { low: ["Low reliability", "--crit", "!"], moderate: ["Moderate reliability", "--warn", "~"], good: ["Good reliability", "--good", "✓"] };
   const [txt, col, sym] = map[level] || map.low; const b = h("span", { class: "badge" });
   const sv = s("svg", { width: 16, height: 16, viewBox: "0 0 16 16" }, b); s("circle", { cx: 8, cy: 8, r: 7, fill: V(col) }, sv);
   st(sv, 8, 12, sym, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: level === "moderate" ? "#15171a" : "#fff" }); h("span", null, b, txt); return b;
 }
 function renderStats() {
-  const r = cur(), e = E(r.me), host = $("stats"); host.replaceChildren();
-  const [a, b] = rng80(e);
+  const r = cur(), p = poolStat(POOL), e = p.me, host = $("stats"); host.replaceChildren();
   const tile = (cls, k, v, sub) => { const t = h("div", { class: "stat " + cls }, host); h("div", { class: "k" }, t, k); h("div", { class: "v" }, t, v); h("div", { class: "r" }, t, sub); };
-  tile("hero", `${pname(POOL)}: estimated rating${e.calibrated == null ? " (raw, uncorrected)" : ""}`, R(est(e)), `80% range ${R(a)}–${R(b)} · ${e.n_games} games, ${e.n_moves} moves`);
-  tile("", "Your average rating in these games", R(r.actual.mean), `${r.actual.min}–${r.actual.max}` + (r.actual.current ? ` · now ${r.actual.current}` : ""));
-  const bl = r.me.b_all; tile("", "Blind estimate (no ratings used)", R(est(bl)), `80% range ${R(rng80(bl)[0])}–${R(rng80(bl)[1])}`);
-  const nt = r.me[e === r.me.a_all ? "a_no_tt" : "b_no_tt"]; tile("opt", "Without moves made with < 30 s left", R(est(nt)), `${nt.n_moves} moves · 80% ${R(rng80(nt)[0])}–${R(rng80(nt)[1])}`);
-  const tr = $("trust"); tr.replaceChildren(); tr.appendChild(badge(r.trust.level)); h("p", null, tr, r.trust.text);
+  tile("hero", `${pname(POOL)}: estimated rating${e.cal ? "" : " (raw, uncorrected)"}`, R(e.est), `80% range ${R(e.lo)}–${R(e.hi)} · ${e.n_games} games, ${e.n_moves} moves`);
+  tile("", "Your rating in these games", R(p.rating), `${p.rmin}–${p.rmax}` + (r.actual.current ? ` · now ${r.actual.current}` : ""));
+  tile("", "With the method's error", p.err80 != null ? "±" + R(p.err80) : "–", p.err80 != null ? `80% range ${R(e.est - p.err80)}–${R(e.est + p.err80)}` : "not validated for this pool");
+  const tl = r.timeline;
+  tile("", "Current form (latest game)", tl ? R(tl.track.current.p50) : "–", tl ? `80% range ${R(tl.track.current.p10)}–${R(tl.track.current.p90)}` : "too few games to track");
+  const rel = reliability(POOL), tr = $("trust"); tr.replaceChildren(); tr.appendChild(badge(rel.level));
+  const ul = h("ul", { class: "rel" }, tr);
+  for (const [col, txt] of rel.items) { const li = h("li", null, ul); h("span", { class: "mk" }, li).style.background = V(col); h("span", null, li, txt); }
 }
 
 /* ---------- likelihood curve ---------- */
 function lkChart() {
-  const r = cur(), Rs = r.ratings, A = r.me.a_all, B = r.me.b_all, hasA = A.n_moves > 0;
-  const ga = hasA ? A.curve_mean.map(v => Math.exp(v) * 100) : [], gb = B.curve_mean.map(v => Math.exp(v) * 100);
+  const p = poolStat(POOL), A = fitSide(POOL, "me", "a_all"), B = fitSide(POOL, "me", "b_all"), hasA = A.n_moves > 0;
+  const cm = (F) => F.n_moves ? Array.from(F.sum, v => v / F.n_moves) : [];
+  const ca = cm(A), cb = cm(B), ga = ca.map(v => Math.exp(v) * 100), gb = cb.map(v => Math.exp(v) * 100);
   const cal = realCal(POOL, hasA ? "a_all" : "b_all");
-  legend($("lkLegend"), [hasA ? { label: "Told your opponent's real rating (mode a)", color: V("--you") } : null, { label: "Blind: no ratings used (mode b)", color: V("--blind") },
-    { label: `Your average rating, ${R(r.actual.mean)}`, color: V("--ink") }].filter(Boolean));
-  const f = frame($("lkChart"), 310, { l: 58, r: 16, t: 28, b: cal ? 64 : 44 });
+  legend($("lkLegend"), [hasA ? { label: "Told your opponent's real rating", color: V("--you") } : null, B.n_moves ? { label: "Blind: no ratings used", color: V("--blind") } : null,
+    { label: `Your average rating, ${R(p.rating)}`, color: V("--ink") }].filter(Boolean));
+  const f = frame($("lkChart"), 310, { l: 64, r: 16, t: 28, b: cal ? 64 : 44 });
   const all = ga.concat(gb), ymin = Math.min(...all), ymax = Math.max(...all), pad = (ymax - ymin) * 0.12 || 1;
   const x = scale(600, 2600, f.m.l, f.m.l + f.iw), y = scale(ymin - pad, ymax + pad, f.m.t + f.ih, f.m.t);
   const xt = (f.iw < 420 ? [600, 1100, 1600, 2100, 2600] : [600, 1000, 1400, 1800, 2200, 2600]);
@@ -519,95 +706,88 @@ function lkChart() {
     for (const v of xt) { const pv = toPool(v, POOL); st(f.svg, x(v), f.m.t + f.ih + 36, pv < 100 ? "<100" : R(pv), { "text-anchor": "middle", class: "t-ink", "font-size": 11.5 }); }
     st(f.svg, f.m.l + f.iw / 2, f.H - 4, f.iw < 420 ? `Maia's scale (top), ${pname(POOL)} (bottom)` : `Rating: Maia's scale (top row) and your ${pname(POOL)} equivalent (bottom row)`, { "text-anchor": "middle", class: "t-title" });
   } else st(f.svg, f.m.l + f.iw / 2, f.H - 4, "Rating (Maia's scale, uncorrected)", { "text-anchor": "middle", class: "t-title" });
-  const ref = hasA ? A : B, [lo, hi] = ref.ci80 || [];
-  if (lo != null) s("rect", { x: x(lo), y: f.m.t, width: Math.max(2, x(hi) - x(lo)), height: f.ih, fill: hasA ? V("--you-wash") : V("--blind-wash") }, f.svg);
-  const actRaw = toRaw(r.actual.mean, POOL);
+  const ref = hasA ? A : B, refC = hasA ? ca : cb;
+  s("rect", { x: x(ref.rawLo), y: f.m.t, width: Math.max(2, x(ref.rawHi) - x(ref.rawLo)), height: f.ih, fill: hasA ? V("--you-wash") : V("--blind-wash") }, f.svg);
+  const actRaw = toRaw(p.rating, POOL);
   if (actRaw >= 600 && actRaw <= 2600) {
     s("line", { x1: x(actRaw), x2: x(actRaw), y1: f.m.t - 6, y2: f.m.t + f.ih, stroke: V("--ink"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, f.svg);
-    const left = actRaw < ref.estimate; st(f.svg, x(actRaw) + (left ? -6 : 6), f.m.t + f.ih - 8, `you're rated ${R(r.actual.mean)}`, { "text-anchor": left ? "end" : "start", class: "t-ink" });
+    const left = actRaw < ref.raw; st(f.svg, x(actRaw) + (left ? -6 : 6), f.m.t + f.ih - 8, `you're rated ${R(p.rating)}`, { "text-anchor": left ? "end" : "start", class: "t-ink" });
   }
-  const series = [[gb, V("--blind"), B]].concat(hasA ? [[ga, V("--you"), A]] : []);
-  for (const [vals, col, Ee] of series) {
-    const line = path(Rs.map((rr, i) => [x(rr), y(vals[i])]));
-    if (Ee === ref) s("path", { d: line + `L${x(2600)},${f.m.t + f.ih}L${x(600)},${f.m.t + f.ih}Z`, fill: col, opacity: 0.07 }, f.svg);
+  const series = (B.n_moves ? [[gb, V("--blind"), B, cb]] : []).concat(hasA ? [[ga, V("--you"), A, ca]] : []);
+  for (const [vals, col, F] of series) {
+    const line = path(RG.map((rr, i) => [x(rr), y(vals[i])]));
+    if (F === ref) s("path", { d: line + `L${x(2600)},${f.m.t + f.ih}L${x(600)},${f.m.t + f.ih}Z`, fill: col, opacity: 0.07 }, f.svg);
     s("path", { d: line, fill: "none", stroke: col, "stroke-width": 2.5, "stroke-linejoin": "round" }, f.svg);
   }
-  for (const [, col, Ee] of series) { const ye = Math.exp(interp(Rs, Ee.curve_mean, Ee.estimate)) * 100; s("circle", { cx: x(Ee.estimate), cy: y(ye), r: 5.5, fill: col, stroke: V("--bg"), "stroke-width": 2 }, f.svg); }
-  const ye = Math.exp(interp(Rs, ref.curve_mean, ref.estimate)) * 100;
-  const lab = `peak ${R(ref.estimate)}` + (cal ? ` = ${R(est(ref))} on your scale` : "");
-  const lx = Math.max(f.m.l + 60, Math.min(f.m.l + f.iw - 60, x(ref.estimate)));
+  for (const [, col, F, c] of series) s("circle", { cx: x(F.raw), cy: y(Math.exp(interp(RG, c, F.raw)) * 100), r: 5.5, fill: col, stroke: V("--bg"), "stroke-width": 2 }, f.svg);
+  const ye = Math.exp(interp(RG, refC, ref.raw)) * 100;
+  const lab = `peak ${R(ref.raw)}` + (cal ? ` = ${R(ref.est)} on your scale` : "");
+  const lx = Math.max(f.m.l + 60, Math.min(f.m.l + f.iw - 60, x(ref.raw)));
   st(f.svg, lx, Math.max(14, y(ye) - 12), lab, { "text-anchor": "middle", class: "t-ink" });
-  crosshair(f, x, Rs, (i) => ({ title: `Maia rating ${Rs[i]}` + (cal ? ` ≈ ${R(toPool(Rs[i], POOL))} ${pname(POOL)}` : ""), rows: [
-    hasA ? { color: V("--you"), value: ga[i].toFixed(2) + "%", label: "avg. chance, mode a" } : null,
-    { color: V("--blind"), value: gb[i].toFixed(2) + "%", label: "avg. chance, blind" }].filter(Boolean) }));
+  crosshair(f, x, RG, (i) => ({ title: `Maia rating ${RG[i]}` + (cal ? ` ≈ ${R(toPool(RG[i], POOL))} ${pname(POOL)}` : ""), rows: [
+    hasA ? { color: V("--you"), value: ga[i].toFixed(2) + "%", label: "avg. chance, told opponent's rating" } : null,
+    B.n_moves ? { color: V("--blind"), value: gb[i].toFixed(2) + "%", label: "avg. chance, blind" } : null].filter(Boolean) }));
 }
 function bootChart() {
-  const r = cur(), e = E(r.me), hist = e.boot_hist || [], col = e === r.me.a_all ? V("--you") : V("--blind");
-  const f = frame($("bootChart"), 100, { l: 58, r: 16, t: 6, b: 24 });
-  const x = scale(600, 2600, f.m.l, f.m.l + f.iw), tot = hist.reduce((a, b) => a + b, 0) || 1, mx = Math.max(1, ...hist), y = scale(0, mx, f.m.t + f.ih, f.m.t);
+  const v = hv(POOL), F = fitSide(POOL, "me", v), col = v === "a_all" ? V("--you") : V("--blind");
+  const hist = new Array(41).fill(0); for (const b of F.bootsRaw) hist[Math.max(0, Math.min(40, Math.floor((b - 550) / 50)))]++;
+  const f = frame($("bootChart"), 100, { l: 64, r: 16, t: 6, b: 24 });
+  const x = scale(600, 2600, f.m.l, f.m.l + f.iw), tot = F.bootsRaw.length || 1, mx = Math.max(1, ...hist), y = scale(0, mx, f.m.t + f.ih, f.m.t);
   axes(f, x, y, f.iw < 420 ? [600, 1100, 1600, 2100, 2600] : [600, 1000, 1400, 1800, 2200, 2600], [], String, String);
   const bw = x(650) - x(600);
   hist.forEach((c, i) => { if (!c) return; const x0 = x(550 + i * 50) + 1, top = y(c), hh = f.m.t + f.ih - top, rr = Math.min(3, hh / 2, (bw - 2) / 2);
     const bar = s("path", { d: `M${x0},${f.m.t + f.ih}V${top + rr}q0,-${rr} ${rr},-${rr}h${Math.max(0, bw - 2 - 2 * rr)}q${rr},0 ${rr},${rr}V${f.m.t + f.ih}Z`, fill: col }, f.svg);
     const lab = `Maia ${550 + i * 50}–${600 + i * 50}` + (realCal(POOL) ? ` (≈ ${R(toPool(550 + i * 50, POOL))}–${R(toPool(600 + i * 50, POOL))} on your scale)` : "");
     hit(bar, (evt) => showTip(evt, lab, [{ value: (c / tot * 100).toFixed(1) + "%", label: "of resamples peak here" }])); });
-  const [lo, hi] = rng80(e), [l95, h95] = rng95(e);
-  $("bootNote").textContent = `80% of resamples give ${R(lo)}–${R(hi)}, 95% give ${R(l95)}–${R(h95)}` + (e.calibrated != null ? ` (your ${pname(POOL)} scale)` : "") + ". This is only game-to-game noise in your own sample; the validation section below adds the method's own error.";
+  $("bootNote").textContent = `${F.n_games} games resampled ${NB.toLocaleString()} times: 80% give ${R(F.lo)}–${R(F.hi)}, 95% give ${R(F.lo95)}–${R(F.hi95)}` + (F.cal ? ` (your ${pname(POOL)} scale)` : "") + ". This is only the noise from a limited number of games; the range with the method's error, above, also includes the error measured in validation.";
 }
 function tiles() {
-  const r = cur(), host = $("tiles"); host.replaceChildren();
+  const host = $("tiles"); host.replaceChildren(); const main = hv(POOL), m = fitSide(POOL, "me", main);
   for (const [k, t1, t2] of [["a_all", "Told opponent's rating", "all moves"], ["b_all", "Blind", "all moves"], ["a_no_tt", "Told opponent's rating", "no time trouble"], ["b_no_tt", "Blind", "no time trouble"]]) {
-    const e = r.me[k], t = h("div", { class: "tile" }, host);
-    h("div", { class: "k" }, t, `${t1}, ${t2}`); h("div", { class: "v" }, t, e.n_moves ? R(est(e)) : "–");
-    h("div", { class: "r" }, t, e.n_moves ? `80% ${R(rng80(e)[0])}–${R(rng80(e)[1])} · ${e.n_moves} moves` : "not available");
+    const e = fitSide(POOL, "me", k), t = h("div", { class: "tile" }, host);
+    h("div", { class: "k" }, t, `${t1}, ${t2}`); const vv = h("div", { class: "v" }, t, e.n_moves ? R(e.est) : "–");
+    if (e.n_moves) h("span", { class: "dv" }, vv, k === main ? "main" : sgn(e.est - m.est));
+    h("div", { class: "r" }, t, e.n_moves ? `80% ${R(e.lo)}–${R(e.hi)} · ${e.n_moves} moves` : "not available");
   }
-  const o = E(r.opp), c = $("oppCheck"); c.replaceChildren();
+  const o = fitSide(POOL, "opp", main), oa = mean(winGames(POOL).map(g => g.opp_rating)), c = $("oppCheck"); c.replaceChildren();
   h("b", null, c, "Sanity check on your opponents. ");
-  c.append(`The same method on their ${o.n_moves} moves gives ${R(est(o))} (80% ${R(rng80(o)[0])}–${R(rng80(o)[1])}); their actual average was ${R(r.opp_actual_mean)}. They are many different players with known ratings, so a large gap here points to a bias at your level, in these games, rather than to anything about you.`);
-  const vo = r.vs_opp;
+  if (o.n_games) c.append(`The same method on their ${o.n_moves} moves gives ${R(o.est)} (80% ${R(o.lo)}–${R(o.hi)}); their actual average was ${R(oa)}. They are many different players with known ratings, so a large gap here points to a bias at this level rather than to anything about you.`);
+  else c.append("No scored opponent moves in these games.");
+  const vo = vsOpp(POOL);
   if (vo) { const p = h("p", { style: "margin:8px 0 0" }, c); h("b", null, p, "You compared with them. ");
-    const dd = vo.diff, lo = vo.diff_ci80[0], hi = vo.diff_ci80[1], rd = vo.my_rating - vo.opp_rating;
-    p.append(`In the same ${vo.n_games} games Maia rates you ${sgn(dd)} against them (80% ${sgn(lo)} to ${sgn(hi)}), while your rating was ${sgn(rd)} against theirs. Added to their real average, that puts you at about `);
-    h("b", null, p, R(vo.adjusted)); p.append(` (80% ${R(vo.adjusted_ci80[0])}–${R(vo.adjusted_ci80[1])}). This leans on your opponents' known ratings rather than on the correction, so a bias that affects both sides of a game cancels out. It has not been tested on the validation players.`); }
+    p.append(`In the same ${vo.n} games Maia rates you ${sgn(vo.diff)} against them (80% ${sgn(vo.lo)} to ${sgn(vo.hi)}), while your rating was ${sgn(vo.my - vo.op)} against theirs. Added to their real average, that puts you at about `);
+    h("b", null, p, R(vo.adj)); p.append(` (80% ${R(vo.adjLo)}–${R(vo.adjHi)}). This leans on your opponents' known ratings rather than on the correction, so a bias that affects both sides of a game cancels out. It has not been tested on the validation players.`); }
 }
 
 /* ---------- game by game ---------- */
 /* ---------- strength over time ---------- */
 let SEL = null, SEL_POOL = null;
-const tlv = () => (cur().me.a_all.n_moves ? "a_all" : "b_all");
+const tlv = () => hv(POOL);
 function tlData() { const r = cur(), tl = r.timeline; if (!tl) return null; const byId = Object.fromEntries(r.games.map(g => [g.id, g])); return { r, tl, G: tl.ids.map(id => byId[id]) }; }
-function rng32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function peakRaw(sum, RG) { let i = 0; for (let j = 1; j < sum.length; j++) if (sum[j] > sum[i]) i = j; if (i === 0 || i === sum.length - 1) return RG[i];
-  const a = sum[i - 1], b = sum[i], c = sum[i + 1], den = a - 2 * b + c; const off = den < 0 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den)) : 0; return RG[i] + (RG[1] - RG[0]) * off; }
 function stretchEst(idx, nb, seed) {
-  const { tl } = tlData(), C = tl.curves, RG = tl.ratings_grid, K = RG.length, sum = new Float64Array(K);
+  const { tl } = tlData(), C = tl.curves, G = tl.ratings_grid, K = G.length, sum = new Float64Array(K);
   for (const i of idx) for (let j = 0; j < K; j++) sum[j] += C[i][j];
-  const est = toPool(peakRaw(sum, RG), POOL), rnd = rng32(seed), boots = new Float64Array(nb), s2 = new Float64Array(K);
-  for (let b = 0; b < nb; b++) { s2.fill(0); for (let n = 0; n < idx.length; n++) { const g = C[idx[Math.floor(rnd() * idx.length)]]; for (let j = 0; j < K; j++) s2[j] += g[j]; } boots[b] = toPool(peakRaw(s2, RG), POOL); }
+  const est = toPool(peakRaw(sum, G), POOL), rnd = rng32(seed), boots = new Float64Array(nb), s2 = new Float64Array(K);
+  for (let b = 0; b < nb; b++) { s2.fill(0); for (let n = 0; n < idx.length; n++) { const g = C[idx[Math.floor(rnd() * idx.length)]]; for (let j = 0; j < K; j++) s2[j] += g[j]; } boots[b] = toPool(peakRaw(s2, G), POOL); }
   return { est, boots };
 }
-const pct = (arr, p) => { const a = Array.from(arr).sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1))))]; };
 const shortDate = (ts) => new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-function rangeBtns() {
-  const d = tlData(), host = $("rangeBtns"); host.replaceChildren(); if (!d) return;
-  const T = d.tl.ids.length, opts = [10, 25, 50].filter(n => n < T - 4);
-  for (const n of opts) { const b = h("button", { "aria-pressed": String(!!SEL && SEL[0] === T - n && SEL[1] === T - 1) }, host, `Last ${n}`); b.onclick = () => { SEL = [T - n, T - 1]; timeSection(); }; }
-  const b = h("button", { "aria-pressed": String(!SEL) }, host, `All ${T} games`); b.onclick = () => { SEL = null; timeSection(); };
-}
+/* The stretch of the timeline covered by the window chosen at the top (null when it is every game). */
+function winSel(d) { const ids = winIds(POOL), T = d.tl.ids.length; let a = T; while (a > 0 && ids.has(d.tl.ids[a - 1])) a--; return a <= 0 || T - a < 3 ? null : [a, T - 1]; }
 function timeSection() {
   const d = tlData();
   for (const id of ["trendTiles", "verdict", "stretch"]) $(id).replaceChildren();
-  if (!d) { $("trendChart").replaceChildren(); $("rangeBtns").replaceChildren(); $("trendLegend").replaceChildren();
-    $("trendNote").textContent = "Too few scored games in this pool for a time analysis (needs at least 8)."; $("verdict").style.display = "none"; $("stretch").style.display = "none"; return; }
+  if (!d) { $("trendChart").replaceChildren(); $("trendLegend").replaceChildren(); h("p", { class: "note" }, $("trendChart"), "Too few scored games in this pool to follow over time (it needs at least 8).");
+    $("trendNote").textContent = ""; $("verdict").style.display = "none"; $("stretch").style.display = "none"; return; }
   $("verdict").style.display = ""; $("stretch").style.display = "";
-  if (SEL_POOL !== POOL) { const T = d.tl.ids.length; SEL = T >= 35 ? [T - 25, T - 1] : null; SEL_POOL = POOL; }
-  rangeBtns(); trendChart(); trendPanel(); stretchPanel();
+  if (SEL_POOL !== POOL) { SEL = winSel(d); SEL_POOL = POOL; }
+  trendChart(); trendPanel(); stretchPanel();
 }
 function trendChart() {
   const { r, tl, G } = tlData(), T = G.length, sm = tl.track.smooth, tr = tl.trend;
   legend($("trendLegend"), [{ label: "Your strength, smoothed", color: V("--you") }, { label: "80% band", kind: "k-band" },
     tr ? { label: "Straight-line trend", color: V("--you"), opacity: 0.55 } : null, { label: "Single game", kind: "k-dot", color: V("--you"), opacity: 0.3 }, { label: "Your rating", color: V("--ink") }].filter(Boolean));
-  const host = $("trendChart"), f = frame(host, 330, { l: 50, r: 64, t: 14, b: 42 });
+  const host = $("trendChart"), f = frame(host, 330, { l: 60, r: 64, t: 14, b: 42 });
   const x = scale(0, Math.max(1, T - 1), f.m.l, f.m.l + f.iw);
   const one = G.map(g => g.est_a ?? g.est_b), ratings = G.map(g => g.my_rating);
   const vals = one.filter(v => v != null).sort((a, b) => a - b), q = (p) => vals[Math.floor(p * (vals.length - 1))];
@@ -654,7 +834,7 @@ function trendChart() {
   ov.addEventListener("pointermove", (evt) => { const i = idxAt(evt); if (drag) { if (i !== drag.a) drag.moved = true; if (drag.moved) { showSel(drag.a, i); hl.setAttribute("visibility", "hidden"); } } else tipAt(evt, i); });
   ov.addEventListener("pointerup", (evt) => { if (!drag) return; const i = idxAt(evt), a = drag.a, moved = drag.moved; drag = null;
     if (!moved) { openGame(G[i].id); return; }
-    const lo = Math.min(a, i), hi = Math.max(a, i); if (hi - lo + 1 >= 3) { SEL = (lo === 0 && hi === T - 1) ? null : [lo, hi]; } rangeBtns(); stretchPanel(); showSel(SEL ? SEL[0] : null, SEL ? SEL[1] : null); });
+    const lo = Math.min(a, i), hi = Math.max(a, i); if (hi - lo + 1 >= 3) { SEL = (lo === 0 && hi === T - 1) ? null : [lo, hi]; } stretchPanel(); showSel(SEL ? SEL[0] : null, SEL ? SEL[1] : null); });
   ov.addEventListener("pointerleave", () => { if (!drag) { hl.setAttribute("visibility", "hidden"); hideTip(); } });
   ov.addEventListener("blur", () => { hl.setAttribute("visibility", "hidden"); hideTip(); });
   ov.addEventListener("focus", () => { if (drag) return; const bb = f.svg.getBoundingClientRect(); if (ov.matches(":focus-visible")) tipAt({ clientX: bb.left + x(kIdx) * bb.width / f.W, clientY: bb.top + 40 }, kIdx); });
@@ -682,10 +862,11 @@ function trendPanel() {
   h("p", { class: "note", style: "margin-top:6px" }, vh, `Letting your strength drift explains your games ${bf >= 1 ? R(bf) + "×" : "1/" + R(1 / bf)} as well as keeping it fixed, which puts the chance that it changed at all at ${tk.p_change >= 0.995 ? "over 99" : tk.p_change <= 0.005 ? "under 1" : Math.round(tk.p_change * 100)}% (starting from 50/50).`);
 }
 function stretchPanel() {
-  const { tl, G } = tlData(), T = G.length, host = $("stretch"); host.replaceChildren();
-  const all = [...Array(T).keys()];
+  const d = tlData(), { G } = d, T = G.length, host = $("stretch"); host.replaceChildren();
+  const all = [...Array(T).keys()], def = winSel(d), same = (A, B) => (!A && !B) || (!!A && !!B && A[0] === B[0] && A[1] === B[1]);
+  const reset = () => { if (same(SEL, def)) return; const b = h("button", { class: "linkbtn", type: "button" }, host, def ? `Back to your last ${def[1] - def[0] + 1} games` : `Back to all ${T} games`); b.onclick = () => { SEL = def; timeSection(); }; };
   if (!SEL) { const e = stretchEst(all, 600, 7); h("div", { class: "sh" }, host, `All ${T} games`);
-    const p = h("p", null, host); p.append("You played like "); h("b", null, p, R(e.est)); p.append(` (80% range ${R(pct(e.boots, 0.1))}–${R(pct(e.boots, 0.9))}). Drag across the chart or pick a range above to compare a stretch with the rest.`); return; }
+    const p = h("p", null, host); p.append("You played like "); h("b", null, p, R(e.est)); p.append(` (80% range ${R(pct(e.boots, 0.1))}–${R(pct(e.boots, 0.9))}). Drag across the chart to compare a stretch with the rest.`); reset(); return; }
   const [a, b] = SEL, inside = all.filter(i => i >= a && i <= b), rest = all.filter(i => i < a || i > b);
   const ei = stretchEst(inside, 800, 11), mr = inside.reduce((t, i) => t + G[i].my_rating, 0) / inside.length;
   h("div", { class: "sh" }, host, `Games ${a + 1}–${b + 1} · ${shortDate(G[a].ts)} – ${shortDate(G[b].ts)} (${inside.length} games)`);
@@ -693,10 +874,11 @@ function stretchPanel() {
   if (rest.length >= 5) { const eo = stretchEst(rest, 800, 13), dd = ei.boots.map((v, k) => v - eo.boots[k]), lo = pct(dd, 0.1), hi = pct(dd, 0.9);
     const p2 = h("p", null, host); p2.append(`Your other ${rest.length} games: `); h("b", null, p2, R(eo.est)); p2.append(". Difference: "); h("b", null, p2, sgn(ei.est - eo.est));
     p2.append(` (80% range ${sgn(lo)} to ${sgn(hi)}). ` + (lo > 0 ? "Likely a real improvement." : hi < 0 ? "Likely a real drop." : "Within what chance alone could produce.")); }
+  reset();
 }
 function standouts() {
   const host = $("standouts"); host.replaceChildren();
-  const G = cur().games.filter(g => (g.est_a ?? g.est_b) != null && g.n_moves >= 15).map(g => ({ g, d: (g.est_a ?? g.est_b) - g.my_rating }));
+  const G = winGames(POOL).filter(g => (g.est_a ?? g.est_b) != null && g.n_moves >= 15).map(g => ({ g, d: (g.est_a ?? g.est_b) - g.my_rating }));
   if (G.length < 6) { h("p", { class: "note" }, host, "Not enough games."); return; }
   G.sort((a, b) => b.d - a.d);
   for (const [title, list] of [["Played furthest above your rating", G.slice(0, 3)], ["Furthest below", G.slice(-3).reverse()]]) {
@@ -710,9 +892,9 @@ function standouts() {
   h("p", { class: "note" }, host, "Single games are noisy: a game with a few sharp tactics or an early blunder can swing its estimate by 500 points.");
 }
 function vsChart() {
-  const G = cur().games.filter(g => (g.est_a ?? g.est_b) != null && (g.opp_est_a ?? g.opp_est_b) != null);
+  const G = winGames(POOL).filter(g => (g.est_a ?? g.est_b) != null && (g.opp_est_a ?? g.opp_est_b) != null);
   legend($("vsLegend"), Object.values(RC).map(([l, c]) => ({ label: l, kind: "k-dot", color: V(c) })));
-  const f = frame($("vsChart"), 300, { l: 54, r: 14, t: 14, b: 44 });
+  const f = frame($("vsChart"), 300, { l: 64, r: 14, t: 14, b: 44 });
   const dx = G.map(g => (g.est_a ?? g.est_b) - g.my_rating), dy = G.map(g => (g.opp_est_a ?? g.opp_est_b) - g.opp_rating);
   const all = dx.concat(dy).map(Math.abs).sort((a, b) => a - b), lim = Math.ceil((Math.max(400, all[Math.floor(0.95 * (all.length - 1))] || 400) + 60) / 100) * 100;
   const x = scale(-lim, lim, f.m.l, f.m.l + f.iw), y = scale(-lim, lim, f.m.t + f.ih, f.m.t), tk = ticks(-lim, lim, 4), cl = (v) => Math.max(-lim, Math.min(lim, v));
@@ -733,38 +915,60 @@ function vsChart() {
       { value: "", label: "click to open the game" }]), () => openGame(g.id)); });
 }
 
-/* ---------- win probability dumbbells ---------- */
-let WPM = "mean";
-function dumbbell(hostId, cats, get, labels) {
-  const wp = cur().wp, rows = cats.map(c => ({ c, me: get(wp.me, c) || { n: 0 }, op: get(wp.opp, c) || { n: 0 } }));
-  const narrow = ($(hostId).clientWidth || 500) < 420;
-  const f = frame($(hostId), 34 + rows.length * 42, { l: narrow ? 76 : 96, r: 56, t: 6, b: 28 });
-  const vals = rows.flatMap(r => [r.me[WPM], r.op[WPM]]).filter(v => v != null), mx = Math.max(1, ...vals) * 1.12;
-  const x = scale(0, mx, f.m.l, f.m.l + f.iw), band = f.ih / rows.length;
-  for (const v of ticks(0, mx, Math.max(3, Math.floor(f.iw / 90)))) { s("line", { x1: x(v), x2: x(v), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--grid") }, f.svg); st(f.svg, x(v), f.m.t + f.ih + 18, v + "%", { "text-anchor": "middle" }); }
+/* ---------- mistakes by phase and clock ---------- */
+const SLIPN = { 4: "Blunders", 3: "Mistakes", 2: "Inaccuracies" };
+/* Sums [moves, win% lost, inaccuracies, mistakes, blunders] over the games in the window. */
+function slipAgg() {
+  return memo(`slip|${POOL}|${WIN}`, () => {
+    const r = cur(), z = () => ({ phase: {}, clock: {}, all: [0, 0, 0, 0, 0] }), out = { me: z(), opp: z(), games: 0, src: {} };
+    for (const i of winIdx(POOL)) { const w = (r.wp_games || [])[i], src = r.games[i].eval_source || "none"; out.src[src] = (out.src[src] || 0) + 1; if (!w) continue; out.games++;
+      for (const side of ["me", "opp"]) for (const dim of ["phase", "clock"]) for (const [cat, a] of Object.entries(w[side][dim] || {})) {
+        const t = out[side][dim][cat] || (out[side][dim][cat] = [0, 0, 0, 0, 0]); for (let j = 0; j < 5; j++) { t[j] += a[j]; if (dim === "phase") out[side].all[j] += a[j]; } } }
+    return out; });
+}
+const slipVal = (a, m) => !a || !a[0] ? null : m === "avg" ? a[1] / a[0] : a[+m] / a[0] * 100;
+const fmtSlip = (v) => v == null ? "–" : v.toFixed(1);
+function slipBars(hostId, A, dim, cats, labels, m) {
+  const host = $(hostId), narrow = (host.clientWidth || 500) < 420;
+  const rows = cats.map((c, i) => ({ lab: labels[i], me: A.me[dim][c], op: A.opp[dim][c] })).filter(r => (r.me && r.me[0]) || (r.op && r.op[0]));
+  if (!rows.length) { host.replaceChildren(); h("p", { class: "note" }, host, "No moves with clock times."); return; }
+  const band = 44, bh = 14, f = frame(host, 30 + rows.length * band, { l: narrow ? 74 : 92, r: 44, t: 4, b: 26 });
+  const vals = rows.flatMap(r => [slipVal(r.me, m), slipVal(r.op, m)]).filter(v => v != null), mx = Math.max(m === "avg" ? 0.5 : 1, ...vals) * 1.08;
+  const x = scale(0, mx, f.m.l, f.m.l + f.iw);
+  for (const v of ticks(0, mx, Math.max(3, Math.floor(f.iw / 80)))) { s("line", { x1: x(v), x2: x(v), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--grid") }, f.svg); st(f.svg, x(v), f.m.t + f.ih + 18, String(v), { "text-anchor": "middle" }); }
+  const what = m === "avg" ? "points lost per move" : `${SLIPN[m].toLowerCase()} per 100 moves`;
+  const cnt = (a) => !a ? "no moves" : m === "avg" ? `${a[0]} moves` : `${a[+m]} in ${a[0]} moves`;
   rows.forEach((r, i) => {
-    const cy = f.m.t + band * (i + 0.5), low = (r.me.n || 0) < 30, g = s("g", { opacity: low ? 0.35 : 1 }, f.svg);
-    st(g, f.m.l - 10, cy + 4, labels ? labels[i] : r.c, { "text-anchor": "end", class: "t-ink", "font-weight": 600 });
-    const a = r.me[WPM], b = r.op[WPM];
-    if (a != null && b != null) s("line", { x1: x(a), x2: x(b), y1: cy, y2: cy, stroke: V("--axis"), "stroke-width": 3, "stroke-linecap": "round" }, g);
-    if (b != null) s("circle", { cx: x(b), cy, r: 6.5, fill: V("--opp"), stroke: V("--bg"), "stroke-width": 2 }, g);
-    if (a != null) { s("circle", { cx: x(a), cy, r: 7.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2 }, g); st(g, f.m.l + f.iw + 8, cy + 4, a.toFixed(1) + "%", { class: "t-ink" }); }
-    const ht = s("rect", { x: 0, y: cy - band / 2, width: f.W, height: band, fill: "transparent" }, f.svg);
-    hit(ht, (evt) => showTip(evt, (labels ? labels[i] : r.c) + (low ? " · few moves, unreliable" : ""), [
-      { color: V("--you"), dot: true, value: a == null ? "–" : a.toFixed(1) + "%", label: `you · ${r.me.n || 0} moves` },
-      { color: V("--opp"), dot: true, value: b == null ? "–" : b.toFixed(1) + "%", label: `opponents · ${r.op.n || 0} moves` }]));
+    const y0 = f.m.t + i * band, cy = y0 + band / 2, low = !r.me || r.me[0] < 30, g = s("g", { opacity: low ? 0.38 : 1 }, f.svg);
+    st(g, f.m.l - 10, cy + 4, r.lab, { "text-anchor": "end", class: "t-ink", "font-weight": 600 });
+    for (const [a, col, yy] of [[r.me, V("--you"), cy - bh - 1], [r.op, V("--opp"), cy + 1]]) { const v = slipVal(a, m); if (v == null) continue;
+      const w = Math.max(2, x(v) - x(0)); s("rect", { x: x(0), y: yy, width: w, height: bh, rx: 3, fill: col }, g);
+      st(g, x(0) + w + 5, yy + bh - 3, fmtSlip(v), { "font-size": 11.5, class: "t-ink" }); }
+    const ht = s("rect", { x: 0, y: y0, width: f.W, height: band, fill: "transparent" }, f.svg);
+    hit(ht, (evt) => showTip(evt, r.lab + (low ? " · few of your moves, unreliable" : ""), [
+      { color: V("--you"), dot: true, value: fmtSlip(slipVal(r.me, m)), label: `you · ${cnt(r.me)}` },
+      { color: V("--opp"), dot: true, value: fmtSlip(slipVal(r.op, m)), label: `opponents · ${cnt(r.op)}` },
+      { value: "", label: what }]));
   });
 }
-function wpCharts() {
-  const wp = cur().wp;
-  legend($("wpLegend"), [{ label: "You", kind: "k-dot", color: V("--you") }, { label: "Your opponents", kind: "k-dot", color: V("--opp") }]);
-  dumbbell("wpPhase", ["opening", "middlegame", "endgame"], (o, c) => o.phase[c], ["Opening", "Middlegame", "Endgame"]);
-  const cats = Object.keys(wp.me.clock);
-  dumbbell("wpClock", cats, (o, c) => o.clock[c]);
-  const src = cur().eval_sources || {};
-  $("wpNote").textContent = `${WPM === "mean" ? "Average win-probability points lost per move." : "Share of moves that lost 20 or more win-probability points (a blunder by Lichess's standard)."} Engine evaluations: ${Object.entries(src).map(([k, v]) => k === "none" ? `none for ${v} games` : `${v} games from ${k === "lichess" ? "Lichess's server analysis" : k === "stockfish" ? "Stockfish" : k}`).join(", ") || "none"}.`;
+function slipSection() {
+  const A = slipAgg(), host = $("slipTiles"), m = $("slipMeasure").value; host.replaceChildren();
+  legend($("wpLegend"), [{ label: "You", kind: "k-dot", color: V("--you") }, { label: "Your opponents, same games", kind: "k-dot", color: V("--opp") }]);
+  if (!A.games) { h("p", { class: "note" }, host, "None of the games in this window have engine evaluations."); $("wpPhase").replaceChildren(); $("wpClock").replaceChildren(); $("wpNote").textContent = ""; return; }
+  for (const k of ["4", "3", "2", "avg"]) {
+    const me = A.me.all, op = A.opp.all, vm = slipVal(me, k), vo = slipVal(op, k), t = h("div", { class: "tile" + (k === m ? " sel" : "") }, host);
+    h("div", { class: "k" }, t, k === "avg" ? "Win chance lost per move" : `${SLIPN[k]} per 100 moves`);
+    const vv = h("div", { class: "v" }, t, fmtSlip(vm));
+    if (vm != null && vo != null && vo > 0) { const rel = (vm - vo) / vo; if (Math.abs(rel) >= 0.05) h("span", { class: "dv" }, vv, `${Math.round(Math.abs(rel) * 100)}% ${rel < 0 ? (k === "avg" ? "less" : "fewer") : "more"}`); }
+    h("div", { class: "r" }, t, (k === "avg" ? `points · ${me[0]} moves` : `${me[+k]} in ${me[0]} moves`) + ` · opponents ${fmtSlip(vo)}`);
+    t.onclick = () => { $("slipMeasure").value = k; slipSection(); };
+  }
+  slipBars("wpPhase", A, "phase", ["opening", "middlegame", "endgame"], ["Opening", "Middlegame", "Endgame"], m);
+  const cats = cur().wp_cats.clock; slipBars("wpClock", A, "clock", cats, cats, m);
+  const names = { lichess: "Lichess's own analysis", stockfish: "Stockfish run for this report" };
+  $("wpNote").textContent = `${A.games} games with engine evaluations: ` + Object.entries(A.src).map(([k, v]) => k === "none" ? `${v} without` : `${v} from ${names[k] || k}`).join(", ") + ". Rows with fewer than 30 of your moves are faded.";
 }
-pressGroup($("wpToggle"), "m", (m) => { WPM = m; wpCharts(); });
+$("slipMeasure").addEventListener("change", slipSection);
 
 /* ---------- board (positions rebuilt from the UCI moves) ---------- */
 function startBoard() { const b = Array(64).fill(null), back = "RNBQKBNR"; for (let f = 0; f < 8; f++) { b[f] = back[f]; b[8 + f] = "P"; b[48 + f] = "p"; b[56 + f] = back[f].toLowerCase(); } return b; }
@@ -794,12 +998,12 @@ function drawBoard(svg, b, opt) {
 /* ---------- moves that moved the needle ---------- */
 let INF = "up";
 function cards() {
-  const r = cur(), inf = r.influential, byId = Object.fromEntries(r.games.map(g => [g.id, g]));
+  const r = cur(), inf = r.influential, byId = Object.fromEntries(r.games.map(g => [g.id, g])), ids = winIds(POOL);
   const loL = R(toPool(inf.lo, POOL)), hiL = R(toPool(inf.hi, POOL));
   const maiaNote = realCal(POOL) ? ` (${R(inf.lo)} and ${R(inf.hi)} on Maia's scale)` : "";
-  $("inflSub").textContent = `Every move is more typical of some ratings than others. These are the moves whose probability changed most between a ${loL} and a ${hiL} player${maiaNote}, about 300 points either side of your estimate. The bars show Maia's chance of the move at each level: moves Maia expects more from stronger players pushed your estimate up; moves more typical of weaker players pushed it down. Anecdotes, not the evidence: the estimate uses all ${E(r.me).n_moves} moves.`;
+  $("inflSub").textContent = `Moves from these games that are much more typical of a ${hiL} player than a ${loL} one, or the other way round${maiaNote}.`;
   const host = $("cards"); host.replaceChildren();
-  const list = inf[INF] || [];
+  const list = (inf[INF] || []).filter(m => ids.has(m.id));
   if (!list.length) { h("p", { class: "note" }, host, "No scored moves in this pool."); return; }
   for (const m of list.slice(0, 8)) {
     const g = byId[m.id]; if (!g || !r.details[m.id]) continue;
@@ -821,7 +1025,7 @@ pressGroup($("inflToggle"), "d", (d) => { INF = d; cards(); });
 /* ---------- table ---------- */
 const COLS = [["date", "Date", 0, ""], ["color", "Colour", 0, ""], ["opp", "Opponent", 0, ""], ["tc", "Clock", 0, "hide-lg"], ["opening", "Opening", 0, "hide-sm"],
   ["result", "Result", 0, ""], ["my_rating", "Rating", 1, ""], ["est", "Est.", 1, ""], ["est_b", "Blind est.", 1, "hide-lg"], ["opp_rating", "Opp. rating", 1, "hide-sm"],
-  ["opp_est", "Opp. est.", 1, "hide-lg"], ["n_moves", "Moves", 1, "hide-md"], ["my_wpl", "Win% lost", 1, "hide-sm"], ["url", "", 0, ""]];
+  ["opp_est", "Opp. est.", 1, "hide-lg"], ["n_moves", "Moves", 1, "hide-md"], ["my_blunders", "Blunders", 1, "hide-sm"], ["my_wpl", "Avg. loss", 1, "hide-lg"], ["url", "", 0, ""]];
 let sortKey = "date", sortDir = -1;
 const cellVal = (g, k) => k === "date" ? g.ts : k === "est" ? (g.est_a ?? g.est_b) : k === "opp_est" ? (g.opp_est_a ?? g.opp_est_b) : g[k];
 function table() {
@@ -830,9 +1034,9 @@ function table() {
     if (k === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
     const go = () => { if (k === "url") return; sortDir = sortKey === k ? -sortDir : (num || k === "date" ? -1 : 1); sortKey = k; table(); }; th.onclick = go; th.onkeydown = (e) => { if (e.key === "Enter") go(); }; }
   const fc = $("fColor").value, fr = $("fResult").value, ft = $("fText").value.trim().toLowerCase();
-  const rows = cur().games.filter(g => (!fc || g.color === fc) && (!fr || g.result === fr) && (!ft || `${g.opening} ${g.opp} ${g.eco}`.toLowerCase().includes(ft)));
+  const W = winGames(POOL), rows = W.filter(g => (!fc || g.color === fc) && (!fr || g.result === fr) && (!ft || `${g.opening} ${g.opp} ${g.eco}`.toLowerCase().includes(ft)));
   rows.sort((a, b) => { const va = cellVal(a, sortKey), vb = cellVal(b, sortKey); if (va == null) return 1; if (vb == null) return -1; return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir; });
-  $("fCount").textContent = `${rows.length} of ${cur().games.length} games`;
+  $("fCount").textContent = rows.length === W.length ? `${W.length} games` : `${rows.length} of ${W.length} games`;
   tbody.replaceChildren();
   for (const g of rows) { const r = h("tr", { tabindex: 0 }, tbody);
     for (const [k, , num, cls] of COLS) { const td = h("td", { class: (num ? "num " : "") + cls + (k === "opening" ? " op" : "") }, r);
@@ -864,8 +1068,8 @@ function validation() {
   if (!vp || !vp.usable) h("p", { class: "note" }, left, vp ? vp.note : "No validation players for this pool.");
   else {
     const ch = h("div", { class: "chart" }, left);
-    const f = frame(ch, 320, { l: 54, r: 14, t: 10, b: 42 });
-    const pts = vp.test_points, ua = cur().actual.mean, ue = est(E(cur().me));
+    const f = frame(ch, 320, { l: 60, r: 14, t: 10, b: 42 });
+    const pts = vp.test_points, ua = poolStat(POOL).rating, ue = poolStat(POOL).me.est;
     const vals = pts.map(p => p.actual).concat(pts.map(p => p.cal)).concat(ua && ue ? [ua, ue] : []);
     const lo = Math.floor((Math.min(...vals) - 100) / 200) * 200, hi = Math.ceil((Math.max(...vals) + 100) / 200) * 200;
     const x = scale(lo, hi, f.m.l, f.m.l + f.iw), y = scale(lo, hi, f.m.t + f.ih, f.m.t), tk = ticks(lo, hi, 5);
@@ -889,7 +1093,9 @@ function validation() {
   if (vp && vp.usable) {
     add("Typical error, this method", "±" + R(vp.mae_cal), `median ±${R(vp.medae_cal)} · ${vp.n_test} held-out players`, vp.beats_baseline);
     add("Guessing the average rating", "±" + R(vp.mae_baseline), vp.beats_baseline ? "the method is clearly better (95% CI)" : "the method is NOT clearly better");
-    if (vp.near_user) add(`Players rated ${R(vp.near_user.band[0])}–${R(vp.near_user.band[1])}`, "±" + R(vp.near_user.mae_cal), `vs ±${R(vp.near_user.mae_baseline)} guessing · ${vp.near_user.n} players`, vp.near_user.beats_baseline);
+    const nu = nearUser(vp, poolStat(POOL).rating);
+    if (nu) add(`Players rated ${nu.lo}–${nu.hi}`, "±" + R(nu.mae), `vs ±${R(nu.base)} guessing · ${nu.n} players · ${nu.beats ? "clearly better" : nu.mae > nu.base ? "no better" : "too few to tell"}`, nu.beats ? true : nu.mae > nu.base ? false : null);
+    else add("Players near your rating", "–", "fewer than 5 held-out players within 300 points");
     add("Correlation with real rating", "r = " + (vp.r_cal ?? 0).toFixed(2), `uncorrected Maia number: ±${R(vp.mae_raw)} error`);
     const fm = (vp.cal || {}).form, FORMS = { "none": "none: Maia's own scale fitted best", "offset": "a fixed offset", "slope": "a straight line fitted for this pool", "site slope": `a straight line, slope shared by the ${plat(POOL) === "lichess" ? "Lichess" : "Chess.com"} pools` };
     if (fm) add("Correction used", fm === "none" ? "None" : fm === "offset" ? sgn(-vp.cal.alpha) : "Linear", FORMS[fm] + (vp.cal.loo_mae ? `, the lowest error among ${Object.keys(vp.cal.loo_mae).length} forms when each fit-group player was left out in turn` : ""));
@@ -915,7 +1121,7 @@ function method() {
   p(`Model: ${m.model} (Maia-3, CPU, ${m.precision}), trained on Lichess games from ${m.training_window}. For each of your moves after the first 10 plies (forced moves skipped), Maia's full probability distribution over the legal moves is computed at ratings 600–2600 in steps of 100, given the position and the previous 7 positions. The log-probabilities of the moves you actually played are summed per rating; the best-fitting rating is the raw estimate (refined between grid points).`);
   p("Rating scales: Maia-3 is conditioned on Lichess ratings and has no clock or time-control input, so its raw number is on one blended Lichess-like scale for every speed. Lichess and Chess.com ratings, and bullet, blitz and rapid pools, are different scales. Validation fits a correction (raw = α + β × rating) that maps the raw number onto each pool's own rating points. Four forms are tried per pool: none, a fixed offset, a line for the pool, and a line whose slope is shared by the site's pools. Each pool uses the form with the lowest error when each fit-group player is left out in turn; the test group plays no part in the choice. For Lichess, Maia's own scale usually wins, since Maia was trained on Lichess ratings. For Chess.com games in mode (a), opponents' ratings are first converted to the Lichess scale with a conversion fitted on validation players.");
   p("Strength over time: your strength may drift between games as a random walk, and each game's Maia likelihood is evidence about that game. Exact inference on a fine rating grid gives the smoothed line, its 80% band and your current form. Moves within a game are correlated, so each game's likelihood is tempered by a factor measured on validation players, which keeps the bands consistent with resampling whole games. How much drift to allow is weighted by how well each amount, including none, predicts every game from the earlier ones; that comparison is the evidence of change. The trend is a straight line through your strength over the games, fitted by maximum likelihood, with its range from resampling whole games. Selected stretches are estimated on their own and compared with the other games by resampling whole games.");
-  p("Modes: (a) Maia is told the opponent's real rating; (b) blind: the opponent is assumed to be as strong as the candidate rating, so no real ratings are used. Ranges come from resampling whole games (2,000 bootstrap samples), because moves within a game are correlated. Win probability lost uses Lichess's win% formula on Lichess server evaluations where they exist and Stockfish elsewhere.");
+  p("Modes: (a) Maia is told the opponent's real rating; (b) blind: the opponent is assumed to be as strong as the candidate rating, so no real ratings are used. Ranges come from resampling whole games, because moves within a game are correlated; the page redoes this (1,000 resamples) for whichever number of recent games is chosen at the top. Win chance lost uses Lichess's win% formula on Lichess's own evaluations where they exist and Stockfish elsewhere; a drop of 5, 10 or 15 points counts as an inaccuracy, mistake or blunder, as in Lichess's analysis.");
   if (c) { h("h3", null, host, "Correctness checks"); const ul = h("ul", { class: "checks" }, host); const li = (t) => h("li", null, ul, t);
     try {
       li(`Probabilities over legal moves sum to 1 (largest error ${c.prob_sum_max_error.toExponential(1)}).`);
@@ -972,7 +1178,7 @@ function evalChart() {
   const pts = wp.map((v, i) => [x(i), y(v)]);
   s("path", { d: path(pts) + `L${x(n)},${y(50)}L${x(0)},${y(50)}Z`, fill: V("--you-wash") }, f.svg);
   s("path", { d: path(pts), fill: "none", stroke: V("--you"), "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
-  if (VD.wpl) VD.wpl.forEach((l, i) => { if (l != null && l >= 20 && ((i % 2 === 0) === (VG.color === "w"))) s("circle", { cx: x(i + 1), cy: y(wp[i + 1]), r: 3.5, fill: V("--crit"), stroke: V("--bg"), "stroke-width": 1 }, f.svg); });
+  if (VD.wpl) VD.wpl.forEach((l, i) => { if (l != null && l >= 15 && ((i % 2 === 0) === (VG.color === "w"))) s("circle", { cx: x(i + 1), cy: y(wp[i + 1]), r: 3.5, fill: V("--crit"), stroke: V("--bg"), "stroke-width": 1 }, f.svg); });
   const kk = Math.min(K, n);
   s("line", { x1: x(kk), x2: x(kk), y1: f.m.t, y2: f.m.t + f.ih, stroke: V("--ink"), "stroke-width": 1.5, "pointer-events": "none" }, f.svg);
   s("circle", { cx: x(kk), cy: y(wp[kk]), r: 4.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 2, "pointer-events": "none" }, f.svg);
@@ -980,11 +1186,11 @@ function evalChart() {
 }
 function moveInfo() {
   const host = $("moveInfo"); host.replaceChildren();
-  if (K === 0) { h("p", { class: "note" }, host, "Start position. Use ▶, the arrow keys or the move list to step through the game. Red dots on the graph mark your moves that lost 20+ win-probability points."); return; }
+  if (K === 0) { h("p", { class: "note" }, host, "Start position. Use ▶, the arrow keys or the move list to step through the game. Red dots on the graph mark your blunders: moves that gave away 15 or more points of win chance."); return; }
   const i = K - 1, mover = i % 2 === 0 ? "w" : "b", isMe = mover === VG.color, san = VD._san[i];
   const hd = h("h3", null, host); h("span", { class: isMe ? "played" : "" }, hd, `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`); hd.append(`  played by ${isMe ? "you" : VG.opp}`);
   const kv = h("div", { class: "kv" }, host), add = (k, v) => { const sp = h("span", null, kv, k + " "); h("b", null, sp, v); };
-  if (VD.clock[i] != null) add("Clock before the move", fmtC(VD.clock[i])); if (VD.wpl && VD.wpl[i] != null) add("Win % lost", VD.wpl[i].toFixed(1));
+  if (VD.clock[i] != null) add("Clock before the move", fmtC(VD.clock[i])); if (VD.wpl && VD.wpl[i] != null) { const l = VD.wpl[i]; add("Win chance lost", l.toFixed(1) + (l >= 15 ? " (blunder)" : l >= 10 ? " (mistake)" : l >= 5 ? " (inaccuracy)" : "")); }
   if (VD.skip[i] !== "-") { h("p", { class: "note" }, host, VD.skip[i] === "o" ? "Not scored: the first 10 plies are skipped (mostly opening theory)." : "Not scored: it was the only legal move."); return; }
   const la = VD.la[i]; if (!la) return;
   const Rs = [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600], probs = la.map(v => Math.exp(v / 100) * 100);
@@ -1010,7 +1216,7 @@ function moveInfo() {
 
 /* ---------- pieces + render ---------- */
 function pieces() { const defs = $("defs"); for (const [k, svg] of Object.entries(D.pieces)) { const sym = document.createElementNS(NS, "symbol"); sym.setAttribute("id", "pc-" + (k === k.toUpperCase() ? "w" : "b") + k.toLowerCase()); sym.setAttribute("viewBox", "0 0 45 45"); sym.innerHTML = svg; defs.appendChild(sym); } }
-const charts = [ladder, lkChart, bootChart, timeSection, vsChart, wpCharts, validation];
+const charts = [ladder, lkChart, bootChart, timeSection, vsChart, slipSection, validation];
 function renderPool() {
   posCache.clear(); poolbar(); renderStats(); tiles(); cards(); table(); method(); standouts();
   for (const c of charts) c();
@@ -1018,7 +1224,7 @@ function renderPool() {
 }
 let lastW = 0, rt = null;
 new ResizeObserver((ents) => { const w = Math.round(ents[0].contentRect.width); if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(() => { for (const c of charts) c(); if ($("modal").classList.contains("open")) draw(); }, 120); }).observe(document.querySelector(".wrap"));
-pieces(); renderHeader(); renderPool();
+pieces(); renderHeader(); renderWinbar(); renderPool();
 }
 </script>
 </body>

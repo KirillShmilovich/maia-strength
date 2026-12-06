@@ -4,7 +4,7 @@
 (a model of how humans at a given rating actually play) how likely each of your moves is at
 ratings 600–2600, and reports the rating that best explains your play. Each platform and
 time control is reported separately. The result is an interactive, self-contained HTML
-report (light theme).
+dashboard (light theme) that you can rebuild whenever you have played more games.
 
 ```bash
 python estimate.py --lichess LICHESS_NAME --chesscom CHESSCOM_NAME --speed all --games 100
@@ -15,6 +15,24 @@ python estimate.py --chesscom YOUR_CHESSCOM_NAME --speed rapid
 The report goes to `reports/<names>.html`, with a JSON summary next to it. Every run
 rebuilds the report. Downloads, Maia scores and engine evaluations are cached, so a re-run
 only processes new games.
+
+### The dashboard
+
+The page carries no dated commentary: every number comes from the data embedded in it, so
+a rebuild is all an update needs.
+
+- **Recent games per row.** A control at the top picks how many of the most recent games
+  each row uses (10, 25, 50, 100 by default, all, or any number). The page recomputes the
+  estimate, its resampled range, the method-error range, reliability, the opponent
+  comparison, mistakes, standout games, the move cards and the explorer for that window.
+  `estimate.py` stores each game's likelihood curve so this works without Python. The
+  choice is remembered in the browser.
+- **The first pool shown** is the one with the most games in the 60 days before your
+  latest game.
+- **Explainers.** Each section has an "i" link that opens a short explanation of what it
+  shows and how to read it.
+- **Strength over time** always uses every game in the pool; the chosen window is shaded
+  on it, and you can drag to compare any other stretch.
 
 ## Install
 
@@ -120,8 +138,11 @@ both modes. Stockfish takes about 2 s per game.
    - Formula (Lichess's): `50 + 50·(2/(1+e^(−0.00368208·cp)) − 1)`, cp clamped to ±1000.
    - Evals come from Lichess's server analysis where it exists, and from local Stockfish
      otherwise.
-   - Results are split by game phase (Lichess's phase rules, ported for games without them)
-     and by time left on the mover's clock.
+   - Each move that drops the mover's win chance by 5, 10 or 15+ points counts as an
+     inaccuracy, mistake or blunder, the cut-offs Lichess's analysis uses.
+   - Results are per 100 moves, split by game phase (Lichess's phase rules, ported for
+     games without them) and by time left on the mover's clock, for you and for your
+     opponents in the same games.
 
 ### Rating scales
 
@@ -205,15 +226,22 @@ python validate.py fit      # correction, conversion, held-out errors -> data/ca
   bootstrap 95% interval. The report says plainly when the method is *not* clearly better
   than this guess.
 - The same comparison restricted to players within ±300 of your rating, which is the
-  harder question of telling nearby players apart. The report computes this when it is
-  built, from the stored test points and your current average rating, so it stays current.
+  harder question of telling nearby players apart. The page computes this in the
+  browser, from the stored test points and your average rating in the chosen window.
 
 **Expected error for you.** The test-set error is split into:
 - a systematic part (how wrong the method is for a player even with infinite games);
 - sampling noise.
 
-The trust note combines the systematic part with your own bootstrap noise to give the
-expected error for your number of games.
+The page combines the systematic part with your own bootstrap noise and shows it as an
+80% range "with the method's error". It also rates each pool's reliability as good,
+moderate or low:
+- low if the method doesn't clearly beat guessing, if the combined error (one standard
+  deviation) is 250 or more, or if there are fewer than 30 games;
+- otherwise good below 150 and moderate below 250;
+- one step lower when it doesn't clearly beat guessing for players near your rating (with
+  at least 5 such test players);
+- good drops to moderate when Maia also misjudges your opponents' known ratings.
 
 `estimate.py` picks up `data/calibration.json` and `data/validation.json` automatically.
 Without them every number is labelled **uncalibrated**.
