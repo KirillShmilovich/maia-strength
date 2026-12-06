@@ -45,11 +45,13 @@ a rebuild is all an update needs.
   "Run workflow" starts it (you need to be signed in as the repository's owner).
 
 Each run downloads your newest games, then scores **only the games it hasn't seen**:
-Maia takes about 5 s a game on the runner's 4 cores and Stockfish about 1.5 s more for
-games Lichess never analysed. Earlier results are kept between runs with the Actions
-cache, so a daily run with a few dozen new games takes about 5–10 minutes including
-setup. The first run, or any run after the cache has gone (GitHub drops entries unused for
-7 days), scores everything again: about an hour for 600 games.
+on GitHub's free 4-core machines Maia takes about 12 s a game (both modes) and Stockfish
+about 4 s more for games Lichess never analysed. Earlier results are kept between runs
+with the Actions cache (about 26 MB), so a daily run with a few dozen new games takes
+about 10 minutes including setup. The first run, or any run after the cache has gone
+(GitHub drops entries unused for 7 days), scores everything again: the first run took
+2 h 36 min for 600 games, well inside the job's 5-hour limit. Each scored game is saved
+as soon as it is done, so even a run that hits the limit leaves its work for the next one.
 
 To change the accounts, the number of games kept per site and time control, or the
 schedule, edit the `env:` block and the `cron:` line at the top of the workflow. The
