@@ -56,6 +56,19 @@ details.info .body b { font-weight: 700; }
 .linkbtn { border: 0; background: none; color: var(--you); font: inherit; font-weight: 600; padding: 6px 0 0; cursor: pointer; min-height: 32px; }
 .tile.sel { border-color: var(--you); box-shadow: inset 0 0 0 1px var(--you); }
 #slipTiles .tile { cursor: pointer; }
+.vbars { display: grid; gap: 16px; margin-bottom: 6px; }
+.vlab { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+.vbar { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); margin: 3px 0; }
+.vbar .trk { height: 14px; background: var(--panel); border-radius: 7px; overflow: hidden; }
+.vbar .trk i { display: block; height: 100%; border-radius: 7px; }
+.vbar b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .vbar { grid-template-columns: minmax(0, 1fr) 44px; } .vbar .nm { grid-column: 1 / -1; margin-bottom: -2px; } }
+table.vtab th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+table.vtab th, table.vtab td { padding: 8px 7px; }
+table.vtab td:first-child { white-space: normal; min-width: 72px; }
+@media (max-width: 600px) { table.vtab { font-size: 13px; } table.vtab th, table.vtab td { padding: 7px 5px; } }
+.vverdict { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.vverdict.ok { color: var(--good); } .vverdict.bad { color: var(--crit); } .vverdict.meh { color: var(--ink-2); }
 .ctlrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 14px; color: var(--ink-2); flex-wrap: wrap; }
 .ctlrow select { font-size: 16px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); min-height: 40px; }
 h2 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 4px; }
@@ -385,12 +398,11 @@ footer { color: var(--ink-3); font-size: 13px; padding: 30px 0 50px; }
     <h2>Does this actually work?</h2>
     <details class="info"><summary>How this was tested</summary><div class="body">
       <ul>
-        <li>About 200 other players with known ratings were scored the same way, on games played after the period Maia-3 was trained on.</li>
-        <li>They were split into two groups: the correction for each site and time control was fitted on one group, and every error shown here was measured on the other, so the method never saw the players it is judged on.</li>
-        <li><b>Typical error</b>: the average gap between the estimate and the real rating.</li>
-        <li><b>Guessing the average rating</b>: the error you would get by guessing that everyone is the fit group's average. The method has to beat this clearly; "clearly" means the 95% interval of the difference excludes zero.</li>
-        <li><b>Players near your rating</b>: the same comparison restricted to test players within 300 points of your average rating in the chosen window. Telling apart players a few hundred points apart is much harder than telling beginners from experts.</li>
-        <li><b>Correction used</b>: the mapping from Maia's raw number to this pool's scale, chosen from four forms by which predicted best on the fit group alone.</li>
+        <li><b>Test players</b>: other players whose ratings are known, scored exactly as you are, on games played after the period Maia-3 learned from. They were split in half at random. The <b>setup group</b> was used to fit the correction for each site and time control; the <b>test group</b> was kept aside, and every number here comes from it, so the method is judged only on players it never saw.</li>
+        <li><b>Miss</b>: how far the estimate was from a test player's real rating, in rating points, averaged over the test group. Smaller is better.</li>
+        <li><b>The guess</b>: the simplest possible estimate, which ignores the moves and says every test player is the average rating of the setup group. A method worth using must miss by less than this.</li>
+        <li><b>Clearly better</b>: the method's miss is smaller than the guess's, and stays smaller in at least 97.5% of 4,000 reshuffles of the test group (players drawn again at random, with repeats). With 14–22 test players per row, a small edge can be luck, and this rules that out.</li>
+        <li><b>Players near your rating</b>: the same comparison, using only test players within 300 points of your average rating in the chosen games. Here the guess is the setup group's average within that band, so it already knows roughly how strong the player is. This asks the harder question of whether the method can tell apart players of similar strength.</li>
       </ul>
     </div></details>
     <div id="valid"></div>
@@ -516,8 +528,8 @@ function nearUser(vp, rating, half = 300) {
   const pts = vp.test_points.filter(p => Math.abs(p.actual - rating) <= half), fit = (vp.fit_actuals || []).filter(a => Math.abs(a - rating) <= half);
   if (pts.length < 5 || !fit.length) return null;
   const base = mean(fit), ae = pts.map(p => Math.abs(p.cal - p.actual)), be = pts.map(p => Math.abs(p.actual - base)), rnd = rng32(1), d = [];
-  for (let b = 0; b < 3000; b++) { let t = 0; for (let m = 0; m < pts.length; m++) { const i = Math.floor(rnd() * pts.length); t += ae[i] - be[i]; } d.push(t / pts.length); }
-  return { lo: Math.round(rating - half), hi: Math.round(rating + half), n: pts.length, mae: mean(ae), base: mean(be), ciHi: pct(d, 0.975), beats: pct(d, 0.975) < 0 };
+  for (let b = 0; b < 4000; b++) { let t = 0; for (let m = 0; m < pts.length; m++) { const i = Math.floor(rnd() * pts.length); t += ae[i] - be[i]; } d.push(t / pts.length); }
+  return { lo: Math.round(rating - half), hi: Math.round(rating + half), n: pts.length, mae: mean(ae), base: mean(be), guess: base, ciHi: pct(d, 0.975), beats: pct(d, 0.975) < 0 };
 }
 /* Everything the ladder and the summary need for one pool, for the current window. */
 function poolStat(k) {
@@ -533,11 +545,11 @@ function reliability(k) {
   const p = poolStat(k), vp = p.vp, out = { level: "low", items: [] };
   if (!vp) { out.items.push(["--crit", "No validation for this pool: the number is Maia's raw estimate and its error is unknown."]); return out; }
   out.level = !vp.beats_baseline ? "low" : p.expErr < 150 ? "good" : p.expErr < 250 ? "moderate" : "low";
-  out.items.push([vp.beats_baseline ? "--good" : "--crit", `Validation: typical error ±${R(vp.mae_cal)}, against ±${R(vp.mae_baseline)} for guessing the average rating (${vp.n_test} held-out players)${vp.beats_baseline ? "" : ", not clearly better"}.`]);
+  out.items.push([vp.beats_baseline ? "--good" : "--crit", `Tested on ${vp.n_test} other players: off by ${R(vp.mae_cal)} points on average, against ${R(vp.mae_baseline)} for guessing that everyone is ${R(vp.baseline)}${vp.beats_baseline ? "" : ": not clearly better"}.`]);
   out.items.push(["--you", `With the method's own error, these ${p.me.n_games} games give an 80% range of ±${R(p.err80)}.`]);
   const nu = nearUser(vp, p.rating);
   if (nu) { const worse = nu.mae > nu.base;
-    out.items.push([nu.beats ? "--good" : worse ? "--crit" : "--warn", `Players rated ${nu.lo}–${nu.hi}: ±${R(nu.mae)} against ±${R(nu.base)} for guessing (${nu.n} players): ${nu.beats ? "clearly better" : worse ? "no better than guessing" : "too few to tell"}.`]);
+    out.items.push([nu.beats ? "--good" : worse ? "--crit" : "--warn", `The ${nu.n} test players rated ${nu.lo}–${nu.hi}: off by ${R(nu.mae)}, against ${R(nu.base)} for guessing they are all ${R(nu.guess)}: ${nu.beats ? "clearly better" : worse ? "no better than guessing" : "too few players to tell"}.`]);
     if (!nu.beats) out.level = out.level === "good" ? "moderate" : "low"; }
   const o = fitSide(k, "opp", p.v), oa = mean(p.G.map(g => g.opp_rating));
   if (o.n_games && (oa < o.lo || oa > o.hi)) { out.items.push(["--warn", `Maia also puts your opponents in these games ${sgn(o.est - oa)} from their real average, a bias shared by players at your level here.`]); if (out.level === "good") out.level = "moderate"; }
@@ -1057,19 +1069,44 @@ function table() {
 ["fColor", "fResult"].forEach(id => $(id).addEventListener("change", table)); $("fText").addEventListener("input", table);
 
 /* ---------- validation ---------- */
+function valBars(host, rows) {
+  const box = h("div", { class: "vbars" }, host), mx = Math.max(...rows.flatMap(r => [r.mae, r.base]));
+  for (const r of rows) {
+    const row = h("div", { class: "vrow" }, box); h("div", { class: "vlab" }, row, r.label);
+    for (const [nm, v, col] of [["This method", r.mae, V("--you")], [`Guess: everyone is ${R(r.guess)}`, r.base, V("--blind")]]) {
+      const b = h("div", { class: "vbar" }, row); h("span", { class: "nm" }, b, nm);
+      const fill = h("i", null, h("span", { class: "trk" }, b)); fill.style.width = (v / mx * 100).toFixed(1) + "%"; fill.style.background = col;
+      h("b", null, b, R(v)); }
+    const ok = r.verdict === "ok", bad = r.verdict === "bad", vd = h("div", { class: "vverdict " + (ok ? "ok" : bad ? "bad" : "meh") }, row);
+    vd.textContent = (ok ? "✓ " : bad ? "✗ " : "? ") + r.text;
+    if (r.note) h("p", { class: "note", style: "margin:2px 0 0" }, row, r.note);
+  }
+}
 function validation() {
   const host = $("valid"); host.replaceChildren(); const Vd = D.validation;
   if (!Vd) { h("p", { class: "sub" }, host, "Validation has not been run, so the numbers above are raw Maia-3 estimates with no correction and no measured error. Run: python validate.py all"); return; }
-  h("p", { class: "sub" }, host, `${Vd.n_players} other players with known ratings, ${Vd.games_per_player} recent games each, all played ${Vd.window}, after Maia-3's training data ends. The players were split in two halves: every correction (and the Chess.com→Lichess rating conversion) was fitted on one half, and every error below was measured on the other half.`);
+  h("p", { class: "sub" }, host, `The method was run on ${Vd.n_players} other players whose ratings are known (${Vd.games_per_player} games each, played ${Vd.window}, after Maia-3's training data ends) and its estimates were compared with their real ratings. Everything below comes from the half of them kept aside as a test.`);
   const grid = h("div", { class: "grid" }, host);
   const left = h("div", { class: "c7" }, grid), right = h("div", { class: "c5" }, grid);
-  const vpool = (Vd.by_pool || {})[POOL] || {}, vk = cur().me.a_all.n_moves && vpool.a_all ? "a_all" : "b_all", vp = vpool[vk];
-  h("h3", { style: "margin-top:0" }, left, `${pname(POOL)}: held-out players, real rating vs estimate`);
-  if (!vp || !vp.usable) h("p", { class: "note" }, left, vp ? vp.note : "No validation players for this pool.");
+  const vpool = (Vd.by_pool || {})[POOL] || {}, vk = cur().me.a_all.n_moves && vpool.a_all ? "a_all" : "b_all", vp = vpool[vk], ps = poolStat(POOL);
+  h("h3", { style: "margin-top:0" }, left, `${pname(POOL)}: how far off were the estimates?`);
+  if (!vp || !vp.usable) h("p", { class: "note" }, left, vp ? vp.note : "No test players for this pool.");
   else {
+    h("p", { class: "note", style: "margin:0 0 10px" }, left, "Average miss in rating points: how far the estimate was from each test player's real rating. Shorter is better.");
+    const rows = [{ label: `All ${vp.n_test} test players`, mae: vp.mae_cal, base: vp.mae_baseline, guess: vp.baseline, verdict: vp.beats_baseline ? "ok" : "bad",
+      text: vp.beats_baseline ? `Clearly better than guessing: its miss is ${Math.round((1 - vp.mae_cal / vp.mae_baseline) * 100)}% smaller.` : "Not clearly better than guessing." }];
+    const nu = nearUser(vp, ps.rating);
+    if (nu) { const worse = nu.mae > nu.base;
+      rows.push({ label: `The ${nu.n} test players rated ${nu.lo}–${nu.hi}, near your ${R(ps.rating)}`, mae: nu.mae, base: nu.base, guess: nu.guess, verdict: nu.beats ? "ok" : worse ? "bad" : "meh",
+        text: nu.beats ? "Clearly better than guessing, even among players near your level." : worse ? "No better than guessing among players near your level." : "Smaller miss than guessing here, but too few players to be sure.",
+        note: "This guess already knows a player is within 300 points of you, so it is much harder to beat." }); }
+    valBars(left, rows);
+    if (!nu) h("p", { class: "note" }, left, `Fewer than 5 test players were rated within 300 of your ${R(ps.rating)}, too few to compare near your level.`);
+
+    h("h3", null, left, "Each test player: real rating against the estimate");
     const ch = h("div", { class: "chart" }, left);
     const f = frame(ch, 320, { l: 60, r: 14, t: 10, b: 42 });
-    const pts = vp.test_points, ua = poolStat(POOL).rating, ue = poolStat(POOL).me.est;
+    const pts = vp.test_points, ua = ps.rating, ue = ps.me.est;
     const vals = pts.map(p => p.actual).concat(pts.map(p => p.cal)).concat(ua && ue ? [ua, ue] : []);
     const lo = Math.floor((Math.min(...vals) - 100) / 200) * 200, hi = Math.ceil((Math.max(...vals) + 100) / 200) * 200;
     const x = scale(lo, hi, f.m.l, f.m.l + f.iw), y = scale(lo, hi, f.m.t + f.ih, f.m.t), tk = ticks(lo, hi, 5);
@@ -1077,41 +1114,42 @@ function validation() {
     s("path", { d: `M${x(lo)},${y(lo + band)}L${x(hi - band)},${y(hi)}L${x(hi)},${y(hi)}L${x(hi)},${y(hi - band)}L${x(lo + band)},${y(lo)}L${x(lo)},${y(lo)}Z`, fill: V("--you-wash") }, f.svg);
     axes(f, x, y, tk, tk, String, String, "Real rating", "Estimate");
     s("line", { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: V("--axis"), "stroke-width": 1.5 }, f.svg);
-    if (vp.mae_baseline != null && vp.baseline != null) s("line", { x1: x(lo), x2: x(hi), y1: y(vp.baseline), y2: y(vp.baseline), stroke: V("--blind"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, f.svg);
+    if (vp.baseline != null) s("line", { x1: x(lo), x2: x(hi), y1: y(vp.baseline), y2: y(vp.baseline), stroke: V("--blind"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, f.svg);
     for (const p of pts) { const cx = x(p.actual), cy = y(Math.max(lo, Math.min(hi, p.cal)));
       s("circle", { cx, cy, r: 4.5, fill: V("--you"), stroke: V("--bg"), "stroke-width": 1.5, opacity: 0.85 }, f.svg);
       const ht = s("circle", { cx, cy, r: 10, fill: "transparent" }, f.svg);
-      hit(ht, (evt) => showTip(evt, "Held-out player", [{ value: String(p.actual), label: "real rating" }, { value: R(p.cal), label: "estimate" }, { value: sgn(p.cal - p.actual), label: "error" }])); }
+      hit(ht, (evt) => showTip(evt, "Test player", [{ value: String(p.actual), label: "real rating" }, { value: R(p.cal), label: "estimate" }, { value: sgn(p.cal - p.actual), label: "miss" }])); }
     if (ua && ue) { s("rect", { x: x(ua) - 7, y: y(ue) - 7, width: 14, height: 14, fill: V("--ink"), transform: `rotate(45 ${x(ua)} ${y(ue)})`, stroke: V("--bg"), "stroke-width": 2 }, f.svg); st(f.svg, x(ua) + 12, y(ue) + 4, "you", { class: "t-ink" }); }
-    legend(h("div", { class: "legend", style: "margin-top:8px" }, left), [{ label: "Held-out player", kind: "k-dot", color: V("--you") }, { label: "Perfect estimate", color: V("--axis") },
-      { label: `Within ±${R(band)} (the typical error)`, kind: "k-band" }, vp.baseline != null ? { label: `Guessing everyone is ${R(vp.baseline)}`, color: V("--blind") } : null,
-      ua && ue ? { label: "You (diamond)", kind: "k-dia" } : null].filter(Boolean));
-    if (vk === "b_all") h("p", { class: "note" }, left, "Blind mode shown: mode (a) was not available for this pool.");
+    legend(h("div", { class: "legend", style: "margin-top:8px" }, left), [{ label: "Test player", kind: "k-dot", color: V("--you") }, { label: "Perfect estimate", color: V("--axis") },
+      { label: `Within the average miss (±${R(band)})`, kind: "k-band" }, vp.baseline != null ? { label: `The guess: everyone is ${R(vp.baseline)}`, color: V("--blind") } : null,
+      ua && ue ? { label: "You: your estimate at your rating", kind: "k-dia" } : null].filter(Boolean));
+    h("p", { class: "note" }, left, "Dots on the diagonal were estimated exactly; the further a dot is above or below it, the bigger the miss." + (vk === "b_all" ? " Blind mode is shown, because the opponent-rating mode was not available for this pool." : ""));
   }
-  const tl = h("div", { class: "tiles" }, right);
-  const add = (k, v, r, good) => { const t = h("div", { class: "tile" }, tl); h("div", { class: "k" }, t, k); const vv = h("div", { class: "v" }, t, v); if (good != null) vv.style.color = good ? V("--good") : V("--crit"); h("div", { class: "r" }, t, r); };
-  if (vp && vp.usable) {
-    add("Typical error, this method", "±" + R(vp.mae_cal), `median ±${R(vp.medae_cal)} · ${vp.n_test} held-out players`, vp.beats_baseline);
-    add("Guessing the average rating", "±" + R(vp.mae_baseline), vp.beats_baseline ? "the method is clearly better (95% CI)" : "the method is NOT clearly better");
-    const nu = nearUser(vp, poolStat(POOL).rating);
-    if (nu) add(`Players rated ${nu.lo}–${nu.hi}`, "±" + R(nu.mae), `vs ±${R(nu.base)} guessing · ${nu.n} players · ${nu.beats ? "clearly better" : nu.mae > nu.base ? "no better" : "too few to tell"}`, nu.beats ? true : nu.mae > nu.base ? false : null);
-    else add("Players near your rating", "–", "fewer than 5 held-out players within 300 points");
-    add("Correlation with real rating", "r = " + (vp.r_cal ?? 0).toFixed(2), `uncorrected Maia number: ±${R(vp.mae_raw)} error`);
-    const fm = (vp.cal || {}).form, FORMS = { "none": "none: Maia's own scale fitted best", "offset": "a fixed offset", "slope": "a straight line fitted for this pool", "site slope": `a straight line, slope shared by the ${plat(POOL) === "lichess" ? "Lichess" : "Chess.com"} pools` };
-    if (fm) add("Correction used", fm === "none" ? "None" : fm === "offset" ? sgn(-vp.cal.alpha) : "Linear", FORMS[fm] + (vp.cal.loo_mae ? `, the lowest error among ${Object.keys(vp.cal.loo_mae).length} forms when each fit-group player was left out in turn` : ""));
-  }
-  h("h3", null, right, "Every pool, held-out players");
-  const sc = h("div", { class: "scroll" }, right), t = h("table", null, sc), hr = h("tr", null, h("thead", null, t));
-  ["Pool", "Players", "Error", "Guessing", "Better?"].forEach((c, i) => h("th", { class: i ? "num" : "" }, hr, c));
+
+  h("h3", { style: "margin-top:0" }, right, "Every site and time control");
+  const sc = h("div", { class: "scroll" }, right), t = h("table", { class: "vtab" }, sc), hr = h("tr", null, h("thead", null, t));
+  ["", "Test players", "Method's miss", "Guess's miss", "Clearly better"].forEach((c, i) => h("th", { class: i ? "num" : "" }, hr, c));
   const tb = h("tbody", null, t);
   for (const k of ORDER) { const pv = (Vd.by_pool || {})[k] || {}, o = pv.a_all && pv.a_all.usable ? pv.a_all : pv.b_all; if (!o) continue; const r = h("tr", null, tb);
     if (k === POOL) r.style.background = V("--you-soft");
-    h("td", null, r, pname(k)); h("td", { class: "num" }, r, o.usable ? String(o.n_test) : "–"); h("td", { class: "num" }, r, o.usable ? "±" + R(o.mae_cal) : "–");
-    h("td", { class: "num" }, r, o.usable ? "±" + R(o.mae_baseline) : "–"); const td = h("td", { class: "num" }, r); h("span", { class: o.usable && o.beats_baseline ? "ok" : "bad" }, td, o.usable && o.beats_baseline ? "✓ yes" : "✗ no"); }
-  h("p", { class: "note" }, right, "Error = mean absolute difference between the estimate and the real rating. \"Better?\" needs the 95% interval of the difference to exclude zero.");
-  const cv = Vd.conversion || {};
-  if (Object.keys(cv).length) { h("h3", null, right, "Chess.com → Lichess, as fitted");
-    h("p", { class: "note" }, right, Object.entries(cv).map(([sp, c]) => `${sp}: ` + [800, 1200, 1600, 2000].map(r => `${r}→${R(c.intercept + c.slope * r)}`).join(", ")).join(" · ") + ". Used only to tell Maia how strong your Chess.com opponents are in mode (a)."); }
+    h("td", null, r, `${PNAME[plat(k)]} ${speed(k)}`); h("td", { class: "num" }, r, o.usable ? String(o.n_test) : "–"); h("td", { class: "num" }, r, o.usable ? R(o.mae_cal) : "–");
+    h("td", { class: "num" }, r, o.usable ? R(o.mae_baseline) : "–"); const td = h("td", { class: "num" }, r); h("span", { class: o.usable && o.beats_baseline ? "ok" : "bad" }, td, o.usable && o.beats_baseline ? "✓ yes" : "✗ no"); }
+  h("p", { class: "note" }, right, "Miss = average distance in rating points between the estimate and the real rating, over the test players. The guess says every test player is the setup group's average rating. Clearly better = the method's miss stays smaller in at least 97.5% of reshuffles of the test players, so the edge is not luck.");
+
+  if (vp && vp.usable) {
+    const more = h("details", { class: "info", style: "margin-top:10px" }, right); h("summary", null, more, "More detail for " + pname(POOL)); const body = h("div", { class: "body" }, more), ul = h("ul", null, body);
+    const li = (b, t) => { const e = h("li", null, ul); h("b", null, e, b); e.append(t); };
+    li(`Median miss ${R(vp.medae_cal)}: `, "half the test players were estimated within this. The average is higher because a few players are missed by a lot.");
+    li(`Ranking r = ${(vp.r_cal ?? 0).toFixed(2)}: `, "how well the estimates put the test players in the right order, from 0 (no better than random) to 1 (perfect order).");
+    const fm = (vp.cal || {}).form, FORMS = { "none": "none: Maia's own scale already fitted best", "offset": "a fixed shift", "slope": "a straight line fitted for this site and time control", "site slope": `a straight line whose slope is shared by the ${PNAME[plat(POOL)]} time controls` };
+    const nf = Object.keys((vp.cal || {}).loo_mae || {}).length || 4;
+    if (fm === "none") li("Correction: none. ", `Maia's own rating scale already matched this site's ratings best of the ${nf} options tried on the setup group alone.`);
+    else if (fm) li(`Correction: ${FORMS[fm]}. `, `Maia's raw number is mapped onto this site's rating points; this form did best of the ${nf} options tried on the setup group alone. Without any correction the miss would be ${R(vp.mae_raw)}.`);
+    const cv = Vd.conversion || {};
+    if (Object.keys(cv).length && plat(POOL) === "chesscom") li("Chess.com to Lichess ratings, as fitted: ", Object.entries(cv).map(([sp, c]) => `${sp}: ` + [800, 1200, 1600, 2000].map(r => `${r}→${R(c.intercept + c.slope * r)}`).join(", ")).join("; ") + ". Used only to tell Maia how strong your Chess.com opponents are.");
+  }
+  const cb = h("div", { class: "callout" }, right); h("b", null, cb, "Calculated once, not on every update. ");
+  cb.append(`This test scored ${(Vd.n_players * Vd.games_per_player).toLocaleString()} games of ${Vd.n_players} players, a few hours of computer time, and its results are saved with the code. New games of yours don't change it. It needs redoing only when the Maia model or the method changes, or now and then as the sites' rating pools drift.`);
 }
 
 /* ---------- method ---------- */
