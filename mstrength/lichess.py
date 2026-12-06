@@ -82,11 +82,15 @@ def _stream_games(username: str, speed: str, max_games: int, since: int | None =
 
 
 def usable(g: dict) -> bool:
-    """Rated, standard chess from the normal start, with clocks and both ratings."""
+    """Rated, standard chess from the normal start, with clocks and both ratings, between humans.
+
+    Lichess BOT accounts may play rated games; those are dropped too.
+    """
     return (
         g.get("rated") and g.get("variant") == "standard" and "initialFen" not in g
         and g.get("clocks") and g.get("moves")
         and all("rating" in g["players"][c] and "user" in g["players"][c] for c in ("white", "black"))
+        and not any(g["players"][c]["user"].get("title") == "BOT" for c in ("white", "black"))
         and g.get("status") not in ("aborted", "noStart", "unknownFinish", "cheat")
         and len(g["moves"].split()) >= 12
     )

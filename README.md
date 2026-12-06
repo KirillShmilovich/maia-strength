@@ -105,7 +105,10 @@ both modes. Stockfish takes about 2 s per game.
    - Lichess: `/api/games/user` with clocks, evals, openings and phase division.
    - Chess.com: the public monthly archives, with clock times read from the PGN `%clk` tags.
    - Both are converted to one internal format.
-   - Only rated games from the standard starting position with clock times are kept.
+   - Only rated games from the standard starting position with clock times are kept, and
+     only against people: games against Lichess BOT accounts (which may be rated) are dropped.
+     Games against a site's built-in computer are never rated, so the rated check drops them
+     wherever they appear.
 2. **Move probabilities.**
    - Maia-3 sees the current position plus the 7 previous ones, exactly as the authors' UCI
      engine does in `--use-uci-history` mode.
