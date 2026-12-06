@@ -38,7 +38,8 @@ a rebuild is all an update needs.
 
 `.github/workflows/update.yml` rebuilds the dashboard and publishes it with GitHub Pages
 (Settings → Pages → Source: GitHub Actions). It runs:
-- every day at 05:41 UTC;
+- every day at 08:07 UTC (2:07 a.m. in Chicago in winter, 3:07 a.m. in summer; GitHub
+  schedules are in UTC and don't follow daylight saving time);
 - whenever the analysis code or the stored validation results change on `main`;
 - on demand: the page's "Check for new games" link opens the workflow on GitHub, where
   "Run workflow" starts it (you need to be signed in as the repository's owner).
